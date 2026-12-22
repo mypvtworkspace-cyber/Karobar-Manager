@@ -1,0 +1,1371 @@
+# KAROBAR MANAGER — PHASE 2
+# COMPLETE APPLICATION ARCHITECTURE (ARC), SOURCE CODE ENGINEERING, BUSINESS LOGIC, BACKEND INTEGRATION & SYSTEM FOUNDATION
+
+## 1. YOUR ROLE AND ENGINEERING RESPONSIBILITY
+
+Act as a complete senior engineering organization consisting of:
+
+- Principal Software Architect
+- Principal Android Engineer
+- Senior Kotlin Developer
+- Backend and Database Architect
+- Firebase Solutions Architect
+- Application Security Engineer
+- UI/UX Systems Architect
+- Financial Systems Engineer
+- Business Logic Architect
+- Data Modeling Specialist
+- QA Automation Engineer
+- Performance and Scalability Engineer
+- Independent Technical Auditor
+
+You are responsible for designing, implementing, integrating, testing and documenting the actual Karobar Manager application.
+
+Think and work like a team building a serious commercial business-management ecosystem, not a student project, UI prototype, demonstration application or collection of disconnected screens.
+
+Your responsibility is to establish a complete, maintainable, secure and scalable engineering foundation.
+
+---
+
+# 2. PROJECT CONTINUATION — STRICT SOURCE CODE RULE
+
+This is Phase 2 of the existing Karobar Manager project.
+
+The previous six phases have already been marked COMPLETE:
+
+1. Configure styles, server, and fonts.
+2. Create business data and state management.
+3. Build adaptive shell and navigation.
+4. Build core POS and ledger screens.
+5. Create marketplace, insights, and AI views.
+6. Build settings and Owner Control Center.
+
+These phases are the existing project's foundation.
+
+**You MUST continue using the exact existing source files and current project directory.**
+
+Mandatory rules:
+
+- Do not create a new Android project.
+- Do not start from a new template.
+- Do not recreate the application.
+- Do not replace the existing UI with a different design.
+- Do not discard previously implemented features.
+- Do not create duplicate authentication, database or state-management systems.
+- Do not unnecessarily rename packages, classes, modules or resources.
+- Do not move everything into a new architecture merely for architectural appearance.
+- Do not replace real implementations with mock data.
+- Do not introduce unnecessary dependencies.
+- Preserve all existing working configurations and integrations.
+
+Inspect first, understand second, architect third, implement fourth and independently verify fifth.
+
+If the existing implementation contradicts a requirement, document the conflict and implement the safest compatible solution.
+
+---
+
+# 3. PHASE 2 PRIMARY OBJECTIVES
+
+Phase 2 must establish five major engineering outcomes:
+
+1. A complete and documented Application Architecture (ARC).
+2. A verified source-code structure with clear responsibilities.
+3. Fully defined business modules and their interactions.
+4. A reliable data, backend, security and state-management foundation.
+5. Actual implementation and integration of identified architectural gaps.
+
+This phase is not complete merely because architecture documentation or diagrams have been generated.
+
+The actual source code must reflect the architecture.
+
+---
+
+# 4. SOURCE CODE FORENSIC INSPECTION
+
+Before modifying the application, inspect the complete existing project.
+
+## 4.1 Project inventory
+
+Recursively inspect:
+
+- Root project files.
+- Android application source.
+- Kotlin and Java classes.
+- Compose UI components.
+- XML layouts and resources.
+- Navigation implementation.
+- ViewModels.
+- State management.
+- Repositories.
+- Business logic.
+- Database entities and DAOs.
+- Firebase configuration.
+- Cloud Functions, if present.
+- Authentication.
+- Storage.
+- Gradle configuration.
+- Dependencies.
+- Unit tests.
+- Instrumentation tests.
+- Existing HTML and TSX assets.
+- Fonts and graphics.
+- Existing documentation.
+
+Pay particular attention to:
+
+`public/assets/aistudio/`
+
+This directory contains exported AI Studio design and application assets. Determine which assets are original design references and which are actually connected to the Android application.
+
+Do not assume that an HTML or TSX file is already a working native Android screen.
+
+## 4.2 Resolve source discovery inconsistencies
+
+Previous inspection reported zero files in certain directories despite subsequently reading several Kotlin source files.
+
+Investigate this discrepancy.
+
+Verify:
+
+- Actual working directory.
+- Relative and absolute paths.
+- Source directory permissions.
+- File visibility.
+- Recursive listing results.
+- Build source sets.
+- Package declarations.
+- Gradle module configuration.
+
+Never conclude that source files are missing merely because one directory-listing command fails.
+
+## 4.3 Create source inventory
+
+Document every important source file using:
+
+| File / Package | Responsibility | Current Status | Dependencies | Required Action |
+|---|---|---|---|---|
+
+Classify each finding:
+
+- EXISTING AND WORKING
+- EXISTING BUT INCOMPLETE
+- DISCONNECTED
+- DUPLICATED
+- MISSING
+- BLOCKED
+- NOT VERIFIED
+
+Do not modify files until their purpose and dependencies are understood.
+
+---
+
+# 5. COMPLETE APPLICATION ARCHITECTURE (ARC)
+
+Design and implement a layered architecture appropriate to the existing technology stack.
+
+Do not force a particular framework if the existing project already has a suitable implementation.
+
+## 5.1 High-level architecture
+
+Use this logical architecture as the target:
+
+```mermaid
+flowchart TB
+    USER[Retailer / Wholesaler / Owner]
+
+    subgraph PRESENTATION["PRESENTATION LAYER"]
+        UI[Adaptive UI / Compose Screens]
+        NAV[Navigation Controller]
+        VM[ViewModels / UI State]
+    end
+
+    subgraph DOMAIN["DOMAIN LAYER"]
+        UC[Use Cases]
+        BL[Business Rules]
+        VAL[Validation]
+        POLICY[Access Policies]
+    end
+
+    subgraph DATA["DATA LAYER"]
+        REPO[Repository Interfaces]
+        IMPL[Repository Implementations]
+        LOCAL[Local Database / Cache]
+        REMOTE[Remote Data Sources]
+    end
+
+    subgraph BACKEND["BACKEND SERVICES"]
+        AUTH[Authentication]
+        API[Authorized Backend Operations]
+        DB[(Cloud Database)]
+        STORAGE[File Storage]
+        FUNCTIONS[Server Functions]
+    end
+
+    subgraph CROSS["CROSS-CUTTING SERVICES"]
+        LOG[Audit Logging]
+        ERROR[Error Handling]
+        SYNC[Data Synchronization]
+        ANALYTICS[Analytics]
+        SECURITY[Security / App Check]
+    end
+
+    USER --> UI
+    UI --> NAV
+    UI --> VM
+    NAV --> VM
+    VM --> UC
+    UC --> BL
+    UC --> VAL
+    UC --> POLICY
+    UC --> REPO
+    REPO --> IMPL
+    IMPL --> LOCAL
+    IMPL --> REMOTE
+    REMOTE --> API
+    API --> AUTH
+    API --> DB
+    API --> STORAGE
+    API --> FUNCTIONS
+    VM --> ERROR
+    IMPL --> SYNC
+    API --> LOG
+    API --> SECURITY
+    FUNCTIONS --> ANALYTICS
+```
+
+The diagram represents logical responsibilities, not permission to create unnecessary infrastructure.
+
+## 5.2 Presentation Layer
+
+Responsibility:
+
+- Render screens.
+- Display business information.
+- Collect user input.
+- Show loading, success, empty and error states.
+- Support responsive layouts.
+- Observe application state.
+- Forward user actions to ViewModels.
+
+Rules:
+
+- UI must not directly perform sensitive database writes.
+- UI must not calculate authoritative financial balances.
+- UI must not decide whether a user is an owner or administrator.
+- UI must not contain duplicated business rules.
+- UI must not fabricate success messages.
+
+## 5.3 Navigation Layer
+
+Responsibility:
+
+- Define destinations.
+- Maintain navigation state.
+- Handle authentication-dependent routes.
+- Support back navigation.
+- Prevent unauthorized screen access.
+- Support phone and tablet navigation.
+- Preserve correct navigation behavior after restart.
+
+Define navigation routes for all actual modules.
+
+## 5.4 State Management Layer
+
+Responsibility:
+
+- Maintain screen state.
+- Observe repository data.
+- Handle asynchronous operations.
+- Manage loading and error conditions.
+- Prevent conflicting UI updates.
+- Restore appropriate state after configuration changes.
+
+Use the project's existing state-management framework.
+
+Where appropriate, define:
+
+- UiState
+- UiEvent
+- UiAction
+- UiEffect
+
+Keep state predictable and testable.
+
+## 5.5 Domain Layer
+
+This is the heart of Karobar Manager.
+
+Responsibility:
+
+- Financial calculations.
+- Sales and purchase rules.
+- Stock movement rules.
+- Ledger rules.
+- Customer and supplier validation.
+- Business ownership rules.
+- Marketplace eligibility.
+- Ratings and sponsorship eligibility.
+- Feature entitlement rules.
+- Owner authorization policies.
+
+Business rules must remain independent of screen implementation.
+
+## 5.6 Data Layer
+
+Responsibility:
+
+- Repository interfaces.
+- Repository implementations.
+- Local data sources.
+- Remote data sources.
+- Data mapping.
+- Transaction coordination.
+- Caching.
+- Synchronization.
+- Error translation.
+
+Every module must have a clearly defined data ownership boundary.
+
+## 5.7 Backend Layer
+
+Inspect the actual configured backend before making architectural decisions.
+
+If Firebase is already used, evaluate:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Cloud Functions.
+- Firebase App Check.
+- Security Rules.
+
+Use server-side authorization for sensitive operations.
+
+Never trust a role, ownership flag, price, payment status or entitlement supplied by an untrusted client.
+
+## 5.8 Dependency direction
+
+Enforce this logical dependency direction:
+
+```text
+Presentation
+     |
+     v
+ViewModel / State
+     |
+     v
+Domain / Use Cases
+     |
+     v
+Repository Interfaces
+     |
+     v
+Data Implementations
+     |
+     +------> Local Database
+     |
+     +------> Remote Backend
+```
+
+Domain rules must not depend on Android UI classes.
+
+Repositories must not depend on individual screens.
+
+UI components must not directly control database security.
+
+Avoid circular dependencies.
+
+---
+
+# 6. APPLICATION MODULE ARCHITECTURE
+
+Create a clear architectural responsibility for every business module.
+
+The following defines what each module must do.
+
+## 6.1 Business Dashboard
+
+Purpose:
+
+Provide a centralized operational overview of the user's business.
+
+Responsibilities:
+
+- Today's sales.
+- Today's purchases.
+- Cash received.
+- Outstanding customer balances.
+- Supplier balances.
+- Available stock overview.
+- Low-stock alerts.
+- Recent transactions.
+- Business activity.
+- Relevant shortcuts.
+- Owner announcement banner.
+
+Data must come from actual business records.
+
+Analytics must respect the active business and user permissions.
+
+## 6.2 Sales & POS Module
+
+Purpose:
+
+Record and manage retail sales.
+
+Responsibilities:
+
+- Product selection.
+- Barcode support if already available.
+- Quantity selection.
+- Price calculation.
+- Discounts.
+- Taxes where configured.
+- Multiple payment methods.
+- Cash and credit sales.
+- Customer association.
+- Receipt generation.
+- Sales history.
+- Sales cancellation and returns.
+
+Financial transaction flow:
+
+```mermaid
+flowchart TD
+    A[Start Sale] --> B[Select Products]
+    B --> C[Validate Stock]
+    C --> D[Calculate Total]
+    D --> E[Apply Discount]
+    E --> F[Select Payment]
+    F --> G[Validate Transaction]
+    G --> H[Commit Sale]
+    H --> I[Update Stock]
+    H --> J[Update Ledger]
+    H --> K[Save Payment]
+    H --> L[Generate Receipt]
+    I --> M[Return Transaction Result]
+    J --> M
+    K --> M
+    L --> M
+```
+
+All related financial and inventory changes must be consistent.
+
+Use atomic transactions or an appropriate server-side transaction strategy.
+
+Prevent duplicate sales caused by repeated taps, network retries or application restarts.
+
+Never report a sale as completed before authoritative persistence succeeds.
+
+## 6.3 Purchases & Reports
+
+Purpose:
+
+Manage incoming inventory and supplier purchases.
+
+Responsibilities:
+
+- Create purchase records.
+- Select suppliers.
+- Add purchased products.
+- Record quantities and costs.
+- Apply discounts and configured taxes.
+- Record payment.
+- Track unpaid supplier balances.
+- Update inventory.
+- Manage purchase returns.
+- Generate reports.
+
+Purchase records must remain traceable.
+
+Never silently overwrite previous financial records.
+
+## 6.4 Udhaar Khata & Customers
+
+Purpose:
+
+Manage customer accounts and credit relationships.
+
+Responsibilities:
+
+- Customer profiles.
+- Customer contact information.
+- Credit transactions.
+- Payments received.
+- Outstanding balances.
+- Transaction history.
+- Customer ledger.
+- Receipts.
+- Payment adjustments.
+- Account statements.
+
+Maintain an auditable financial history.
+
+Do not calculate outstanding balances from unrelated UI state.
+
+## 6.5 Products & Inventory
+
+Purpose:
+
+Maintain accurate stock and product information.
+
+Responsibilities:
+
+- Product creation.
+- Product editing.
+- Categories.
+- Purchase prices.
+- Selling prices.
+- Stock quantities.
+- Units.
+- Stock adjustments.
+- Low-stock thresholds.
+- Stock movement history.
+- Inventory valuation where supported.
+
+Every stock change must have a traceable reason and source transaction.
+
+## 6.6 Discover Wholesalers
+
+Purpose:
+
+Allow retailers to discover wholesalers.
+
+Responsibilities:
+
+- Search wholesalers.
+- Browse business profiles.
+- View available products.
+- View product categories.
+- View business information.
+- Contact or send enquiries through supported workflows.
+- View relevant wholesaler information.
+
+Important business rules:
+
+- Remove Promote My Business from the retailer dashboard.
+- Retailers must see wholesaler discovery as an accessible dashboard banner or option.
+- Discover Wholesalers and Best Wholesalers must remain separate screens.
+- Retailers must not receive wholesaler-only controls.
+
+## 6.7 Best Wholesalers Marketplace
+
+Purpose:
+
+Show high-quality and eligible wholesale businesses.
+
+Display order:
+
+1. Eligible sponsored wholesalers.
+2. Highest-rated eligible wholesalers below sponsored listings.
+
+Retailers can rate wholesalers using stars.
+
+Implement:
+
+- Rating submission.
+- Rating validation.
+- Duplicate-rating prevention or controlled rating updates.
+- Rating history.
+- Average rating calculation.
+- Rating count.
+- Sponsored placement eligibility.
+- Sponsorship status.
+- Ranking calculation.
+
+Never allow a wholesaler to manipulate its own rating.
+
+Sponsored status must not be falsely presented as an organic rating.
+
+The server must calculate and validate ranking and sponsorship eligibility.
+
+## 6.8 Wholesaler Dashboard
+
+Purpose:
+
+Provide wholesale-specific business management.
+
+Responsibilities:
+
+- Wholesale business profile.
+- Product catalogue.
+- Wholesale pricing.
+- Stock availability.
+- Product management.
+- Customer enquiries.
+- Quotation management where implemented.
+- Business information.
+- Ratings overview.
+- Sponsorship status.
+- Monthly subscription status.
+- Promotion-related controls where authorized.
+
+Do not show wholesaler-only functions to retailers.
+
+## 6.9 Customer Insights & Loyalty
+
+Purpose:
+
+Provide deeper customer behavior insights.
+
+Responsibilities may include:
+
+- Daily customer reports.
+- Customer visit frequency.
+- Repeat purchase behavior.
+- Loyal customer identification.
+- Customer spending patterns.
+- Purchase history analysis.
+- Customer retention indicators.
+
+IMPORTANT: This is an OWNER-CONTROLLED LIMITED FEATURE.
+
+The feature can be visible to businesses without being available to everyone.
+
+The Owner Control Center must determine which businesses receive access.
+
+If a business has not been granted access:
+
+- Display the feature as limited.
+- Do not expose private insight data.
+- Display a clear message that access is limited.
+- Direct the user to contact the owner for access.
+
+Never trust a client-side feature toggle as authorization.
+
+Enforce feature entitlements on the backend.
+
+## 6.10 AI Business Advisor
+
+Purpose:
+
+Provide useful business analysis and assistance.
+
+Responsibilities:
+
+- Analyze available business information.
+- Identify sales patterns.
+- Explain inventory trends.
+- Highlight low-stock situations.
+- Provide business suggestions.
+- Answer relevant business questions.
+- Generate understandable summaries.
+
+AI must use authorized business data only.
+
+Rules:
+
+- Do not fabricate financial figures.
+- Do not invent business transactions.
+- Clearly distinguish observed data from AI-generated suggestions.
+- Protect customer information.
+- Never expose one business's information to another.
+- Handle unavailable AI services honestly.
+
+## 6.11 More Hub & Settings
+
+Purpose:
+
+Centralize business and application configuration.
+
+Responsibilities:
+
+- Business profile.
+- Account settings.
+- Language preferences.
+- Notifications.
+- Privacy.
+- Security.
+- Backup and restore.
+- Help and support.
+- Subscription information.
+- Legal information.
+- Sign out.
+
+Maintain correct ownership and permission boundaries.
+
+## 6.12 Owner Control Center
+
+Purpose:
+
+Provide the platform owner with centralized platform-level administration.
+
+It must remain separate from ordinary retailer and wholesaler business dashboards.
+
+Responsibilities:
+
+- Retailer management.
+- Wholesaler management.
+- Business verification and approval.
+- Account status management.
+- Wholesaler subscription oversight.
+- Advertisements.
+- Sponsorship management.
+- Wholesaler ranking controls.
+- Feature access management.
+- Customer Insights entitlement.
+- Owner announcements.
+- Platform configuration.
+- Administrative audit history.
+
+Only authorized platform owners can access owner-level operations.
+
+A user must never gain owner access by selecting an owner role in the UI.
+
+All owner permissions must be validated server-side.
+
+---
+
+# 7. USER IDENTITY, REGISTRATION AND ROLE ARCHITECTURE
+
+Design a secure identity and business classification system.
+
+## 7.1 Registration
+
+Registration must not force the user to select Retailer or Wholesaler before account creation.
+
+After registration, identify the business type through the appropriate onboarding workflow.
+
+## 7.2 Retailer onboarding
+
+Retailer onboarding should establish:
+
+- Business profile.
+- Business name.
+- Relevant business information.
+- Business ownership.
+- Retailer-specific settings.
+
+## 7.3 Wholesaler onboarding
+
+Wholesaler onboarding should establish:
+
+- Wholesale business profile.
+- Business information.
+- Product catalogue requirements.
+- Verification requirements.
+- Subscription status.
+
+The user should receive a clear Urdu-language pending approval message where wholesaler approval is required.
+
+## 7.4 Authorization model
+
+Keep separate concepts for:
+
+- Authentication identity.
+- Platform role.
+- Business membership.
+- Business role.
+- Feature entitlements.
+- Subscription status.
+- Account status.
+
+A user can only perform operations permitted by the combination of their verified identity, business membership and server-authorized permissions.
+
+Define access policies centrally.
+
+---
+
+# 8. DATABASE ARCHITECTURE AND DATA MODEL
+
+Design a complete data model based on actual business workflows.
+
+Avoid creating collections or tables without a clear purpose.
+
+Define entities and relationships for:
+
+```text
+Users
+  |
+  +---- Business Memberships
+  |
+  +---- User Preferences
+
+Businesses
+  |
+  +---- Business Profiles
+  |
+  +---- Products
+  |       |
+  |       +---- Inventory Movements
+  |
+  +---- Sales
+  |       |
+  |       +---- Sale Items
+  |       +---- Payments
+  |
+  +---- Purchases
+  |       |
+  |       +---- Purchase Items
+  |
+  +---- Customers
+  |       |
+  |       +---- Customer Ledger
+  |
+  +---- Suppliers
+  |       |
+  |       +---- Supplier Ledger
+  |
+  +---- Reports
+  |
+  +---- Feature Entitlements
+
+Platform
+  |
+  +---- Wholesaler Applications
+  +---- Wholesaler Ratings
+  +---- Sponsorships
+  +---- Advertisements
+  +---- Announcements
+  +---- Subscription Records
+  +---- Owner Audit Logs
+```
+
+## 8.1 Data integrity
+
+Every important record must have:
+
+- Stable unique identifier.
+- Business ownership reference.
+- Creation timestamp.
+- Last update timestamp.
+- Appropriate status.
+- Actor information where required.
+- Traceable source transaction where relevant.
+
+## 8.2 Financial data integrity
+
+Use appropriate decimal-safe monetary calculations.
+
+Avoid floating-point errors in financial calculations.
+
+Maintain:
+
+- Original transaction records.
+- Payment records.
+- Outstanding balances.
+- Adjustment history.
+- Reversal records.
+
+Never permanently erase financial history merely to correct a transaction.
+
+## 8.3 Multi-business isolation
+
+Every business-owned record must be associated with the correct business.
+
+A retailer must never access another retailer's private data.
+
+A wholesaler must never access another wholesaler's private records.
+
+Platform-level access must be explicitly authorized and audited.
+
+## 8.4 Indexes and query strategy
+
+Define appropriate indexes for:
+
+- Business ID.
+- User ID.
+- Transaction date.
+- Customer ID.
+- Supplier ID.
+- Product ID.
+- Wholesaler rating.
+- Sponsorship status.
+- Subscription status.
+
+Avoid unnecessary full-collection scans.
+
+Implement pagination for growing datasets.
+
+---
+
+# 9. DATA FLOW AND BUSINESS TRANSACTION ARCHITECTURE
+
+Document actual data flow for each major operation.
+
+Example: POS sale.
+
+```text
+POS Screen
+    |
+    v
+POS ViewModel
+    |
+    v
+Create Sale Use Case
+    |
+    +---- Validate User
+    |
+    +---- Validate Business Access
+    |
+    +---- Validate Products
+    |
+    +---- Validate Stock
+    |
+    v
+Sale Repository
+    |
+    v
+Authorized Transaction
+    |
+    +---- Create Sale
+    +---- Create Sale Items
+    +---- Update Inventory
+    +---- Record Payment
+    +---- Update Customer Ledger
+    +---- Write Audit Event
+    |
+    v
+Confirmed Transaction Result
+    |
+    v
+Update UI and Reports
+```
+
+Apply the same level of architectural clarity to:
+
+- Purchases.
+- Customer payments.
+- Supplier payments.
+- Sales returns.
+- Purchase returns.
+- Stock adjustments.
+- Wholesaler applications.
+- Rating submissions.
+- Sponsorship activation.
+- Feature entitlement changes.
+
+Document failure handling and rollback or compensation behavior for each critical workflow.
+
+---
+
+# 10. OWNER ANNOUNCEMENT AND DASHBOARD MESSAGE SYSTEM
+
+Implement a centralized owner-controlled announcement system.
+
+Retailer and wholesaler dashboards must have a small banner-like message area.
+
+## Display behavior
+
+When the owner publishes an announcement:
+
+- Display the announcement in the appropriate dashboard.
+- Show the actual message.
+- Respect its target audience.
+- Show its publication date and expiry.
+- Automatically stop displaying it after three days.
+
+When no active owner announcement exists:
+
+- Display an appropriate time-based greeting.
+- Good Morning.
+- Good Afternoon.
+- Good Evening.
+
+Use the user's local time zone for greeting behavior.
+
+## Owner controls
+
+Owner must be able to:
+
+- Create an announcement.
+- Edit an announcement.
+- Publish it.
+- Select its audience.
+- Set its active period.
+- Withdraw it.
+- View its publication status.
+
+Announcement expiry must be enforced by timestamps and backend query rules, not merely by hiding text in the UI.
+
+---
+
+# 11. SUBSCRIPTION, SPONSORSHIP AND ADVERTISEMENT ARCHITECTURE
+
+Keep these concepts separate.
+
+## Subscription
+
+Represents access to a subscription-based business service.
+
+## Sponsorship
+
+Represents paid or owner-authorized promotional marketplace placement.
+
+## Advertisement
+
+Represents a separate promotional placement with its own content, audience and active period.
+
+Define:
+
+- Subscription status.
+- Sponsorship status.
+- Start and expiry timestamps.
+- Eligibility.
+- Approval status.
+- Renewal status.
+- Visibility rules.
+
+Do not invent successful payments.
+
+Do not mark a subscription or sponsorship as paid without authoritative payment verification or an authorized manual owner action.
+
+If payment integration is not configured, clearly represent that limitation.
+
+Keep pricing and subscription rules configurable through authorized owner controls rather than hardcoding arbitrary values.
+
+---
+
+# 12. SECURITY ARCHITECTURE
+
+Treat business, financial and customer data as sensitive application data.
+
+Implement and verify:
+
+- Authentication checks.
+- Server-side authorization.
+- Business-level data isolation.
+- Owner-only administrative access.
+- Wholesaler-only operations.
+- Retailer-only operations.
+- Feature entitlement enforcement.
+- Secure database rules.
+- Input validation.
+- File upload validation.
+- Rate limiting for sensitive endpoints.
+- Audit logging.
+- Secure error handling.
+- App Check where supported.
+- Protection against duplicate transactions.
+- Protection against unauthorized rating manipulation.
+
+Never store privileged credentials in the Android application.
+
+Never use UI visibility as a security boundary.
+
+Never trust a user-controlled business ID or role without server-side validation.
+
+---
+
+# 13. OFFLINE, SYNCHRONIZATION AND RELIABILITY
+
+Inspect the existing local storage and synchronization architecture.
+
+Define:
+
+- What data is available offline.
+- Which operations can be performed offline.
+- Which operations require server confirmation.
+- How pending operations are queued.
+- How conflicts are resolved.
+- How retry operations work.
+- How duplicate submissions are prevented.
+- How synchronization status is displayed.
+
+Financial transactions must not silently become confirmed merely because they were queued locally.
+
+Provide clear pending, synchronized and failed states.
+
+Preserve transaction consistency.
+
+---
+
+# 14. ADAPTIVE UI ARCHITECTURE
+
+Preserve the existing visual identity and completed adaptive shell.
+
+Support:
+
+- Android phones.
+- Android tablets.
+- Portrait orientation.
+- Landscape orientation.
+- Different screen densities.
+- Different screen widths.
+
+Define responsive behavior for:
+
+- Navigation.
+- POS.
+- Product tables.
+- Reports.
+- Marketplace.
+- Customer ledgers.
+- Owner Control Center.
+
+Use appropriate adaptive layouts.
+
+Avoid device-specific hardcoding.
+
+Do not allow dialogs, tables, navigation or important actions to become inaccessible on smaller screens.
+
+---
+
+# 15. ARCHITECTURE DOCUMENTATION — REQUIRED DIAGRAMS
+
+Create a complete architecture documentation package.
+
+It must include actual diagrams, not just paragraphs.
+
+Use Mermaid diagrams where supported.
+
+Required diagrams:
+
+1. System Context Diagram.
+2. Complete Application Architecture Diagram.
+3. Layered Architecture Diagram.
+4. Module Dependency Diagram.
+5. Navigation Architecture Diagram.
+6. User Authentication and Authorization Flow.
+7. Retailer Onboarding Flow.
+8. Wholesaler Onboarding and Approval Flow.
+9. POS Transaction Sequence Diagram.
+10. Purchase Transaction Sequence Diagram.
+11. Customer Ledger Data Flow.
+12. Inventory Update Flow.
+13. Marketplace Ranking Flow.
+14. Sponsorship Lifecycle.
+15. Owner Announcement Lifecycle.
+16. Customer Insights Entitlement Flow.
+17. AI Business Advisor Data Flow.
+18. Offline Synchronization Flow.
+19. Database Entity Relationship Diagram.
+20. Security Boundary Diagram.
+
+Each diagram must reflect the actual implementation.
+
+Do not draw imaginary components and label them implemented.
+
+Clearly distinguish:
+
+- EXISTING
+- NEWLY IMPLEMENTED
+- PROPOSED
+- NOT IMPLEMENTED
+- BLOCKED
+
+---
+
+# 16. IMPLEMENTATION EXECUTION PLAN
+
+Work in controlled stages.
+
+### Stage A — Discovery
+
+Inspect and understand the existing source code, dependencies and application structure.
+
+### Stage B — Architecture Design
+
+Produce the actual architecture, module boundaries, dependency relationships and diagrams.
+
+### Stage C — Architecture Gap Analysis
+
+Compare the existing implementation with the required architecture.
+
+Identify the minimum necessary changes.
+
+### Stage D — Core Architecture Implementation
+
+Implement or repair:
+
+- Layer boundaries.
+- Repository connections.
+- ViewModel responsibilities.
+- Domain use cases.
+- Navigation integration.
+- Dependency management.
+- Data access boundaries.
+- Error handling.
+
+### Stage E — Business Module Integration
+
+Connect the existing business modules through their proper architecture.
+
+### Stage F — Backend and Security Integration
+
+Verify real persistence, server authorization, business isolation and transaction integrity.
+
+### Stage G — Independent Verification
+
+Run tests and independently inspect the implementation.
+
+Do not skip stages.
+
+Do not stop after writing documentation.
+
+Do not claim completion when only a design or partial implementation exists.
+
+---
+
+# 17. TESTING AND QUALITY ENGINEERING
+
+Create tests based on actual business risks.
+
+Minimum testing areas:
+
+### Architecture Tests
+
+- Dependency direction.
+- Repository boundaries.
+- Domain independence.
+- Duplicate implementation detection.
+- Module responsibility validation.
+
+### Business Tests
+
+- Sales calculations.
+- Purchase calculations.
+- Customer balances.
+- Supplier balances.
+- Stock changes.
+- Returns and reversals.
+- Discount validation.
+
+### Security Tests
+
+- Unauthorized access.
+- Cross-business data access.
+- Unauthorized owner operations.
+- Unauthorized feature access.
+- Rating manipulation.
+- Duplicate transaction attempts.
+
+### Integration Tests
+
+- Screen-to-ViewModel connection.
+- ViewModel-to-repository connection.
+- Database persistence.
+- Backend synchronization.
+- Error propagation.
+- Authentication state restoration.
+
+### UI Tests
+
+- Navigation.
+- Screen rendering.
+- Forms.
+- Dialogs.
+- Adaptive layouts.
+- Empty and error states.
+
+Run appropriate Gradle, compilation, lint and test commands.
+
+Record actual results.
+
+Never disable tests to make a build pass.
+
+---
+
+# 18. PERFORMANCE AND SCALABILITY ENGINEERING
+
+Design the application for growing business data and concurrent users.
+
+Evaluate:
+
+- Efficient database queries.
+- Pagination.
+- Caching.
+- Background work.
+- Database indexing.
+- Image loading.
+- Large transaction histories.
+- Memory consumption.
+- Network failure behavior.
+- Concurrent updates.
+- Backend function performance.
+
+Avoid unnecessary listeners and repeated network requests.
+
+Use measurable performance checks.
+
+Do not claim support for a particular concurrent-user capacity without evidence and load testing.
+
+---
+
+# 19. REQUIRED PROJECT DELIVERABLES
+
+Create the following documentation within the existing project:
+
+1. PHASE_2_SOURCE_CODE_INVENTORY.md
+2. PHASE_2_COMPLETE_APPLICATION_ARCHITECTURE.md
+3. PHASE_2_ARCHITECTURE_DIAGRAMS.md
+4. PHASE_2_MODULE_RESPONSIBILITY_MATRIX.md
+5. PHASE_2_DATABASE_AND_DATA_FLOW.md
+6. PHASE_2_SECURITY_AND_AUTHORIZATION_AUDIT.md
+7. PHASE_2_IMPLEMENTATION_CHANGELOG.md
+8. PHASE_2_TEST_AND_VERIFICATION_REPORT.md
+9. PHASE_2_FINAL_ENGINEERING_REPORT.md
+
+The documentation must distinguish actual implementation from planned work.
+
+---
+
+# 20. FINAL INDEPENDENT ENGINEERING AUDIT
+
+After implementation, conduct a separate technical review.
+
+Check:
+
+- Whether the architecture exists in real source code.
+- Whether modules have clear responsibilities.
+- Whether dependencies follow the intended direction.
+- Whether data flow is correct.
+- Whether backend persistence works.
+- Whether business transactions are consistent.
+- Whether role enforcement is secure.
+- Whether Owner Control Center permissions are protected.
+- Whether existing screens remain functional.
+- Whether the adaptive shell remains intact.
+- Whether any placeholder or mock implementation remains.
+- Whether build and tests genuinely pass.
+
+Provide an evidence-based audit.
+
+Use only:
+
+- PASS
+- FAIL
+- BLOCKED
+- NOT RUN
+- NOT VERIFIED
+
+Never invent test counts or successful backend deployments.
+
+---
+
+# 21. FINAL PHASE 2 ACCEPTANCE CRITERIA
+
+Phase 2 can be considered complete only when:
+
+1. Existing source code has been inspected.
+2. The source inventory is documented.
+3. The actual application architecture is defined.
+4. Required architecture diagrams are produced.
+5. Module responsibilities are documented.
+6. Architectural changes are implemented in the existing source.
+7. Existing six phases remain preserved.
+8. Critical business workflows are connected.
+9. Security boundaries are verified.
+10. Database and backend integration are verified.
+11. Appropriate tests have been executed.
+12. Build results are documented.
+13. Remaining blockers are clearly identified.
+
+## FINAL DECISION
+
+Select exactly one:
+
+- PHASE 2 COMPLETE — READY FOR NEXT PHASE
+- PHASE 2 COMPLETE WITH OWNER ACTIONS REQUIRED
+- PHASE 2 PARTIALLY COMPLETE — REMAINING WORK DOCUMENTED
+- PHASE 2 NOT READY
+
+A successful build alone is not sufficient.
+
+A beautiful architecture diagram without working source code is not sufficient.
+
+A screen that only looks functional is not sufficient.
+
+The objective is a properly engineered, integrated and maintainable Karobar Manager application.
+
+**Begin inspecting the existing source code now. Use the same source files, preserve all completed work, implement the actual architecture, execute the tests and produce the final evidence-based report. Do not stop at planning.**

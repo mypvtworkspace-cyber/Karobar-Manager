@@ -1,0 +1,1792 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Control Center — Karobar Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac2185c321678e7e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#075E45',
+        'brand-secondary': '#064735',
+        'light-primary': '#075E45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064735',
+        'light-on-primary-container': '#A7F2D1',
+        'light-secondary': '#306854',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F0E5',
+        'light-on-secondary-container': '#064735',
+        'light-accent-gold': '#946B0D',
+        'light-on-accent-gold': '#FFFFFF',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#161918',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#EAE7E0',
+        'light-surface-container-high': '#E2DFD7',
+        'light-on-surface': '#161918',
+        'light-on-surface-variant': '#4A524E',
+        'light-outline': '#6B726E',
+        'light-outline-variant': '#E2DFD7',
+        'light-success': '#006C4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCF5EA',
+        'light-on-success-container': '#003827',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDEBD8',
+        'light-on-warning-container': '#532200',
+        'light-error': '#B42318',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE4E2',
+        'light-on-error-container': '#7A271A',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#8BD5B6',
+        'dark-on-primary': '#003828',
+        'dark-primary-container': '#064735',
+        'dark-on-primary-container': '#A7F2D1',
+        'dark-secondary': '#99D3BA',
+        'dark-on-secondary': '#003829',
+        'dark-secondary-container': '#14503D',
+        'dark-on-secondary-container': '#B4EFD6',
+        'dark-accent-gold': '#D4AF37',
+        'dark-on-accent-gold': '#1C1600',
+        'dark-background': '#0D100F',
+        'dark-on-background': '#ECEEEB',
+        'dark-surface': '#141817',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1E2422',
+        'dark-surface-container-high': '#272E2B',
+        'dark-on-surface': '#ECEEEB',
+        'dark-on-surface-variant': '#B5BEB9',
+        'dark-outline': '#88918C',
+        'dark-outline-variant': '#2C3330',
+        'dark-success': '#6ADBAE',
+        'dark-on-success': '#003827',
+        'dark-success-container': '#0A3B2B',
+        'dark-on-success-container': '#A7F2D1',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#4D2608',
+        'dark-on-warning-container': '#FDEBD8',
+        'dark-error': '#FDA29B',
+        'dark-on-error': '#55160C',
+        'dark-error-container': '#55160C',
+        'dark-on-error-container': '#FEE4E2',
+        'dark-info': '#7DD3FC',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#0C3B59',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-body': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    .urdu-font { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 1.9; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Protected Owner Top Bar -->
+    <header class="bg-light-primary-container text-light-on-primary px-gutter-lg md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md border-b-2 border-b-dark-accent-gold sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="toggleMobileNav()" aria-label="Open navigation menu" class="md:hidden w-10 h-10 rounded-full border border-light-on-primary/20 flex items-center justify-center text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="material-symbols-outlined text-[24px] text-dark-accent-gold shrink-0" aria-hidden="true">admin_panel_settings</span>
+        <div>
+          <h1 id="hdrTitle" class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Owner Control Center</h1>
+          <p id="hdrSub" class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Karobar Manager · Private Owner Workspace</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="hidden sm:inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-light-on-primary/10 text-light-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          Prototype UI · Backend Auth Pending
+        </span>
+        <button type="button" onclick="toggleLang()" id="langBtn" class="min-h-9 px-gutter-sm rounded-full border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">اردو</button>
+        <button type="button" onclick="cycleTheme()" aria-label="Toggle theme" class="w-9 h-9 rounded-full border border-light-on-primary/25 flex items-center justify-center text-light-on-primary">
+          <span id="themeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex relative">
+      <!-- Mobile Nav Backdrop -->
+      <div id="mobileNavBackdrop" onclick="toggleMobileNav(false)" class="hidden fixed inset-0 bg-black/40 z-30 md:hidden"></div>
+
+      <!-- Left Sidebar Navigation (Desktop/Tablet Persistent + Mobile Drawer) -->
+      <aside id="ownerSidebar" aria-label="Owner Center Navigation" class="hidden md:flex flex-col w-64 shrink-0 bg-light-surface dark:bg-dark-surface border-e border-light-outline-variant dark:border-dark-outline-variant p-gutter-md gap-gutter-md z-40 md:static fixed inset-y-0 start-0 overflow-y-auto">
+        <div class="flex items-center justify-between md:hidden pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Owner Navigation</span>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="sidebarNavGroups" class="flex flex-col gap-gutter-md"></div>
+
+        <div class="mt-auto pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Security Posture</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Server-side owner verification &amp; audit persistence required for production.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Workspace -->
+      <main class="flex-1 min-w-0 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl mx-auto w-full">
+        <!-- Section Header & Prototype Notice -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <span id="sectionEyebrow" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Overview</span>
+            <h2 id="sectionTitle" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Owner Dashboard</h2>
+          </div>
+          <div id="sectionHeaderActions" class="flex flex-wrap items-center gap-gutter-sm"></div>
+        </div>
+
+        <!-- Feedback Toast Banner -->
+        <div id="toastBanner" class="hidden items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-body-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="toastText">Action completed in prototype state.</span>
+          </div>
+          <button type="button" onclick="hideToast()" aria-label="Dismiss" class="font-label text-label-sm underline">Dismiss</button>
+        </div>
+
+        <!-- Dynamic View Container -->
+        <div id="viewContainer" class="flex flex-col gap-gutter-lg"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Sensitive Actions + Required Reason for Reject/Suspend/Block) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-light-warning dark:text-dark-warning" aria-hidden="true">verified_user</span>
+          <h3 id="confirmTitle" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Confirm Administrative Action</h3>
+        </div>
+        <button type="button" onclick="closeConfirmModal()" aria-label="Close modal" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="confirmDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+      <div id="confirmReasonWrap" class="hidden flex-col gap-1">
+        <label for="confirmReasonInput" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Reason (Required for audit log) *</label>
+        <textarea id="confirmReasonInput" rows="3" placeholder="Enter clear administrative reason..." class="w-full p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm"></textarea>
+        <span id="confirmReasonErr" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter a reason before confirming.</span>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="closeConfirmModal()" class="min-h-10 px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Cancel</button>
+        <button id="confirmProceedBtn" type="button" onclick="executeConfirmedAction()" class="min-h-10 px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Confirm Action</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business / Detail Drawer Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-end">
+    <div class="w-full max-w-xl bg-light-surface dark:bg-dark-surface border-s border-light-outline-variant dark:border-dark-outline-variant min-h-screen max-h-screen overflow-y-auto p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div>
+          <span id="detailEyebrow" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"></span>
+          <h3 id="detailTitle" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h3>
+        </div>
+        <button type="button" onclick="closeDetailModal()" aria-label="Close detail" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="detailBody" class="flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & PROTOTYPE DATA (Clearly labeled as prototype sample data)
+    // =========================================================================
+    let currentView = 'dashboard';
+    let themeMode = 'light';
+    let isUrdu = false;
+
+    const navGroups = [
+      {
+        group: 'Overview',
+        items: [
+          { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' }
+        ]
+      },
+      {
+        group: 'Businesses',
+        items: [
+          { id: 'businesses-all', label: 'All Businesses', icon: 'domain' },
+          { id: 'businesses-retailers', label: 'Retailers', icon: 'storefront' },
+          { id: 'businesses-wholesalers', label: 'Wholesalers', icon: 'warehouse' },
+          { id: 'businesses-pending', label: 'Pending Approvals', icon: 'pending_actions' }
+        ]
+      },
+      {
+        group: 'Marketplace',
+        items: [
+          { id: 'discover-wholesalers', label: 'Discover Wholesalers', icon: 'travel_explore' },
+          { id: 'promotions', label: 'Promotion Management', icon: 'campaign' },
+          { id: 'ratings-reviews', label: 'Ratings & Reviews', icon: 'star_rate' }
+        ]
+      },
+      {
+        group: 'Advertising',
+        items: [
+          { id: 'ad-requests', label: 'Advertisement Requests', icon: 'rate_review' },
+          { id: 'ad-campaigns', label: 'Campaign Management', icon: 'ads_click' },
+          { id: 'ad-placements', label: 'Placements', icon: 'view_quilt' },
+          { id: 'ad-payments', label: 'Payment Verification', icon: 'payments' },
+          { id: 'ad-analytics', label: 'Advertisement Analytics', icon: 'monitoring' }
+        ]
+      },
+      {
+        group: 'Access Control',
+        items: [
+          { id: 'limited-features', label: 'Limited Features', icon: 'vpn_key' },
+          { id: 'access-requests', label: 'Access Requests', icon: 'rule_folder' }
+        ]
+      },
+      {
+        group: 'Communication',
+        items: [
+          { id: 'owner-messages', label: 'Owner Messages', icon: 'inbox' },
+          { id: 'owner-announcements', label: 'Owner Announcements', icon: 'campaign' },
+          { id: 'announcements', label: 'Announcements', icon: 'notifications_active' }
+        ]
+      },
+      {
+        group: 'Administration',
+        items: [
+          { id: 'audit-history', label: 'Activity & Audit History', icon: 'history' },
+          { id: 'platform-settings', label: 'Platform Settings', icon: 'tune' }
+        ]
+      }
+    ];
+
+    const state = {
+      bizTab: 'all',
+      bizSearch: '',
+      bizSort: 'date_desc',
+      auditSearch: '',
+      auditFilter: 'all',
+      discoverEnabled: true,
+      sponsoredEnabled: true,
+      promoFeeConfigured: true,
+      promoFeeAmount: 1500,
+      alloc: { banner: 30, native: 25, cards: 15, products: 10, video: 10, other: 10 },
+      businesses: [
+        {
+          id: 'KM-LHR-0482',
+          name: 'Bismillah General Store',
+          type: 'Retailer',
+          owner: 'Zaheer Ahmed',
+          email: 'zaheer@bismillahstore.pk',
+          phone: '0300-4112233',
+          category: 'Grocery & Karyana',
+          city: 'Lahore',
+          regDate: '2026-12-09',
+          approvalStatus: 'Pending',
+          accountStatus: 'Pending Review',
+          features: ['Core POS', 'Udhaar Khata'],
+          catalogueStatus: 'N/A',
+          publishedProducts: 0,
+          enquiriesCount: 4,
+          activitySummary: 'Registered via Onboarding · Offline POS active',
+          decisions: ['09 Dec 2026: Registration submitted (Pending Review)']
+        },
+        {
+          id: 'KM-KHI-0194',
+          name: 'Madina Super Mart',
+          type: 'Retailer',
+          owner: 'Tariq Siddiqui',
+          email: 'tariq@madinasuper.pk',
+          phone: '0321-3344556',
+          category: 'Supermarket',
+          city: 'Karachi',
+          regDate: '2026-11-18',
+          approvalStatus: 'Approved',
+          accountStatus: 'Active',
+          features: ['Core POS', 'Udhaar Khata', 'Customer Intelligence', 'AI Advisor'],
+          catalogueStatus: 'N/A',
+          publishedProducts: 0,
+          enquiriesCount: 12,
+          activitySummary: 'Daily POS & Customer Insights active',
+          decisions: ['02 Dec 2026: Granted Customer Intelligence', '19 Nov 2026: Business Approved']
+        },
+        {
+          id: 'KM-LHR-0910',
+          name: 'Al-Madina Grain & Sugar',
+          type: 'Wholesaler',
+          owner: 'Haji Ramzan',
+          email: 'sales@almadinagrain.pk',
+          phone: '0301-7788990',
+          category: 'Grains & Sugar',
+          city: 'Lahore',
+          regDate: '2026-12-08',
+          approvalStatus: 'Pending',
+          accountStatus: 'Pending Review',
+          features: ['Wholesaler Catalogue', 'Quotation Inbox'],
+          catalogueStatus: 'Draft (18 items)',
+          publishedProducts: 0,
+          enquiriesCount: 0,
+          activitySummary: 'Uploaded NTN & Akbari Mandi lease',
+          decisions: ['08 Dec 2026: Wholesaler application submitted']
+        },
+        {
+          id: 'KM-FSD-0311',
+          name: 'Crescent Tea Distributors',
+          type: 'Wholesaler',
+          owner: 'Kamran Malik',
+          email: 'orders@crescenttea.pk',
+          phone: '0300-5511223',
+          category: 'Tea & Beverages',
+          city: 'Faisalabad',
+          regDate: '2026-10-14',
+          approvalStatus: 'Approved',
+          accountStatus: 'Active',
+          features: ['Wholesaler Catalogue', 'Quotation Inbox', 'Sponsored Placement'],
+          catalogueStatus: 'Published',
+          publishedProducts: 42,
+          enquiriesCount: 29,
+          rating: 4.8,
+          reviewsCount: 19,
+          sponsored: true,
+          sponsorStart: '2026-12-01',
+          sponsorExpiry: '2026-12-31',
+          sponsorPriority: 1,
+          activitySummary: 'Active catalog + 1 pending ad payment verification',
+          decisions: ['01 Dec 2026: Sponsored placement activated', '15 Oct 2026: Business Approved']
+        },
+        {
+          id: 'KM-RWP-0207',
+          name: 'Sadiq Hardware & Paints',
+          type: 'Retailer',
+          owner: 'Nadeem Sadiq',
+          email: 'nadeem@sadiqhardware.pk',
+          phone: '0333-9090112',
+          category: 'Hardware',
+          city: 'Rawalpindi',
+          regDate: '2026-11-25',
+          approvalStatus: 'Approved',
+          accountStatus: 'Suspended',
+          features: ['Core POS'],
+          catalogueStatus: 'N/A',
+          publishedProducts: 0,
+          enquiriesCount: 1,
+          activitySummary: 'Suspended pending duplicate account review',
+          decisions: ['04 Dec 2026: Suspended (Duplicate store claim)']
+        },
+        {
+          id: 'KM-MLT-0119',
+          name: 'Multan Agro Wholesale',
+          type: 'Wholesaler',
+          owner: 'Bilal Qureshi',
+          email: 'bilal@multanagro.pk',
+          phone: '0345-8811002',
+          category: 'Edible Oil & Pulses',
+          city: 'Multan',
+          regDate: '2026-11-02',
+          approvalStatus: 'Approved',
+          accountStatus: 'Active',
+          features: ['Wholesaler Catalogue', 'Quotation Inbox'],
+          catalogueStatus: 'Published',
+          publishedProducts: 31,
+          enquiriesCount: 18,
+          rating: 4.6,
+          reviewsCount: 11,
+          sponsored: false,
+          sponsorStart: '',
+          sponsorExpiry: '',
+          sponsorPriority: 3,
+          activitySummary: 'Organic top-rated wholesaler in Multan',
+          decisions: ['03 Nov 2026: Wholesaler Approved']
+        },
+        {
+          id: 'KM-GUJ-0088',
+          name: 'Fake Mart Traders',
+          type: 'Wholesaler',
+          owner: 'Unknown',
+          email: 'spam@example.invalid',
+          phone: '0300-0000000',
+          category: 'General',
+          city: 'Gujranwala',
+          regDate: '2026-11-29',
+          approvalStatus: 'Rejected',
+          accountStatus: 'Blocked',
+          features: [],
+          catalogueStatus: 'Blocked',
+          publishedProducts: 0,
+          enquiriesCount: 0,
+          activitySummary: 'Blocked for invalid identity documentation',
+          decisions: ['30 Nov 2026: Rejected & Blocked (Invalid verification docs)']
+        }
+      ],
+      promotions: [
+        {
+          id: 'PRM-2026-07',
+          wholesalerId: 'KM-MLT-0119',
+          wholesalerName: 'Multan Agro Wholesale',
+          requestDate: '2026-12-09',
+          durationDays: 15,
+          feeRequired: true,
+          feeAmount: 1500,
+          paymentStatus: 'Payment Submitted',
+          approvalStatus: 'Pending',
+          expiryDate: 'Not Activated'
+        },
+        {
+          id: 'PRM-2026-04',
+          wholesalerId: 'KM-FSD-0311',
+          wholesalerName: 'Crescent Tea Distributors',
+          requestDate: '2026-11-30',
+          durationDays: 30,
+          feeRequired: true,
+          feeAmount: 1500,
+          paymentStatus: 'Payment Verified',
+          approvalStatus: 'Active',
+          expiryDate: '2026-12-31'
+        }
+      ],
+      reviews: [
+        {
+          id: 'REV-402',
+          wholesalerName: 'Crescent Tea Distributors',
+          reviewer: 'Verified Retailer #KM-LHR-0321',
+          rating: 5,
+          comment: 'Fast delivery and accurate wholesale cartons.',
+          reason: 'Reported: Suspected coordinated burst from shared subnet',
+          status: 'Reported'
+        },
+        {
+          id: 'REV-399',
+          wholesalerName: 'Multan Agro Wholesale',
+          reviewer: 'Verified Retailer #KM-MLT-0104',
+          rating: 4,
+          comment: 'Good oil rates, slight delay on unloading.',
+          reason: 'Reported: Competitor dispute flag',
+          status: 'Reported'
+        }
+      ],
+      adRequests: [
+        {
+          id: 'CMP-2026-019',
+          campaignName: 'Winter Tea Offer 2026',
+          advertiser: 'Crescent Tea Distributors',
+          phone: '0300-5511223',
+          format: 'Native Card',
+          placement: 'Retailer Dashboard Banner',
+          targetAudience: 'Grocery & Karyana (Punjab)',
+          headline: 'Crescent Gold Tea — 10% Wholesale Margin',
+          destination: 'https://crescenttea.pk/wholesale',
+          startDate: '2026-12-10',
+          endDate: '2026-12-25',
+          priority: 1,
+          freqCap: '2 / session',
+          agreedAmount: 15000,
+          paymentStatus: 'Payment Submitted',
+          approvalStatus: 'Pending Review',
+          campaignStatus: 'Paused'
+        },
+        {
+          id: 'CMP-2026-015',
+          campaignName: 'Basmati Wholesale Sack Offer',
+          advertiser: 'Al-Madina Grain & Sugar',
+          phone: '0301-7788990',
+          format: 'Banner Ad',
+          placement: 'Marketplace Advertisement Placement',
+          targetAudience: 'All Retailers',
+          headline: 'Super Kernel Basmati 25kg — Direct Mandi Rate',
+          destination: 'https://almadinagrain.pk/offers',
+          startDate: '2026-12-01',
+          endDate: '2026-12-20',
+          priority: 2,
+          freqCap: '1 / session',
+          agreedAmount: 12000,
+          paymentStatus: 'Payment Verified',
+          approvalStatus: 'Approved',
+          campaignStatus: 'Active'
+        }
+      ],
+      placements: [
+        { id: 'PLC-1', name: 'Retailer Dashboard Banner', enabled: true, maxPerSession: 2, note: 'Shown below summary cards; never blocks POS or billing.' },
+        { id: 'PLC-2', name: 'Wholesaler Dashboard Banner', enabled: true, maxPerSession: 1, note: 'Shown on Wholesaler overview only.' },
+        { id: 'PLC-3', name: 'Marketplace Advertisement Placement', enabled: true, maxPerSession: 2, note: 'Strictly labeled "Sponsored" above organic listings.' },
+        { id: 'PLC-4', name: 'Other Approved In-App Placements', enabled: false, maxPerSession: 1, note: 'Login, POS Checkout, and Khata Forms are permanently locked.' }
+      ],
+      accessRequests: [
+        {
+          id: 'ACC-101',
+          businessId: 'KM-LHR-0482',
+          businessName: 'Bismillah General Store',
+          feature: 'Customer Intelligence',
+          requestedOn: '2026-12-09',
+          status: 'Pending',
+          expiry: ''
+        },
+        {
+          id: 'ACC-098',
+          businessId: 'KM-KHI-0194',
+          businessName: 'Madina Super Mart',
+          feature: 'Customer Intelligence',
+          requestedOn: '2026-12-01',
+          status: 'Granted',
+          expiry: '2027-01-02'
+        }
+      ],
+      messages: [
+        {
+          id: 'MSG-9042',
+          fromBusiness: 'Bismillah General Store (KM-LHR-0482)',
+          senderType: 'Retailer',
+          subject: 'Request Customer Insights for Gulberg Branch',
+          body: 'Assalam-o-Alaikum, we record 40+ daily sales and would like Customer Insights enabled for our store.',
+          time: '09 Dec 2026 · 04:12 PM',
+          status: 'Open',
+          deliveryState: 'Received (Prototype Queue)',
+          reply: ''
+        },
+        {
+          id: 'MSG-9039',
+          fromBusiness: 'Multan Agro Wholesale (KM-MLT-0119)',
+          senderType: 'Wholesaler',
+          subject: 'Promotion Payment Reference #EP-88412',
+          body: 'Submitted one-time promotion fee reference for 15-day Discover Wholesalers placement.',
+          time: '09 Dec 2026 · 01:40 PM',
+          status: 'Open',
+          deliveryState: 'Received (Prototype Queue)',
+          reply: ''
+        }
+      ],
+      sentMessages: [
+        {
+          id: 'OUT-201',
+          target: 'All Approved Wholesalers',
+          type: 'Announcement',
+          subject: 'Updated Marketplace Transparency Guidelines',
+          time: '05 Dec 2026',
+          deliveryNote: 'Delivery tracking requires backend push service'
+        }
+      ],
+      auditLog: [
+        { action: 'Feature Access Granted', target: 'Madina Super Mart (KM-KHI-0194)', time: '02 Dec 2026 11:20', actor: 'Platform Owner', prev: 'Locked', next: 'Authorized', reason: '30-day pilot approved' },
+        { action: 'Business Suspended', target: 'Sadiq Hardware & Paints (KM-RWP-0207)', time: '04 Dec 2026 16:05', actor: 'Platform Owner', prev: 'Active', next: 'Suspended', reason: 'Duplicate store claim under review' },
+        { action: 'Promotion Approved', target: 'Crescent Tea Distributors (KM-FSD-0311)', time: '01 Dec 2026 09:45', actor: 'Platform Owner', prev: 'Pending', next: 'Active', reason: 'Manual payment verified' },
+        { action: 'Business Rejected', target: 'Fake Mart Traders (KM-GUJ-0088)', time: '30 Nov 2026 18:10', actor: 'Platform Owner', prev: 'Pending', next: 'Blocked', reason: 'Invalid verification documents' }
+      ],
+      settings: {
+        platformName: 'Karobar Manager',
+        tagline: 'Apke Karobar Ka Mukammal Digital Manager',
+        supportEmail: 'owner@karobarmanager.pk',
+        requireManualBizApproval: true,
+        allowRetailerSelfSignup: true,
+        requireWholesalerDocs: true,
+        discoverEnabled: true,
+        sponsoredEnabled: true,
+        promoOneTimeFeePkr: 1500,
+        manualAdPaymentOnly: true,
+        lockCustomerIntelligenceByDefault: true,
+        defaultLang: 'English + Urdu RTL',
+        enforceServerAuth: true
+      }
+    };
+
+    // =========================================================================
+    // NAVIGATION & SHELL HELPERS
+    // =========================================================================
+    function renderSidebar() {
+      const container = document.getElementById('sidebarNavGroups');
+      container.innerHTML = navGroups.map(g => `
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">${g.group}</span>
+          ${g.items.map(item => {
+            const active = currentView === item.id;
+            return `
+              <button type="button" onclick="navTo('${item.id}')" class="w-full min-h-10 px-gutter-sm rounded flex items-center gap-gutter-sm text-start font-label text-label-sm transition-colors duration-state-change ${active ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low'}">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">${item.icon}</span>
+                <span>${item.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function navTo(viewId, opts) {
+      currentView = viewId;
+      if (opts && opts.bizTab) state.bizTab = opts.bizTab;
+      toggleMobileNav(false);
+      renderSidebar();
+      renderCurrentView();
+    }
+
+    function toggleMobileNav(force) {
+      const sb = document.getElementById('ownerSidebar');
+      const bd = document.getElementById('mobileNavBackdrop');
+      const open = typeof force === 'boolean' ? force : sb.classList.contains('hidden');
+      sb.classList.toggle('hidden', !open);
+      sb.classList.toggle('flex', open);
+      bd.classList.toggle('hidden', !open);
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+    }
+
+    function hideToast() {
+      const b = document.getElementById('toastBanner');
+      b.classList.add('hidden');
+      b.classList.remove('flex');
+    }
+
+    function addAudit(action, target, prev, next, reason) {
+      const now = new Date();
+      const ts = now.toISOString().slice(0, 16).replace('T', ' ');
+      state.auditLog.unshift({
+        action,
+        target,
+        time: ts,
+        actor: 'Platform Owner (Prototype)',
+        prev: prev || '—',
+        next: next || '—',
+        reason: reason || '—'
+      });
+    }
+
+    // =========================================================================
+    // CONFIRMATION MODAL (With required reason for Reject / Suspend / Block)
+    // =========================================================================
+    let pendingConfirmCb = null;
+    let pendingRequireReason = false;
+
+    function openConfirmModal({ title, desc, requireReason, confirmLabel, onConfirm }) {
+      pendingConfirmCb = onConfirm;
+      pendingRequireReason = !!requireReason;
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').textContent = desc;
+      document.getElementById('confirmProceedBtn').textContent = confirmLabel || 'Confirm Action';
+      const rw = document.getElementById('confirmReasonWrap');
+      const ri = document.getElementById('confirmReasonInput');
+      const re = document.getElementById('confirmReasonErr');
+      ri.value = '';
+      re.classList.add('hidden');
+      rw.classList.toggle('hidden', !pendingRequireReason);
+      rw.classList.toggle('flex', pendingRequireReason);
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const m = document.getElementById('confirmModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      pendingConfirmCb = null;
+    }
+
+    function executeConfirmedAction() {
+      const reason = document.getElementById('confirmReasonInput').value.trim();
+      if (pendingRequireReason && !reason) {
+        document.getElementById('confirmReasonErr').classList.remove('hidden');
+        return;
+      }
+      const cb = pendingConfirmCb;
+      closeConfirmModal();
+      if (cb) cb(reason);
+    }
+
+    // =========================================================================
+    // DETAIL DRAWER MODAL
+    // =========================================================================
+    function openDetailModal(eyebrow, title, html) {
+      document.getElementById('detailEyebrow').textContent = eyebrow;
+      document.getElementById('detailTitle').textContent = title;
+      document.getElementById('detailBody').innerHTML = html;
+      const m = document.getElementById('detailModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detailModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Approved': 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container',
+        'Active': 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container',
+        'Granted': 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container',
+        'Payment Verified': 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container',
+        'Pending': 'bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container',
+        'Pending Review': 'bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container',
+        'Payment Submitted': 'bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container',
+        'Paused': 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant',
+        'Suspended': 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container',
+        'Rejected': 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container',
+        'Blocked': 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container',
+        'Reported': 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container'
+      };
+      const cls = map[status] || 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface';
+      return `<span class="px-gutter-sm py-0.5 rounded-full font-label text-label-sm ${cls}">${status}</span>`;
+    }
+
+    // =========================================================================
+    // BUSINESS ACTIONS
+    // =========================================================================
+    function actOnBusiness(id, action) {
+      const b = state.businesses.find(x => x.id === id);
+      if (!b) return;
+      const needReason = ['Reject', 'Suspend', 'Block'].includes(action);
+      openConfirmModal({
+        title: `${action} Business`,
+        desc: `Confirm "${action}" for ${b.name} (${b.id}). This updates prototype state and records an audit entry.`,
+        requireReason: needReason,
+        confirmLabel: action,
+        onConfirm: (reason) => {
+          const prev = `${b.approvalStatus} / ${b.accountStatus}`;
+          if (action === 'Approve') { b.approvalStatus = 'Approved'; b.accountStatus = 'Active'; }
+          if (action === 'Reject') { b.approvalStatus = 'Rejected'; b.accountStatus = 'Rejected'; }
+          if (action === 'Suspend') { b.accountStatus = 'Suspended'; }
+          if (action === 'Block') { b.accountStatus = 'Blocked'; }
+          if (action === 'Restore') { b.approvalStatus = 'Approved'; b.accountStatus = 'Active'; }
+          const next = `${b.approvalStatus} / ${b.accountStatus}`;
+          b.decisions.unshift(`Just now: ${action}${reason ? ' — ' + reason : ''}`);
+          addAudit(`Business ${action}d`, `${b.name} (${b.id})`, prev, next, reason);
+          showToast(`${b.name} updated to ${next} (Prototype).`);
+          renderCurrentView();
+        }
+      });
+    }
+
+    function openBusinessProfile(id) {
+      const b = state.businesses.find(x => x.id === id);
+      if (!b) return;
+      openDetailModal(b.id, b.name, `
+        <div class="flex flex-wrap gap-gutter-xs">${statusBadge(b.type)} ${statusBadge(b.approvalStatus)} ${statusBadge(b.accountStatus)}</div>
+        <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+          <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner</span><p>${b.owner}</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Phone</span><p>${b.phone}</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</span><p>${b.email}</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Location</span><p>${b.city}</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Category</span><p>${b.category}</p></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Registered</span><p>${b.regDate}</p></div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h4 class="font-headline text-title-md">Activity &amp; Access</h4>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${b.activitySummary}</p>
+          <p class="font-body text-body-sm">Enabled Modules: ${b.features.length ? b.features.join(', ') : 'None'}</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <h4 class="font-headline text-title-md">Edit Business Information (Prototype)</h4>
+          <input id="editBizName" type="text" value="${b.name}" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+          <input id="editBizCity" type="text" value="${b.city}" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+          <button type="button" onclick="saveBusinessEdit('${b.id}')" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Save Changes</button>
+        </div>
+        <div class="flex flex-col gap-1 pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <h4 class="font-headline text-title-md">Previous Decisions</h4>
+          <ul class="list-disc ps-5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            ${b.decisions.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+      `);
+    }
+
+    function saveBusinessEdit(id) {
+      const b = state.businesses.find(x => x.id === id);
+      if (!b) return;
+      const newName = document.getElementById('editBizName').value.trim();
+      const newCity = document.getElementById('editBizCity').value.trim();
+      if (!newName || !newCity) return;
+      b.name = newName;
+      b.city = newCity;
+      addAudit('Business Info Updated', `${b.name} (${b.id})`, 'Previous profile', 'Updated profile', 'Owner edit');
+      closeDetailModal();
+      showToast(`Updated ${b.name} in prototype state.`);
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+    function renderCurrentView() {
+      const container = document.getElementById('viewContainer');
+      const headerActions = document.getElementById('sectionHeaderActions');
+      headerActions.innerHTML = '';
+
+      const meta = navGroups.flatMap(g => g.items.map(i => ({ ...i, group: g.group }))).find(i => i.id === currentView);
+      document.getElementById('sectionEyebrow').textContent = meta ? meta.group : 'Owner Center';
+      document.getElementById('sectionTitle').textContent = meta ? meta.label : 'Dashboard';
+
+      if (currentView === 'dashboard') renderDashboard(container);
+      else if (currentView === 'businesses-all') renderBusinesses(container, 'all');
+      else if (currentView === 'businesses-retailers') renderBusinesses(container, 'retailers');
+      else if (currentView === 'businesses-wholesalers') renderBusinesses(container, 'wholesalers');
+      else if (currentView === 'businesses-pending') renderBusinesses(container, 'pending');
+      else if (currentView === 'discover-wholesalers') renderDiscoverWholesalers(container);
+      else if (currentView === 'promotions') renderPromotions(container);
+      else if (currentView === 'ratings-reviews') renderRatingsReviews(container);
+      else if (currentView === 'ad-requests') renderAdRequests(container);
+      else if (currentView === 'ad-campaigns') renderAdCampaigns(container);
+      else if (currentView === 'ad-placements') renderAdPlacements(container);
+      else if (currentView === 'ad-payments') renderAdPayments(container);
+      else if (currentView === 'ad-analytics') renderAdAnalytics(container);
+      else if (currentView === 'limited-features') renderLimitedFeatures(container);
+      else if (currentView === 'access-requests') renderAccessRequests(container);
+      else if (currentView === 'owner-messages') renderOwnerMessages(container);
+      else if (currentView === 'owner-announcements') renderOwnerAnnouncements(container);
+      else if (currentView === 'announcements') renderAnnouncements(container);
+      else if (currentView === 'audit-history') renderAuditHistory(container);
+      else if (currentView === 'platform-settings') renderPlatformSettings(container);
+    }
+
+    function renderDashboard(el) {
+      const total = state.businesses.length;
+      const retailers = state.businesses.filter(b => b.type === 'Retailer').length;
+      const wholesalers = state.businesses.filter(b => b.type === 'Wholesaler').length;
+      const pendingBiz = state.businesses.filter(b => b.approvalStatus === 'Pending').length;
+      const approvedBiz = state.businesses.filter(b => b.approvalStatus === 'Approved').length;
+      const suspendedBiz = state.businesses.filter(b => b.accountStatus === 'Suspended').length;
+      const pendingPromos = state.promotions.filter(p => p.approvalStatus === 'Pending').length;
+      const activeSponsored = state.businesses.filter(b => b.type === 'Wholesaler' && b.sponsored).length;
+      const pendingAds = state.adRequests.filter(a => a.approvalStatus === 'Pending Review').length;
+      const activeAds = state.adRequests.filter(a => a.campaignStatus === 'Active').length;
+      const pendingAccess = state.accessRequests.filter(a => a.status === 'Pending').length;
+
+      const cards = [
+        { title: 'Total Registered Businesses', val: total, sub: 'Sample prototype records', view: 'businesses-all', icon: 'domain' },
+        { title: 'Total Retailers', val: retailers, sub: 'Retailer accounts', view: 'businesses-retailers', icon: 'storefront' },
+        { title: 'Total Wholesalers', val: wholesalers, sub: 'Wholesaler accounts', view: 'businesses-wholesalers', icon: 'warehouse' },
+        { title: 'Pending Business Approvals', val: pendingBiz, sub: 'Awaiting owner review', view: 'businesses-pending', icon: 'pending_actions' },
+        { title: 'Approved Businesses', val: approvedBiz, sub: 'Verified businesses', view: 'businesses-all', tab: 'approved', icon: 'verified' },
+        { title: 'Suspended Businesses', val: suspendedBiz, sub: 'Restricted accounts', view: 'businesses-all', tab: 'suspended', icon: 'block' },
+        { title: 'Pending Promotion Requests', val: pendingPromos, sub: 'Wholesaler promotions', view: 'promotions', icon: 'campaign' },
+        { title: 'Active Sponsored Wholesalers', val: activeSponsored, sub: 'Clearly labeled Sponsored', view: 'discover-wholesalers', icon: 'workspace_premium' },
+        { title: 'Pending Advertisement Approvals', val: pendingAds, sub: 'Creative & payment check', view: 'ad-requests', icon: 'rate_review' },
+        { title: 'Active Advertisement Campaigns', val: activeAds, sub: 'In-app placements', view: 'ad-campaigns', icon: 'ads_click' },
+        { title: 'Limited Feature Access Requests', val: pendingAccess, sub: 'Customer Intelligence / AI', view: 'access-requests', icon: 'vpn_key' },
+        { title: 'Recent Platform Activities', val: state.auditLog.length, sub: 'Protected audit entries', view: 'audit-history', icon: 'history' }
+      ];
+
+      el.innerHTML = `
+        <div class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container font-body text-body-sm flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span><strong>Prototype Mode:</strong> Counts below reflect sample local records and your in-session actions, not live production database telemetry.</span>
+          <span class="font-mono text-mono-sm">No Subscriptions · No Retailer Fees</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          ${cards.map(c => `
+            <button type="button" onclick="navTo('${c.view}'${c.tab ? `, {bizTab: '${c.tab}'}` : ''})" class="text-start bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex items-start justify-between gap-gutter-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${c.title}</span>
+                <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">${c.val}</span>
+                <span class="font-body text-body-sm text-light-primary dark:text-dark-primary">${c.sub} →</span>
+              </div>
+              <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">${c.icon}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-title-md">Recent Platform Activities</h3>
+            <button type="button" onclick="navTo('audit-history')" class="font-label text-label-sm text-light-primary dark:text-dark-primary">View Full Audit Log</button>
+          </div>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+            ${state.auditLog.slice(0, 4).map(a => `
+              <div class="py-2 flex items-center justify-between gap-gutter-sm flex-wrap">
+                <span><strong>${a.action}</strong> · ${a.target}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${a.time}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBusinesses(el, presetTab) {
+      if (presetTab && currentView !== 'businesses-all') state.bizTab = presetTab;
+      const tabs = [
+        { id: 'all', label: 'All Businesses' },
+        { id: 'retailers', label: 'Retailers' },
+        { id: 'wholesalers', label: 'Wholesalers' },
+        { id: 'pending', label: 'Pending Approvals' },
+        { id: 'approved', label: 'Approved' },
+        { id: 'rejected', label: 'Rejected' },
+        { id: 'suspended', label: 'Suspended' },
+        { id: 'blocked', label: 'Blocked' }
+      ];
+
+      let list = state.businesses.filter(b => {
+        if (state.bizTab === 'retailers' && b.type !== 'Retailer') return false;
+        if (state.bizTab === 'wholesalers' && b.type !== 'Wholesaler') return false;
+        if (state.bizTab === 'pending' && b.approvalStatus !== 'Pending') return false;
+        if (state.bizTab === 'approved' && b.approvalStatus !== 'Approved') return false;
+        if (state.bizTab === 'rejected' && b.approvalStatus !== 'Rejected') return false;
+        if (state.bizTab === 'suspended' && b.accountStatus !== 'Suspended') return false;
+        if (state.bizTab === 'blocked' && b.accountStatus !== 'Blocked') return false;
+        const q = state.bizSearch.toLowerCase();
+        if (q && !(`${b.name} ${b.owner} ${b.email} ${b.city} ${b.id}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (state.bizSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      else list.sort((a, b) => b.regDate.localeCompare(a.regDate));
+
+      el.innerHTML = `
+        <div class="flex flex-wrap gap-gutter-xs">
+          ${tabs.map(t => `
+            <button type="button" onclick="state.bizTab='${t.id}'; renderCurrentView();" class="min-h-9 px-gutter-md rounded font-label text-label-sm ${state.bizTab === t.id ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant'}">${t.label}</button>
+          `).join('')}
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-sm items-center justify-between">
+          <input type="search" value="${state.bizSearch}" oninput="state.bizSearch=this.value; renderCurrentView();" placeholder="Search business name, owner, email, or city..." class="flex-1 min-w-[220px] min-h-10 px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+          <select onchange="state.bizSort=this.value; renderCurrentView();" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+            <option value="date_desc" ${state.bizSort === 'date_desc' ? 'selected' : ''}>Sort: Newest Registered</option>
+            <option value="name" ${state.bizSort === 'name' ? 'selected' : ''}>Sort: Business Name</option>
+          </select>
+        </div>
+
+        ${list.length === 0 ? `
+          <div class="p-gutter-xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            No businesses match the current filter or search query.
+          </div>
+        ` : `
+          <div class="flex flex-col gap-gutter-md">
+            ${list.map(b => `
+              <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-start justify-between gap-gutter-sm flex-wrap">
+                  <div>
+                    <div class="flex items-center gap-gutter-xs flex-wrap">
+                      <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">${b.id}</span>
+                      ${statusBadge(b.type)}
+                      ${statusBadge(b.approvalStatus)}
+                      ${statusBadge(b.accountStatus)}
+                    </div>
+                    <h3 class="font-headline text-title-md mt-1">${b.name}</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      Owner: ${b.owner} · ${b.email} · ${b.category} · ${b.city} · Reg: ${b.regDate}
+                    </p>
+                    ${b.type === 'Wholesaler' ? `<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Catalogue: ${b.catalogueStatus} · Published Products: ${b.publishedProducts} · Enquiries: ${b.enquiriesCount}</p>` : ''}
+                  </div>
+                  <button type="button" onclick="openBusinessProfile('${b.id}')" class="min-h-9 px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">View Profile</button>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <button type="button" onclick="actOnBusiness('${b.id}', 'Approve')" class="min-h-9 px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Approve</button>
+                  <button type="button" onclick="actOnBusiness('${b.id}', 'Reject')" class="min-h-9 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Reject</button>
+                  <button type="button" onclick="actOnBusiness('${b.id}', 'Suspend')" class="min-h-9 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Suspend</button>
+                  <button type="button" onclick="actOnBusiness('${b.id}', 'Block')" class="min-h-9 px-gutter-sm rounded border border-light-error dark:border-dark-error text-light-error dark:text-dark-error font-label text-label-sm">Block</button>
+                  <button type="button" onclick="actOnBusiness('${b.id}', 'Restore')" class="min-h-9 px-gutter-sm rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Restore</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function renderDiscoverWholesalers(el) {
+      const wholesalers = state.businesses.filter(b => b.type === 'Wholesaler' && b.approvalStatus === 'Approved');
+      const sponsored = wholesalers.filter(b => b.sponsored).sort((a, b) => a.sponsorPriority - b.sponsorPriority);
+      const bestRated = wholesalers.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-headline text-title-md">Discover Wholesalers</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Master visibility in Retailer App</p>
+            </div>
+            <button type="button" onclick="state.discoverEnabled=!state.discoverEnabled; addAudit('Owner Settings Changed','Discover Wholesalers',String(!state.discoverEnabled),String(state.discoverEnabled),'Toggle'); renderCurrentView();" class="min-h-9 px-gutter-md rounded font-label text-label-sm ${state.discoverEnabled ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'border border-light-outline-variant'}">${state.discoverEnabled ? 'Enabled' : 'Disabled'}</button>
+          </div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-headline text-title-md">Sponsored Placements</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Never alters organic star ratings</p>
+            </div>
+            <button type="button" onclick="state.sponsoredEnabled=!state.sponsoredEnabled; addAudit('Owner Settings Changed','Sponsored Placements',String(!state.sponsoredEnabled),String(state.sponsoredEnabled),'Toggle'); renderCurrentView();" class="min-h-9 px-gutter-md rounded font-label text-label-sm ${state.sponsoredEnabled ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'border border-light-outline-variant'}">${state.sponsoredEnabled ? 'Enabled' : 'Disabled'}</button>
+          </div>
+        </div>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-md">1. Sponsored Wholesalers (Clearly Labeled "Sponsored")</h3>
+          ${sponsored.length === 0 ? `<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No active sponsored wholesalers.</p>` : sponsored.map(w => `
+            <div class="p-gutter-md rounded bg-light-background dark:bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="flex items-center gap-gutter-xs"><span class="px-2 py-0.5 rounded bg-light-accent-gold text-light-on-accent-gold font-label text-label-sm">Sponsored</span><strong>${w.name}</strong></div>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Priority #${w.sponsorPriority} · ${w.sponsorStart} to ${w.sponsorExpiry} · Organic Rating: ${w.rating || 'N/A'}★</p>
+              </div>
+              <button type="button" onclick="wRemoveSponsor('${w.id}')" class="min-h-9 px-gutter-sm rounded border border-light-error dark:border-dark-error text-light-error dark:text-dark-error font-label text-label-sm">Remove Sponsorship</button>
+            </div>
+          `).join('')}
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-md">2. Best Rated Wholesalers &amp; 3. Other Eligible Wholesalers (Organic Order)</h3>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            ${bestRated.map(w => `
+              <div class="py-2 flex items-center justify-between gap-gutter-sm flex-wrap font-body text-body-sm">
+                <span><strong>${w.name}</strong> (${w.city}) · ${w.rating || 'Unrated'}★ (${w.reviewsCount || 0} verified reviews)</span>
+                <span class="font-mono text-mono-sm">${w.sponsored ? 'Also Sponsored' : 'Organic Only'}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    function wRemoveSponsor(id) {
+      const w = state.businesses.find(x => x.id === id);
+      if (!w) return;
+      openConfirmModal({
+        title: 'Remove Sponsorship',
+        desc: `Remove sponsored placement for ${w.name}? Organic rating remains unaffected.`,
+        requireReason: false,
+        confirmLabel: 'Remove',
+        onConfirm: () => {
+          w.sponsored = false;
+          addAudit('Sponsorship Removed', w.name, 'Sponsored', 'Organic Only', 'Owner removed');
+          showToast(`Sponsorship removed for ${w.name}.`);
+          renderCurrentView();
+        }
+      });
+    }
+
+    function renderPromotions(el) {
+      el.innerHTML = `
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-sm">
+          Optional one-time promotion requests only (No subscriptions or renewals). Paid promotions cannot be activated without verified payment.
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          ${state.promotions.map(p => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm flex-wrap">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">${p.id}</span>
+                  <h3 class="font-headline text-title-md">${p.wholesalerName}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Requested: ${p.requestDate} · Duration: ${p.durationDays} days · Fee: PKR ${p.feeAmount.toLocaleString()} · Expiry: ${p.expiryDate}
+                  </p>
+                </div>
+                <div class="flex gap-1">${statusBadge(p.paymentStatus)} ${statusBadge(p.approvalStatus)}</div>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="promoAct('${p.id}','Verify Payment')" class="min-h-9 px-gutter-sm rounded border border-light-outline-variant font-label text-label-sm">Verify Payment</button>
+                <button type="button" onclick="promoAct('${p.id}','Approve & Activate')" class="min-h-9 px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Approve &amp; Activate</button>
+                <button type="button" onclick="promoAct('${p.id}','Pause')" class="min-h-9 px-gutter-sm rounded border border-light-outline-variant font-label text-label-sm">Pause</button>
+                <button type="button" onclick="promoAct('${p.id}','Extend +15d')" class="min-h-9 px-gutter-sm rounded border border-light-outline-variant font-label text-label-sm">Extend +15d</button>
+                <button type="button" onclick="promoAct('${p.id}','Terminate')" class="min-h-9 px-gutter-sm rounded border border-light-error text-light-error font-label text-label-sm">Terminate</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function promoAct(id, act) {
+      const p = state.promotions.find(x => x.id === id);
+      if (!p) return;
+      if (act === 'Approve & Activate' && p.feeRequired && p.paymentStatus !== 'Payment Verified') {
+        showToast('Blocked: Verify manual payment before activating a paid promotion.');
+        return;
+      }
+      if (act === 'Verify Payment') {
+        p.paymentStatus = 'Payment Verified';
+        addAudit('Promotion Payment Verified', p.wholesalerName, 'Submitted', 'Verified', 'Manual receipt check');
+      } else if (act === 'Approve & Activate') {
+        p.approvalStatus = 'Active';
+        p.expiryDate = '2026-12-27';
+        const w = state.businesses.find(b => b.id === p.wholesalerId);
+        if (w) { w.sponsored = true; w.sponsorStart = '2026-12-12'; w.sponsorExpiry = '2026-12-27'; }
+        addAudit('Promotion Approved', p.wholesalerName, 'Pending', 'Active', 'Payment verified');
+      } else if (act === 'Pause') {
+        p.approvalStatus = 'Paused';
+        addAudit('Promotion Paused', p.wholesalerName, 'Active', 'Paused', 'Owner paused');
+      } else if (act === 'Extend +15d') {
+        p.durationDays += 15;
+        addAudit('Promotion Extended', p.wholesalerName, 'Active', `+15d (${p.durationDays}d)`, 'Owner extended');
+      } else if (act === 'Terminate') {
+        p.approvalStatus = 'Rejected';
+        addAudit('Promotion Terminated', p.wholesalerName, 'Active', 'Terminated', 'Owner terminated');
+      }
+      showToast(`${p.wholesalerName}: ${act} completed.`);
+      renderCurrentView();
+    }
+
+    function renderRatingsReviews(el) {
+      el.innerHTML = `
+        <div class="flex flex-col gap-gutter-md">
+          ${state.reviews.map(r => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">${r.id}</span>
+                  <h3 class="font-headline text-title-md">${r.wholesalerName} · ${r.rating}★</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${r.reviewer} · ${r.reason}</p>
+                </div>
+                ${statusBadge(r.status)}
+              </div>
+              <p class="p-gutter-sm rounded bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">"${r.comment}"</p>
+              <div class="flex gap-gutter-xs">
+                <button type="button" onclick="modReview('${r.id}','Approved')" class="min-h-9 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Restore Review</button>
+                <button type="button" onclick="modReview('${r.id}','Blocked')" class="min-h-9 px-gutter-md rounded border border-light-error text-light-error font-label text-label-sm">Hide Review</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function modReview(id, next) {
+      const r = state.reviews.find(x => x.id === id);
+      if (!r) return;
+      r.status = next;
+      addAudit('Review Moderated', `${r.id} (${r.wholesalerName})`, 'Reported', next, 'Owner review moderation');
+      showToast(`Review ${r.id} marked ${next}.`);
+      renderCurrentView();
+    }
+
+    function renderAdRequests(el) {
+      el.innerHTML = `
+        <div class="flex flex-col gap-gutter-md">
+          ${state.adRequests.map(a => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm flex-wrap">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-accent-gold dark:text-dark-accent-gold">${a.id}</span>
+                  <h3 class="font-headline text-title-md">${a.campaignName}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${a.advertiser} (${a.phone}) · ${a.placement} · ${a.format}</p>
+                </div>
+                <div class="flex gap-1">${statusBadge(a.paymentStatus)} ${statusBadge(a.approvalStatus)}</div>
+              </div>
+              <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Creative Preview</span>
+                <p class="font-title text-title-md mt-0.5">${a.headline}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Destination: ${a.destination}</p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="adAct('${a.id}','Approved')" class="min-h-9 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Approve Ad</button>
+                <button type="button" onclick="adAct('${a.id}','Corrections Requested')" class="min-h-9 px-gutter-md rounded border border-light-outline-variant font-label text-label-sm">Request Corrections</button>
+                <button type="button" onclick="adAct('${a.id}','Rejected')" class="min-h-9 px-gutter-md rounded border border-light-error text-light-error font-label text-label-sm">Reject</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function adAct(id, status) {
+      const a = state.adRequests.find(x => x.id === id);
+      if (!a) return;
+      openConfirmModal({
+        title: `Advertisement: ${status}`,
+        desc: `Set "${a.campaignName}" to ${status}?`,
+        requireReason: status === 'Rejected' || status === 'Corrections Requested',
+        confirmLabel: 'Confirm',
+        onConfirm: (reason) => {
+          const prev = a.approvalStatus;
+          a.approvalStatus = status;
+          if (status === 'Approved' && a.paymentStatus === 'Payment Verified') a.campaignStatus = 'Active';
+          addAudit(`Advertisement ${status}`, `${a.campaignName} (${a.id})`, prev, status, reason);
+          showToast(`${a.campaignName} updated to ${status}.`);
+          renderCurrentView();
+        }
+      });
+    }
+
+    function renderAdCampaigns(el) {
+      const total = Object.values(state.alloc).reduce((a, b) => a + b, 0);
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            ${state.adRequests.map(a => `
+              <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-title-md">${a.campaignName}</h3>
+                  ${statusBadge(a.campaignStatus)}
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Advertiser: ${a.advertiser} · Audience: ${a.targetAudience} · ${a.startDate} to ${a.endDate} · Priority #${a.priority} · Cap: ${a.freqCap}
+                </p>
+                <div class="flex gap-gutter-xs">
+                  <button type="button" onclick="aToggle('${a.id}')" class="min-h-9 px-gutter-md rounded border border-light-outline-variant font-label text-label-sm">${a.campaignStatus === 'Active' ? 'Pause Campaign' : 'Resume Campaign'}</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-md">Ad Format Distribution Engine</h3>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-full ${total === 100 ? 'bg-light-success-container text-light-on-success-container' : 'bg-light-error-container text-light-on-error-container'}">Total: ${total}%</span>
+            </div>
+            ${Object.entries(state.alloc).map(([k, v]) => `
+              <label class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-sm"><span class="capitalize">${k}</span><span class="font-mono tabular-nums">${v}%</span></div>
+                <input type="range" min="0" max="100" value="${v}" oninput="state.alloc['${k}']=parseInt(this.value,10)||0; renderCurrentView();" class="accent-light-primary">
+              </label>
+            `).join('')}
+            <button type="button" ${total !== 100 ? 'disabled' : ''} onclick="addAudit('Owner Settings Changed','Ad Format Distribution','Previous','Updated (100%)','Saved'); showToast('Distribution saved (Prototype).');" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm ${total !== 100 ? 'opacity-50' : ''}">Save &amp; Publish Distribution</button>
+          </article>
+        </div>
+      `;
+    }
+
+    function aToggle(id) {
+      const a = state.adRequests.find(x => x.id === id);
+      if (!a) return;
+      a.campaignStatus = a.campaignStatus === 'Active' ? 'Paused' : 'Active';
+      addAudit('Campaign Status Changed', a.campaignName, 'Toggle', a.campaignStatus, 'Owner control');
+      showToast(`${a.campaignName} is now ${a.campaignStatus}.`);
+      renderCurrentView();
+    }
+
+    function renderAdPlacements(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          ${state.placements.map(p => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-title-md">${p.name}</h3>
+                <button type="button" onclick="pToggle('${p.id}')" class="min-h-9 px-gutter-md rounded font-label text-label-sm ${p.enabled ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'border border-light-outline-variant'}">${p.enabled ? 'Enabled' : 'Disabled'}</button>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${p.note} · Max ${p.maxPerSession} / session</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function pToggle(id) {
+      const p = state.placements.find(x => x.id === id);
+      if (!p) return;
+      p.enabled = !p.enabled;
+      addAudit('Placement Updated', p.name, String(!p.enabled), String(p.enabled), 'Owner placement toggle');
+      showToast(`${p.name} ${p.enabled ? 'enabled' : 'disabled'}.`);
+      renderCurrentView();
+    }
+
+    function renderAdPayments(el) {
+      el.innerHTML = `
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-sm">
+          Manual payment verification only. No payment gateways or automatic financial transactions are connected.
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          ${state.adRequests.map(a => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-sm">${a.id}</span>
+                <h3 class="font-headline text-title-md">${a.campaignName} · PKR ${a.agreedAmount.toLocaleString()}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Advertiser: ${a.advertiser}</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                ${statusBadge(a.paymentStatus)}
+                <button type="button" onclick="verifyAdPay('${a.id}','Payment Verified')" class="min-h-9 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Confirm Payment</button>
+                <button type="button" onclick="verifyAdPay('${a.id}','Rejected')" class="min-h-9 px-gutter-md rounded border border-light-error text-light-error font-label text-label-sm">Reject Payment</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function verifyAdPay(id, next) {
+      const a = state.adRequests.find(x => x.id === id);
+      if (!a) return;
+      openConfirmModal({
+        title: `Manual Payment: ${next}`,
+        desc: `Confirm manual payment status "${next}" for ${a.campaignName} (PKR ${a.agreedAmount.toLocaleString()})?`,
+        requireReason: next === 'Rejected',
+        confirmLabel: 'Confirm',
+        onConfirm: (reason) => {
+          const prev = a.paymentStatus;
+          a.paymentStatus = next;
+          addAudit('Advertisement Payment Confirmed', `${a.campaignName} (${a.id})`, prev, next, reason || 'Manual receipt verified');
+          showToast(`Payment for ${a.id} set to ${next}.`);
+          renderCurrentView();
+        }
+      });
+    }
+
+    function renderAdAnalytics(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Genuine Impressions</span><p class="font-headline text-headline-md tabular-nums mt-1">0</p></div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Genuine Clicks</span><p class="font-headline text-headline-md tabular-nums mt-1">0</p></div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Recorded Events</span><p class="font-headline text-headline-md tabular-nums mt-1">0</p></div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Telemetry Status</span><p class="font-headline text-title-md text-light-warning dark:text-dark-warning mt-1">Awaiting Backend</p></div>
+        </div>
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl text-center flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md">No Recorded Event Telemetry Yet</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Impressions, clicks, and campaign performance will appear here only when real event tracking is connected. No fabricated metrics are displayed.
+          </p>
+        </article>
+      `;
+    }
+
+    function renderLimitedFeatures(el) {
+      el.innerHTML = `
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md">Locked State Preview in Retailer App</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            When a business lacks permission for <strong>Customer Intelligence</strong>, the Retailer App displays: <em>"Feature Locked — This feature is currently available to selected businesses. Request Access from Owner."</em>
+          </p>
+        </article>
+        <div class="flex flex-col gap-gutter-md">
+          ${state.businesses.filter(b => b.type === 'Retailer').map(b => {
+            const hasCI = b.features.includes('Customer Intelligence');
+            return `
+              <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+                <div>
+                  <span class="font-mono text-mono-sm">${b.id}</span>
+                  <h3 class="font-headline text-title-md">${b.name}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Customer Intelligence: ${hasCI ? 'Granted' : 'Locked'}</p>
+                </div>
+                <div class="flex gap-gutter-xs">
+                  <button type="button" onclick="toggleCI('${b.id}', true)" class="min-h-9 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Grant Access</button>
+                  <button type="button" onclick="toggleCI('${b.id}', false)" class="min-h-9 px-gutter-md rounded border border-light-error text-light-error font-label text-label-sm">Revoke</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleCI(id, grant) {
+      const b = state.businesses.find(x => x.id === id);
+      if (!b) return;
+      if (grant && !b.features.includes('Customer Intelligence')) b.features.push('Customer Intelligence');
+      if (!grant) b.features = b.features.filter(f => f !== 'Customer Intelligence');
+      addAudit(grant ? 'Feature Access Granted' : 'Feature Access Revoked', `${b.name} (${b.id})`, grant ? 'Locked' : 'Granted', grant ? 'Granted' : 'Locked', 'Customer Intelligence');
+      showToast(`Customer Intelligence ${grant ? 'granted to' : 'revoked from'} ${b.name}.`);
+      renderCurrentView();
+    }
+
+    function renderAccessRequests(el) {
+      el.innerHTML = `
+        <div class="flex flex-col gap-gutter-md">
+          ${state.accessRequests.map(r => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-sm">${r.id} · ${r.businessId}</span>
+                <h3 class="font-headline text-title-md">${r.businessName} — ${r.feature}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Requested: ${r.requestedOn} ${r.expiry ? '· Expires: ' + r.expiry : ''}</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                ${statusBadge(r.status)}
+                <button type="button" onclick="actAccessReq('${r.id}','Granted')" class="min-h-9 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Approve</button>
+                <button type="button" onclick="actAccessReq('${r.id}','Rejected')" class="min-h-9 px-gutter-md rounded border border-light-error text-light-error font-label text-label-sm">Reject</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function actAccessReq(id, next) {
+      const r = state.accessRequests.find(x => x.id === id);
+      if (!r) return;
+      r.status = next;
+      if (next === 'Granted') {
+        r.expiry = '2027-01-12';
+        const b = state.businesses.find(x => x.id === r.businessId);
+        if (b && !b.features.includes(r.feature)) b.features.push(r.feature);
+      }
+      addAudit(next === 'Granted' ? 'Feature Access Granted' : 'Feature Access Rejected', r.businessName, 'Pending', next, r.feature);
+      showToast(`Access request ${r.id} marked ${next}.`);
+      renderCurrentView();
+    }
+
+    function renderOwnerMessages(el) {
+      el.innerHTML = `
+        <div class="flex flex-col gap-gutter-md">
+          ${state.messages.map(m => `
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm flex-wrap">
+                <div>
+                  <span class="font-mono text-mono-sm">${m.id} · ${m.senderType}</span>
+                  <h3 class="font-headline text-title-md">${m.subject}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${m.fromBusiness} · ${m.time}</p>
+                </div>
+                ${statusBadge(m.status)}
+              </div>
+              <p class="p-gutter-sm rounded bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">${m.body}</p>
+              ${m.reply ? `<p class="font-body text-body-sm text-light-success dark:text-dark-success">Owner Reply (Prototype): ${m.reply}</p>` : ''}
+              <div class="flex gap-gutter-sm">
+                <input id="reply-${m.id}" type="text" placeholder="Write reply to ${m.senderType.toLowerCase()}..." class="flex-1 min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+                <button type="button" onclick="replyMsg('${m.id}')" class="min-h-10 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Send Reply</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function replyMsg(id) {
+      const inp = document.getElementById('reply-' + id);
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return;
+      const m = state.messages.find(x => x.id === id);
+      if (m) { m.reply = val; m.status = 'Replied'; }
+      state.sentMessages.unshift({ id: 'OUT-' + Date.now().toString().slice(-3), target: m.fromBusiness, type: 'Direct Reply', subject: m.subject, time: 'Just now', deliveryNote: 'Stored in prototype state; live delivery requires backend' });
+      showToast('Reply saved in prototype state.');
+      renderCurrentView();
+    }
+
+    function getActiveOwnerAnn() {
+      try {
+        const raw = localStorage.getItem('km_owner_announcement');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.expiresAt && Date.now() < parsed.expiresAt) return parsed;
+        if (parsed && parsed.expiresAt && Date.now() >= parsed.expiresAt) {
+          archiveOwnerAnn(parsed, 'Expired (3 days)');
+          localStorage.removeItem('km_owner_announcement');
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function getOwnerAnnHistory() {
+      try {
+        const raw = localStorage.getItem('km_owner_announcement_history');
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function archiveOwnerAnn(ann, endReason) {
+      try {
+        const hist = getOwnerAnnHistory();
+        hist.unshift({ ...ann, endReason, endedAt: Date.now() });
+        localStorage.setItem('km_owner_announcement_history', JSON.stringify(hist.slice(0, 10)));
+      } catch (e) {}
+    }
+
+    function formatRemaining(expiresAt) {
+      const ms = Math.max(0, expiresAt - Date.now());
+      const hrs = Math.floor(ms / 3600000);
+      const days = Math.floor(hrs / 24);
+      const remH = hrs % 24;
+      return `${days}d ${remH}h remaining`;
+    }
+
+    function renderOwnerAnnouncements(el) {
+      const active = getActiveOwnerAnn();
+      const history = getOwnerAnnHistory();
+      el.innerHTML = `
+        <div class="p-gutter-md rounded-md bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container font-body text-body-sm">
+          <strong>3-Day Auto-Expiry Rule:</strong> Published announcements appear in the compact <em>Message by Owner</em> banner on both <strong>Best Wholesalers</strong> and <strong>Discover Wholesalers</strong>, replacing the time-based greeting for 3 days (simulated local persistence).
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md">${active ? 'Create or Edit Announcement' : 'Create Announcement'}</h3>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Announcement Text Editor *</span>
+              <textarea id="ownerAnnInput" rows="3" oninput="previewOwnerAnn()" placeholder="Write short announcement for retailers (e.g. Eid Bazaar wholesale rates updated)..." class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">${active ? active.text : ''}</textarea>
+            </label>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Banner Preview</span>
+              <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container/60 dark:bg-dark-secondary-container/40 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">campaign</span>
+                <div>
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary block">Message by Owner</span>
+                  <p id="ownerAnnPreviewText" class="font-body text-body-sm">${active ? active.text : 'Good Morning! (Default time-based greeting when empty)'}</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <button type="button" onclick="publishOwnerAnn()" class="min-h-10 px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">${active ? 'Update Active Text' : 'Publish (3 Days)'}</button>
+              ${active ? `<button type="button" onclick="removeOwnerAnn()" class="min-h-10 px-gutter-md rounded border border-light-error text-light-error font-label text-label-sm">Remove Announcement</button>` : ''}
+            </div>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-md">Active Announcement</h3>
+              ${active ? statusBadge('Active') : statusBadge('Paused')}
+            </div>
+            ${active ? `
+              <div class="p-gutter-md rounded bg-light-background dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs font-body text-body-sm">
+                <p class="font-medium text-light-on-surface dark:text-dark-on-surface">"${active.text}"</p>
+                <p><strong>Publication Date:</strong> ${new Date(active.publishedAt).toLocaleString()}</p>
+                <p><strong>Expiry Date (Auto 3d):</strong> ${new Date(active.expiresAt).toLocaleString()}</p>
+                <p class="text-light-primary dark:text-dark-primary"><strong>Remaining Time:</strong> ${formatRemaining(active.expiresAt)}</p>
+              </div>
+            ` : `
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                No active announcement. Both Best Wholesalers and Discover Wholesalers currently display the automatic time-based greeting.
+              </p>
+            `}
+
+            <h4 class="font-headline text-title-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">Previous Announcements</h4>
+            ${history.length === 0 ? `<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No previous announcements recorded in this session.</p>` : `
+              <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+                ${history.map(h => `
+                  <div class="py-2">
+                    <p class="font-medium">${h.text}</p>
+                    <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Published: ${new Date(h.publishedAt).toLocaleDateString()} · ${h.endReason}</p>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </article>
+        </div>
+      `;
+    }
+
+    function previewOwnerAnn() {
+      const val = document.getElementById('ownerAnnInput').value.trim();
+      document.getElementById('ownerAnnPreviewText').textContent = val || 'Good Morning! (Default time-based greeting when empty)';
+    }
+
+    function publishOwnerAnn() {
+      const val = document.getElementById('ownerAnnInput').value.trim();
+      if (!val) { showToast('Please enter announcement text before publishing.'); return; }
+      const existing = getActiveOwnerAnn();
+      const now = Date.now();
+      const payload = existing
+        ? { ...existing, text: val }
+        : { id: 'ANN-' + now.toString().slice(-4), text: val, publishedAt: now, expiresAt: now + 3 * 24 * 60 * 60 * 1000 };
+      try { localStorage.setItem('km_owner_announcement', JSON.stringify(payload)); } catch (e) {}
+      addAudit(existing ? 'Owner Announcement Edited' : 'Owner Announcement Published', 'Best & Discover Wholesalers', existing ? existing.text : 'Greeting', val, '3-day banner');
+      showToast(existing ? 'Active announcement updated (expiry timer preserved).' : 'Announcement published for 3 days on Best & Discover Wholesalers.');
+      renderCurrentView();
+    }
+
+    function removeOwnerAnn() {
+      const existing = getActiveOwnerAnn();
+      if (existing) archiveOwnerAnn(existing, 'Removed by Owner');
+      try { localStorage.removeItem('km_owner_announcement'); } catch (e) {}
+      addAudit('Owner Announcement Removed', 'Best & Discover Wholesalers', existing ? existing.text : 'Active', 'Time-based greeting', 'Manual removal');
+      showToast('Announcement removed. Marketplace banners returned to time-based greeting.');
+      renderCurrentView();
+    }
+
+    function renderAnnouncements(el) {
+      el.innerHTML = `
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-md">Send Group Announcement</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <select id="annTarget" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+              <option>All Approved Businesses</option>
+              <option>Retailers Only</option>
+              <option>Wholesalers Only</option>
+            </select>
+            <input id="annSubj" type="text" placeholder="Announcement Subject *" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+          </div>
+          <textarea id="annBody" rows="3" placeholder="Message body..." class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm"></textarea>
+          <button type="button" onclick="sendAnn()" class="self-start min-h-10 px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Send Announcement (Prototype)</button>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md">Previously Sent Messages</h3>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+            ${state.sentMessages.map(s => `
+              <div class="py-2 flex justify-between gap-gutter-sm flex-wrap">
+                <span><strong>${s.subject}</strong> → ${s.target}</span>
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">${s.time} · ${s.deliveryNote}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    function sendAnn() {
+      const target = document.getElementById('annTarget').value;
+      const subj = document.getElementById('annSubj').value.trim();
+      if (!subj) { showToast('Enter an announcement subject.'); return; }
+      state.sentMessages.unshift({ id: 'OUT-' + Date.now().toString().slice(-3), target, type: 'Announcement', subject: subj, time: 'Just now', deliveryNote: 'Prototype only' });
+      addAudit('Announcement Sent', target, '—', subj, 'Owner broadcast');
+      showToast(`Announcement queued for ${target} (Prototype).`);
+      renderCurrentView();
+    }
+
+    function renderAuditHistory(el) {
+      const q = state.auditSearch.toLowerCase();
+      const rows = state.auditLog.filter(a => !q || `${a.action} ${a.target} ${a.reason}`.toLowerCase().includes(q));
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <input type="search" value="${state.auditSearch}" oninput="state.auditSearch=this.value; renderCurrentView();" placeholder="Search audit records..." class="flex-1 min-w-[220px] min-h-10 px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Protected Immutable Log (Prototype)</span>
+        </div>
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-start border-collapse font-body text-body-sm">
+            <thead class="bg-light-surface-container-low dark:bg-dark-surface-container">
+              <tr>
+                <th class="p-gutter-sm text-start font-label text-label-sm">Action</th>
+                <th class="p-gutter-sm text-start font-label text-label-sm">Target Business</th>
+                <th class="p-gutter-sm text-start font-label text-label-sm">Date &amp; Time</th>
+                <th class="p-gutter-sm text-start font-label text-label-sm">Previous → New</th>
+                <th class="p-gutter-sm text-start font-label text-label-sm">Reason</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              ${rows.map(r => `
+                <tr>
+                  <td class="p-gutter-sm font-medium">${r.action}</td>
+                  <td class="p-gutter-sm">${r.target}</td>
+                  <td class="p-gutter-sm font-mono text-mono-sm">${r.time}</td>
+                  <td class="p-gutter-sm">${r.prev} → ${r.next}</td>
+                  <td class="p-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${r.reason}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderPlatformSettings(el) {
+      const groups = [
+        'Platform Information', 'Business Registration Settings', 'Retailer Settings',
+        'Wholesaler Settings', 'Discover Wholesalers Settings', 'Sponsored Placement Settings (One-Time Fee Only)',
+        'Advertisement Settings', 'Limited Feature Settings', 'Notification Settings',
+        'Language Settings', 'Security & Server-Side Authorization Settings'
+      ];
+      el.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md">Core Platform &amp; Business Rules</h3>
+            <label class="flex flex-col gap-1 font-body text-body-sm">
+              <span class="font-label text-label-sm">Platform Name</span>
+              <input id="setName" type="text" value="${state.settings.platformName}" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low">
+            </label>
+            <label class="flex flex-col gap-1 font-body text-body-sm">
+              <span class="font-label text-label-sm">Optional One-Time Promotion Fee (PKR · No Subscriptions)</span>
+              <input id="setPromoFee" type="number" value="${state.settings.promoOneTimeFeePkr}" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low">
+            </label>
+            <label class="flex items-center gap-2 font-body text-body-sm"><input type="checkbox" checked class="rounded accent-light-primary"> Require Manual Owner Approval for New Businesses</label>
+            <label class="flex items-center gap-2 font-body text-body-sm"><input type="checkbox" checked class="rounded accent-light-primary"> Lock Customer Intelligence by Default</label>
+            <label class="flex items-center gap-2 font-body text-body-sm"><input type="checkbox" checked class="rounded accent-light-primary"> Enforce Server-Side Owner Authorization (Production Rule)</label>
+            <button type="button" onclick="saveSettings()" class="mt-2 min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Save Platform Settings</button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md">Configured Settings Modules</h3>
+            <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+              ${groups.map(g => `<li class="py-1.5 flex items-center justify-between"><span>${g}</span><span class="font-label text-label-sm text-light-success dark:text-dark-success">Configured</span></li>`).join('')}
+            </ul>
+          </article>
+        </div>
+      `;
+    }
+
+    function saveSettings() {
+      state.settings.platformName = document.getElementById('setName').value.trim() || 'Karobar Manager';
+      state.settings.promoOneTimeFeePkr = parseInt(document.getElementById('setPromoFee').value, 10) || 0;
+      addAudit('Owner Settings Changed', state.settings.platformName, 'Previous config', 'Updated config', 'Settings saved');
+      showToast('Platform settings saved in prototype state and logged to Audit History.');
+      renderCurrentView();
+    }
+
+    function toggleLang() {
+      isUrdu = !isUrdu;
+      document.documentElement.dir = isUrdu ? 'rtl' : 'ltr';
+      document.documentElement.lang = isUrdu ? 'ur' : 'en';
+      document.getElementById('langBtn').textContent = isUrdu ? 'EN' : 'اردو';
+      document.getElementById('hdrTitle').textContent = isUrdu ? 'اونر کنٹرول سینٹر' : 'Owner Control Center';
+    }
+
+    function cycleTheme() {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', themeMode === 'dark');
+      document.getElementById('themeIcon').textContent = themeMode === 'dark' ? 'light_mode' : 'dark_mode';
+    }
+
+    renderSidebar();
+    renderCurrentView();
+  </script>
+
+
+</body></html>

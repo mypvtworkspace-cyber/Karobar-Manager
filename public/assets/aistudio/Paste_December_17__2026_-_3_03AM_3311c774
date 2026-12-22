@@ -1,0 +1,155 @@
+Haan, samajh gaya! Tum keh rahe ho ke **sirf additional requirements nahi chahiyein; poora architecture diagram ke saath ek complete, powerful master prompt chahiye**, jisme Firebase, Firestore, Cloud Functions, Android UI, Owner Center aur saare workflows ka connection bhi clearly samjhaya gaya ho.
+
+Pehle wale prompt mein architecture diagram tha, lekin naye KMR/KMW profile system aur verification workflow ko us diagram mein properly integrate karna zaroori hai.
+
+Yeh updated architecture hai:
+
+## **Karobar Manager — Integrated System Architecture**
+
+\#chatgpt-mermaid-\_r_oo\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_oo\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_oo\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_oo\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_oo\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_oo\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_oo\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_oo\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_oo\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_oo\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oo\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oo\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_oo\_ p{margin:0;}#chatgpt-mermaid-\_r_oo\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_oo\_ .label text,#chatgpt-mermaid-\_r_oo\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ .node rect,#chatgpt-mermaid-\_r_oo\_ .node circle,#chatgpt-mermaid-\_r_oo\_ .node ellipse,#chatgpt-mermaid-\_r_oo\_ .node polygon,#chatgpt-mermaid-\_r_oo\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .rough-node .label text,#chatgpt-mermaid-\_r_oo\_ .node .label text,#chatgpt-mermaid-\_r_oo\_ .image-shape .label,#chatgpt-mermaid-\_r_oo\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_oo\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .rough-node .label,#chatgpt-mermaid-\_r_oo\_ .node .label,#chatgpt-mermaid-\_r_oo\_ .image-shape .label,#chatgpt-mermaid-\_r_oo\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_oo\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_oo\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oo\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oo\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_oo\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_oo\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oo\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oo\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_oo\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_oo\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oo\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_oo\_ .icon-shape,#chatgpt-mermaid-\_r_oo\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_oo\_ .icon-shape p,#chatgpt-mermaid-\_r_oo\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_oo\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_oo\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oo\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_oo\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_oo\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_oo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_oo\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_oo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_oo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oo\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_oo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oo\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_oo\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_oo\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_oo\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_oo\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .node rect,#chatgpt-mermaid-\_r_oo\_ .node circle,#chatgpt-mermaid-\_r_oo\_ .node ellipse,#chatgpt-mermaid-\_r_oo\_ .node polygon,#chatgpt-mermaid-\_r_oo\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_oo\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_oo\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_oo\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_oo\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oo\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Karobar Manager Android AppWelcome / Intro ScreenLogin / Create AccountFirebase AuthenticationCloud Functions: AccountProvisioningBusiness Account TypeRetailer Profile + KMR IDWholesaler Profile + KMW IDSponsor ApplicationFirestore: Permanent ProfilesVerification & Feature AccessServiceOwner Control CenterSearch KMR / KMWVerify / Approve / RejectFeature Unlock / LockWholesaler Fee & EntitlementAuthorized Retailer PortalAuthorized Wholesaler PortalPOS / Inventory / LedgersCatalogue / Orders /PromotionsMarketplaceRatings / Best WholesellersSponsor & CampaignManagementOwner Approval / ManualPaymentAdvertising DeliveryAnnouncements / Notifications/ AuditRetailerWholesalerSponsor
+
+## **Database aur synchronization architecture**
+
+\#chatgpt-mermaid-\_r_op\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_op\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_op\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_op\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_op\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_op\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_op\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_op\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_op\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_op\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_op\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_op\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_op\_ p{margin:0;}#chatgpt-mermaid-\_r_op\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_op\_ .label text,#chatgpt-mermaid-\_r_op\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ .node rect,#chatgpt-mermaid-\_r_op\_ .node circle,#chatgpt-mermaid-\_r_op\_ .node ellipse,#chatgpt-mermaid-\_r_op\_ .node polygon,#chatgpt-mermaid-\_r_op\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .rough-node .label text,#chatgpt-mermaid-\_r_op\_ .node .label text,#chatgpt-mermaid-\_r_op\_ .image-shape .label,#chatgpt-mermaid-\_r_op\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_op\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .rough-node .label,#chatgpt-mermaid-\_r_op\_ .node .label,#chatgpt-mermaid-\_r_op\_ .image-shape .label,#chatgpt-mermaid-\_r_op\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_op\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_op\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_op\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_op\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_op\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_op\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_op\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_op\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_op\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_op\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_op\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_op\_ .icon-shape,#chatgpt-mermaid-\_r_op\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_op\_ .icon-shape p,#chatgpt-mermaid-\_r_op\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_op\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_op\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_op\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_op\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_op\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_op\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_op\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_op\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_op\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_op\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_op\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_op\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_op\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_op\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_op\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_op\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_op\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .node rect,#chatgpt-mermaid-\_r_op\_ .node circle,#chatgpt-mermaid-\_r_op\_ .node ellipse,#chatgpt-mermaid-\_r_op\_ .node polygon,#chatgpt-mermaid-\_r_op\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_op\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_op\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_op\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_op\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_op\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Jetpack Compose UIViewModelsRepositoriesRoom Local DatabaseDurable OutboxWorkManager SyncCoordinatorAuthenticated Cloud FunctionsAuthorization & ValidationFirestore TransactionsPermanent Business RecordsKMR / KMW ID CountersFeature EntitlementsApproval & Payment HistoriesAudit EventsFCM NotificationsFirebase StorageSearch Index FieldsServer AcknowledgementRoom ReconciliationUpdated Android UI
+
+## **KMR / KMW ID allocation ka actual flow**
+
+\#chatgpt-mermaid-\_r_oq\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_oq\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_oq\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_oq\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_oq\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_oq\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_oq\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_oq\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_oq\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_oq\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oq\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oq\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_oq\_ p{margin:0;}#chatgpt-mermaid-\_r_oq\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_oq\_ .label text,#chatgpt-mermaid-\_r_oq\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ .node rect,#chatgpt-mermaid-\_r_oq\_ .node circle,#chatgpt-mermaid-\_r_oq\_ .node ellipse,#chatgpt-mermaid-\_r_oq\_ .node polygon,#chatgpt-mermaid-\_r_oq\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .rough-node .label text,#chatgpt-mermaid-\_r_oq\_ .node .label text,#chatgpt-mermaid-\_r_oq\_ .image-shape .label,#chatgpt-mermaid-\_r_oq\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_oq\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .rough-node .label,#chatgpt-mermaid-\_r_oq\_ .node .label,#chatgpt-mermaid-\_r_oq\_ .image-shape .label,#chatgpt-mermaid-\_r_oq\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_oq\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_oq\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oq\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oq\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_oq\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_oq\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oq\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oq\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_oq\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_oq\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oq\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_oq\_ .icon-shape,#chatgpt-mermaid-\_r_oq\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_oq\_ .icon-shape p,#chatgpt-mermaid-\_r_oq\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_oq\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_oq\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oq\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_oq\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_oq\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_oq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_oq\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_oq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_oq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oq\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_oq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oq\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_oq\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_oq\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_oq\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_oq\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .node rect,#chatgpt-mermaid-\_r_oq\_ .node circle,#chatgpt-mermaid-\_r_oq\_ .node ellipse,#chatgpt-mermaid-\_r_oq\_ .node polygon,#chatgpt-mermaid-\_r_oq\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_oq\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_oq\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_oq\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_oq\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oq\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}User creates accountFirebase Auth UIDCloud Function: ProvisionProfileExisting profile for UID?Recover existing profile and IDAccount TypeAtomic KMR CounterTransactionAtomic KMW CounterTransactionCreate permanent KMR profileCreate permanent KMW profileInitial verification: PENDINGProfile ID returned to AndroidProfile visible, protectedfeatures lockedOwner Center ID SearchVerification and featureauthorizationYesNoRetailerWholesaler
+
+**Ek important correction:** Firebase Authentication UID aur KMR/KMW profile ID do alag identifiers rahenge. UID authentication aur security ke liye hai; KMR/KMW business profile identification aur Owner Center search ke liye. Dono ko kabhi ek doosre ka replacement nahi banana.
+
+## **Updated master prompt mein yeh implementation command bhi add karo**
+
+# MASTER ARCHITECTURE INTEGRATION COMMAND — PHASE 6
+
+Integrate the complete KMR/KMW permanent profile identity system into the existing Karobar Manager architecture.
+
+Do not treat profile IDs, verification, feature unlocking, Owner Center search, Login, Create Account or introductory animations as isolated additions.
+
+Implement one integrated workflow across:
+
+1. Android Compose UI.
+2. Authentication and session management.
+3. Firebase Authentication.
+4. Cloud Functions.
+5. Firestore.
+6. Firestore Security Rules.
+7. Firebase Storage where required.
+8. Firebase Cloud Messaging.
+9. Room.
+10. WorkManager.
+11. Owner Control Center.
+12. Retailer Portal.
+13. Wholesaler Portal.
+14. Sponsor Portal.
+15. Marketplace.
+16. Advertising.
+17. Audit and notification systems.
+
+Before implementation, produce architecture diagrams showing:
+
+- Application architecture.
+- Authentication and account provisioning.
+- KMR/KMW ID allocation.
+- Verification and feature authorization.
+- Owner Center administrative workflows.
+- Wholesaler fee and entitlement lifecycle.
+- Sponsor and advertising lifecycle.
+- Offline synchronization.
+- Firebase/Firestore data relationships.
+- Release and deployment workflow.
+
+Every diagram must represent actual existing or planned components accurately. Clearly distinguish implemented, partially implemented and proposed components.
+
+## Mandatory database contract
+
+Define the actual Firestore schema after inspecting existing collections.
+
+At minimum, identify the existing or required equivalents for:
+
+- User identity.
+- Business profile.
+- Profile ID mapping.
+- Profile ID counters.
+- Verification applications.
+- Feature entitlements.
+- Wholesaler approval history.
+- Wholesaler payment records.
+- Sponsor applications.
+- Campaigns.
+- Support requests.
+- Notifications.
+- Announcements.
+- Audit events.
+- Configuration versions.
+
+For each collection/document specify:
+
+- Document ID strategy.
+- Field names and types.
+- Owning UID.
+- Business ID relationship.
+- Read permissions.
+- Write permissions.
+- Server-only fields.
+- Index requirements.
+- Migration requirements.
+
+Use atomic server-side profile provisioning and idempotent ID allocation. Never let Android clients allocate or modify permanent KMR/KMW identifiers.
+
+## Mandatory Owner Center behavior
+
+The Owner Center must provide a unified profile search.
+
+A search for KMR-09987 must retrieve the correct Retailer profile.
+
+A search for KMW-09987 must retrieve the correct Wholesaler profile.
+
+The Owner must be able to review verification, approval, feature access, payment/entitlement status, account history and audit records according to the account type.
+
+Feature unlocking must be granular, server-authoritative, immediately enforceable by backend services and independently auditable.
+
+## Mandatory user experience
+
+A newly registered Retailer or Wholesaler receives a permanent profile immediately.
+
+Their profile remains accessible while restricted features remain locked.
+
+When a protected feature is tapped, show the correct Urdu or English explanation and provide Contact Owner and View My Profile actions.
+
+If no configured external Owner contact method exists, create a persistent in-app support request visible to the Owner.
+
+## Mandatory verification
+
+Test ID uniqueness under concurrent registration, repeated provisioning requests, reinstall, account recovery, cross-account access, unauthorized feature unlocking and exact entitlement expiry boundaries.
+
+Verify Firestore Security Rules and Cloud Functions independently.
+
+## Mandatory introduction and authentication
+
+Improve the existing intro screen using lightweight animations without delaying Login or Create Account.
+
+Repair the actual Login and Create Account workflows, preserving existing Firebase identities and sessions.
+
+## Mandatory final evidence
+
+Produce:
+
+- Integrated architecture diagrams.
+- Firestore schema and security matrix.
+- KMR/KMW ID allocation report.
+- Account provisioning report.
+- Verification and feature-access report.
+- Owner Center administrative gap register.
+- Login/Create Account audit.
+- Intro animation and accessibility audit.
+- Automated regression results.
+- Final release readiness decision.
+
+Never fabricate completed components or successful tests.
+
+Implement, test and document the actual integration. Continue through all feasible engineering work and stop only for a genuine external blocker that is precisely documented.
+
+FINAL RULE: THE ARCHITECTURE DIAGRAM MUST MATCH THE IMPLEMENTATION. EVERY PROFILE, ID, FEATURE PERMISSION, PAYMENT, APPROVAL AND OWNER ACTION MUST HAVE A REAL DATA FLOW AND SERVER-ENFORCED SECURITY.
+
+Ab is tarah architecture sirf decorative diagram nahi rahega: har arrow ke peeche actual Firebase/Firestore operation, authorization aur test define karna hoga.

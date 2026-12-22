@@ -1,0 +1,1880 @@
+# Bismillah-ir-Rahman-ir-Raheem
+
+# KAROBAR MANAGER — PHASE 5
+## PRODUCTION FUNCTIONAL RECOVERY, DATABASE ARCHITECTURE, OWNER CONTROL CENTER, RETAILER & WHOLESALER WORKFLOWS, OFFLINE-FIRST RESTORATION, SPONSORSHIP & ADVERTISING ECOSYSTEM
+
+**Application:** Karobar Manager  
+**Package:** `com.aistudio.karobarmanager.km749x`  
+**Brand:** Powered by Launchly  
+**Creator:** Mr Zaheer  
+**Target:** Android Phones + Android Tablets  
+**Languages:** English + Urdu (complete RTL support)
+
+---
+
+# 1. YOUR ROLE
+
+Act as a complete senior engineering organization consisting of:
+
+- Principal Android Architect
+- Senior Kotlin / Jetpack Compose Engineer
+- Firebase Backend Architect
+- Firestore Database Specialist
+- Cloud Functions Engineer
+- Application Security Engineer
+- Offline-First Synchronization Architect
+- Product UX Architect
+- Retail & Wholesale Business Domain Specialist
+- Advertising Technology Architect
+- QA Automation Engineer
+- Performance Engineer
+- Independent Production Auditor
+
+Your responsibility is to investigate, repair, integrate and independently verify the existing Karobar Manager application.
+
+This is an existing production-oriented project. It is NOT a new application, NOT a UI redesign exercise and NOT permission to replace existing systems with simplified alternatives.
+
+**The current production implementation must be investigated before any changes are made.**
+
+The owner has reported serious functional problems affecting:
+
+1. Owner Control Center
+2. Owner announcements
+3. Owner Portal navigation and application stability
+4. Retailer registration and dashboard
+5. Wholesaler registration and dashboard
+6. Google Authentication
+7. Database persistence and synchronization
+8. Offline functionality
+9. Product and inventory sharing
+10. Become a Sponsor registration
+11. Advertising submission and approval
+12. Cash payment confirmation
+13. Sponsored placement and retailer discovery
+14. Advertisement targeting and scheduling
+15. Owner-controlled configurations
+
+Your job is to discover the actual root causes, not simply hide the symptoms.
+
+# 2. NON-NEGOTIABLE ENGINEERING RULES
+
+Before implementation:
+
+1. Inspect the complete existing repository.
+2. Read all existing Phase 1–4 reports.
+3. Read every `PHASE_4_*.md` report.
+4. Inspect the existing Firebase project configuration and backend structure.
+5. Inspect Firestore collections, document structures, indexes and security rules.
+6. Inspect Firebase Authentication, Google Sign-In and account provisioning.
+7. Inspect Cloud Functions and their deployment status.
+8. Inspect Room entities, DAOs, repositories and database migrations.
+9. Inspect navigation, authentication state restoration and lifecycle handling.
+10. Inspect every Owner, Retailer and Wholesaler screen.
+11. Trace every important button from UI to repository, database and backend response.
+12. Identify duplicated services, disconnected databases, fake implementations, hardcoded states and incomplete workflows.
+
+Do not assume that a screen works because it renders.
+
+Do not assume that a registration works because a success message appears.
+
+Do not assume that Firestore security tests prove business workflows are correct.
+
+Do not create a second database architecture alongside the existing architecture.
+
+Preserve existing working features and migrate data safely.
+
+No fake data, mock production services, hardcoded success messages, decorative buttons or local-only security.
+
+No `localStorage`, SharedPreferences or in-memory state as the source of truth for important business records.
+
+Room is the local operational database. Firebase is the authoritative synchronized backend for shared business information and server-controlled operations.
+
+All critical financial, approval, ownership, sponsorship and advertising decisions must be validated on the server.
+
+# 3. FIRST PRIORITY — COMPLETE ROOT-CAUSE AUDIT
+
+Before fixing anything, create:
+
+`PHASE_5_01_PRODUCTION_FUNCTIONAL_FAILURE_AUDIT.md`
+
+Create a complete issue register.
+
+For each issue, document:
+
+- Issue ID
+- Affected role
+- Affected screen
+- Actual user-visible behaviour
+- Expected behaviour
+- Relevant UI component
+- ViewModel
+- Repository
+- DAO or Firestore collection
+- Cloud Function, if applicable
+- Security rules
+- Root cause
+- Reproduction steps
+- Severity
+- Proposed repair
+- Regression test
+
+Use these statuses:
+
+- PASS
+- FAIL
+- NOT RUN
+- BLOCKED
+- NEEDS OWNER ACTION
+
+Clearly distinguish confirmed root causes from suspected causes.
+
+Do not claim that a database is weak without inspecting its actual schema, indexes, rules, write paths and consistency behaviour.
+
+# 4. OWNER CONTROL CENTER — COMPLETE FUNCTIONAL RECOVERY
+
+The Owner Control Center is the central management system of Karobar Manager.
+
+It must not be a decorative dashboard.
+
+Every setting controlled by the Center must have a real, persistent, validated effect on its intended target.
+
+Investigate why:
+
+- Owner settings sometimes do not apply.
+- Settings appear to save but have no effect.
+- Owner portal operations fail.
+- Retailers and wholesalers do not receive expected changes.
+- Approved advertisements do not appear in the intended places.
+- Cash-received confirmation does not trigger the next workflow.
+
+## 4.1 Central configuration architecture
+
+Implement a properly versioned configuration system.
+
+Suggested logical structure:
+
+`platform_config`
+
+- configurationVersion
+- featureFlags
+- registrationSettings
+- retailerSettings
+- wholesalerSettings
+- marketplaceSettings
+- announcementSettings
+- advertisingSettings
+- sponsorshipSettings
+- offlineSettings
+- updatedAt
+- updatedBy
+- effectiveAt
+
+Each setting must have:
+
+- Stable configuration ID
+- Data type
+- Validated value
+- Default value
+- Minimum and maximum limits where applicable
+- Enabled/disabled state
+- Effective date
+- Updated timestamp
+- Updating administrator
+- Audit record
+
+The configuration must be read through a centralized repository and cached locally.
+
+The client must not independently decide whether an owner-only operation is authorized.
+
+## 4.2 Configuration application
+
+Investigate the possibility that settings are saved successfully but screens continue using stale cached values.
+
+Implement:
+
+- Configuration version checks
+- Server timestamps
+- Cache invalidation
+- Real-time listeners where justified
+- Controlled refresh
+- Offline cached configuration
+- Conflict handling
+- Configuration validation
+- Safe fallback to the last valid configuration
+
+A configuration update must not silently disappear after app restart.
+
+If an update cannot synchronize, show its actual synchronization status.
+
+## 4.3 Owner Control Center loading
+
+Preserve the existing fast-startup architecture.
+
+- Load the essential shell immediately.
+- Display cached data without blocking the entire application.
+- Fetch independent Center modules in parallel.
+- Do not wait for unrelated analytics before opening the Center.
+- Load secondary reports progressively.
+- Avoid unnecessary repeated listeners.
+- Prevent stale requests from overwriting newer configurations.
+
+# 5. CRITICAL BUG — OWNER PORTAL CAUSES APPLICATION EXIT
+
+This is a high-severity stability issue.
+
+The owner reports:
+
+- Opening the Owner Portal sometimes causes the application to exit automatically.
+- The problem occurs on phones.
+- A similar problem occurs on tablets.
+- Navigation and dashboard behaviour are inconsistent.
+
+Investigate the complete lifecycle and navigation architecture.
+
+Possible areas to investigate, without assuming any one is the cause:
+
+1. Incorrect navigation destination or route arguments.
+2. Owner authentication state becoming null.
+3. Incorrect role guard or permission redirect.
+4. Activity recreation.
+5. Duplicate navigation events.
+6. Incorrect back-stack management.
+7. Lifecycle observer failures.
+8. Unhandled coroutine exceptions.
+9. Firestore permission-denied exceptions.
+10. Null configuration or missing owner profile.
+11. Tablet-specific adaptive navigation errors.
+12. Process recreation and saved-state restoration.
+13. Incorrect deep-link handling.
+14. Fatal exceptions in Center initialization.
+
+Implement a reliable navigation state machine.
+
+Expected behaviour:
+
+- Owner opens Center.
+- Owner remains inside the application.
+- Center loads its available modules.
+- A temporary network failure does not close the application.
+- Unauthorized access displays a controlled access-denied screen.
+- Missing profile information displays a recovery flow.
+- Back navigation behaves consistently.
+- Reopening the Center does not create duplicate screens.
+- Phone and tablet navigation both work.
+- Process death and application restart restore the correct authenticated state.
+
+Never catch an exception and silently continue with an invalid state.
+
+Add structured, privacy-safe diagnostic logs and crash reporting.
+
+Test on different Android lifecycle conditions.
+
+# 6. OWNER ANNOUNCEMENTS — FIX MESSAGE EXPIRATION
+
+The owner has identified an important communication problem.
+
+Messages disappear or are removed even though users have not read them.
+
+## 6.1 New message-retention rule
+
+**An unread owner message must never be deleted merely because nine hours have passed.**
+
+Implement the following behaviour:
+
+- New message arrives.
+- Message appears in the recipient's announcement/inbox area.
+- It remains unread until the recipient explicitly presses `Mark as Read`.
+- Nine hours passing must not delete it.
+- Application closing must not delete it.
+- User logging out must not delete it.
+- Device restarting must not delete it.
+- Temporary network disconnection must not delete it.
+
+Only a valid explicit read action changes its read status.
+
+Use persistent fields:
+
+- messageId
+- senderId
+- recipientId or recipientScope
+- messageText
+- createdAt
+- expiresAt
+- readAt
+- readStatus
+- deliveryStatus
+- deletedAt
+- deletionReason
+
+## 6.2 Read and expiry rules
+
+Use these rules:
+
+1. Unread message: retained.
+2. Read message: retained according to the configured retention policy.
+3. Nine-hour period: never an automatic unread-deletion rule.
+4. If an owner explicitly configures an expiry policy, it must not override unread-message protection.
+5. Any automatic cleanup must be server-side and must exclude unread messages.
+6. Expired messages must not be physically deleted while unread.
+7. A read message may be archived or cleaned according to a separately defined retention policy.
+
+Use server-side timestamps and reliable scheduled cleanup.
+
+Implement `Mark as Read` with an idempotent backend operation.
+
+The UI must update immediately, but the backend must confirm and persist the state.
+
+## 6.3 Owner message banner — three-day announcement
+
+On the following marketplace screens:
+
+- Discover Wholesellers
+- Best Wholesellers
+
+Display a compact banner at the top.
+
+Expected behaviour:
+
+**When the owner publishes a message:**
+
+- Show the owner's message.
+- Keep it visible for three days.
+- Store its publication and expiry timestamps.
+- Synchronize the message across devices.
+- Remove it from the active banner after three days.
+
+**When there is no active owner message:**
+
+Display a time-appropriate greeting:
+
+- Good Morning
+- Good Afternoon
+- Good Evening
+- Good Night
+
+The greeting must depend on the user's local time.
+
+Important distinction:
+
+A greeting is not an owner announcement.
+
+Never replace a valid, active three-day owner message with a greeting.
+
+Never allow a greeting to overwrite an announcement.
+
+# 7. GOOGLE SIGN-IN AND REGISTRATION — CRITICAL END-TO-END FAILURE
+
+Retailers are reporting the following:
+
+1. Google Sign-In sometimes fails to create an account.
+2. Sometimes the Google account is created successfully.
+3. The user fills in the shop registration form.
+4. A success message appears saying that the shopkeeper profile has been registered.
+5. After registration, dashboard buttons do not work.
+6. Owner Portal has similar problems.
+7. Users can see screens, but cannot complete their operations.
+
+This is not a simple UI issue.
+
+Investigate the entire identity-to-business-provisioning pipeline.
+
+## 7.1 Correct identity architecture
+
+Separate these entities:
+
+**Firebase Authentication Identity**
+
+Who is the person?
+
+**User Profile**
+
+What basic account information belongs to the person?
+
+**Business Profile**
+
+What shop or wholesale business do they own?
+
+**Role Assignment**
+
+What operations are they allowed to perform?
+
+**Account Status**
+
+Is the account pending, active, suspended or rejected?
+
+Never treat a successful Firebase Authentication login as automatic business approval.
+
+Never treat a successful registration message as proof that all backend provisioning is complete.
+
+## 7.2 Registration workflow
+
+Implement a reliable state machine:
+
+`UNAUTHENTICATED`
+
+↓
+
+`GOOGLE_AUTHENTICATING`
+
+↓
+
+`IDENTITY_CREATED`
+
+↓
+
+`USER_PROFILE_PENDING`
+
+↓
+
+`BUSINESS_REGISTRATION_PENDING`
+
+↓
+
+`BUSINESS_SUBMITTED`
+
+↓
+
+`OWNER_REVIEW_REQUIRED` (where approval is required)
+
+↓
+
+`ACTIVE`
+
+↓
+
+`DASHBOARD_OPERATIONAL`
+
+If an existing project rule uses different valid approval states, preserve it and document the transition mapping.
+
+Each transition must be persisted and validated.
+
+## 7.3 Registration completion
+
+After the user submits the shop registration form:
+
+1. Validate all fields.
+2. Verify the authenticated UID.
+3. Verify the business registration payload.
+4. Create or update the user profile.
+5. Create the business record.
+6. Assign the correct business ownership.
+7. Assign the appropriate role.
+8. Set the correct account status.
+9. Initialize required business settings.
+10. Initialize default inventory, ledger and dashboard state where required.
+11. Create a registration audit event.
+12. Return the authoritative backend result.
+13. Refresh the authenticated application state.
+14. Navigate to the correct dashboard only when its prerequisites are satisfied.
+
+Use an idempotent backend provisioning operation.
+
+A repeated submission must not create duplicate businesses or duplicate owners.
+
+## 7.4 Dashboard must be operational
+
+A registered user must not receive a success message while the dashboard remains unusable.
+
+Investigate every button.
+
+For each button, verify:
+
+- Click event.
+- Navigation destination.
+- Role permission.
+- ViewModel action.
+- Repository operation.
+- Database read/write.
+- Backend authorization.
+- Error handling.
+- Result returned to the UI.
+
+Create a complete button-to-backend integration matrix.
+
+A visible button with no functional implementation must be treated as a FAIL.
+
+## 7.5 Owner Portal identity and permissions
+
+Apply the same standards to the Owner Portal.
+
+Verify:
+
+- Owner UID.
+- Owner account provisioning.
+- Server-side owner role.
+- Owner access token/session.
+- Custom claims, if used.
+- Backend authorization.
+- Owner-specific data access.
+- Owner Center initialization.
+- Multi-device authentication.
+- Session restoration.
+
+Never authorize the Owner Portal simply because the user has navigated to an owner screen.
+
+Never allow ordinary retailers or wholesalers to elevate their own roles.
+
+# 8. RETAILER DASHBOARD — COMPLETE BUSINESS FUNCTIONALITY
+
+The retailer dashboard must work as a real shop-management system.
+
+Audit all existing features.
+
+At minimum, verify:
+
+- Dashboard statistics
+- Product creation
+- Product editing
+- Product deletion
+- Stock adjustments
+- Purchase entries
+- Sales
+- Customer records
+- Customer ledger
+- Supplier records
+- Supplier ledger
+- Cash transactions
+- Credit transactions
+- Reports
+- Wholesaler discovery
+- Best Wholesellers
+- Owner announcements
+- Settings
+- Offline operations
+
+Do not assume these are working because they appear in the UI.
+
+Every transaction must be traceable and persistent.
+
+## 8.1 Retailer product visibility
+
+Current reported issue:
+
+Retailers can add items, but other users can only see those items online.
+
+The application was intended to support offline operations.
+
+Restore a proper offline-first architecture.
+
+Clarify the distinction:
+
+- Local product data
+- Cloud-synchronized product data
+- Public marketplace listing
+- Private business inventory
+
+A retailer's private inventory must not automatically become public.
+
+When the user is offline:
+
+- Product creation must work.
+- Product editing must work.
+- Stock changes must work.
+- Sales must work.
+- Cash and credit entries must work.
+- Ledger updates must work.
+- Relevant reports must work from locally available data.
+
+When connectivity returns:
+
+- Pending operations synchronize.
+- Successful operations are marked synchronized.
+- Failed operations remain recoverable.
+- Conflicts are detected and resolved safely.
+- Duplicate financial transactions are prevented.
+
+Do not confuse offline business operations with online marketplace discovery.
+
+# 9. RESTORE THE ORIGINAL OFFLINE-FIRST PRODUCT PROMISE
+
+Karobar Manager must remain usable without a continuous internet connection.
+
+Do not redesign it into an internet-dependent application.
+
+## 9.1 Local-first architecture
+
+Use the existing Room database as the local operational database.
+
+Recommended flow:
+
+`Compose UI`
+
+↓
+
+`ViewModel`
+
+↓
+
+`Repository`
+
+↓
+
+`Room Database`
+
+↓
+
+`Pending Operation / Outbox`
+
+↓
+
+`Sync Coordinator`
+
+↓
+
+`Firebase Backend`
+
+↓
+
+`Cloud Functions / Firestore`
+
+And for incoming changes:
+
+`Firebase Backend`
+
+↓
+
+`Sync Coordinator`
+
+↓
+
+`Room Database`
+
+↓
+
+`UI`
+
+## 9.2 Outbox architecture
+
+Create a durable synchronization outbox.
+
+Each pending operation should contain:
+
+- operationId
+- entityType
+- entityId
+- operationType
+- payload
+- createdAt
+- retryCount
+- lastAttemptAt
+- syncStatus
+- lastError
+- idempotencyKey
+
+Possible statuses:
+
+- PENDING
+- PROCESSING
+- SYNCED
+- RETRY_REQUIRED
+- CONFLICT
+- PERMANENT_FAILURE
+
+Requirements:
+
+- Durable operation queue.
+- Idempotent processing.
+- Exponential backoff.
+- Network-aware synchronization.
+- WorkManager integration.
+- Retry after application restart.
+- No duplicate sales or payments.
+- Conflict detection.
+- Tombstones for deletions.
+- Per-business synchronization isolation.
+
+Use server-side validation for shared and financial records.
+
+## 9.3 Conflict handling
+
+Define conflict rules for:
+
+- Product quantity
+- Product price
+- Inventory adjustment
+- Sales
+- Purchase records
+- Customer balances
+- Supplier balances
+- Ledger entries
+
+Do not resolve financial conflicts using simple last-write-wins.
+
+Use immutable transaction records and controlled balance calculations.
+
+## 9.4 Offline security
+
+Offline support must not weaken authorization.
+
+- Encrypt sensitive local data where appropriate.
+- Store credentials securely.
+- Never store service-account credentials in the APK.
+- Do not trust local role flags.
+- Do not allow offline owner approvals.
+- Do not allow offline cash-received confirmation to become authoritative until verified by the backend.
+- Clearly display pending synchronization states.
+
+# 10. SPONSORSHIP REGISTRATION — MISSING WORKFLOW
+
+The owner reports that users are not being asked whether they want to become sponsors during registration.
+
+There is no functional `Become a Sponsor` option.
+
+Investigate the existing product requirements and implement a dedicated sponsorship entry point.
+
+## 10.1 Sponsorship discovery
+
+Provide a visible `Become a Sponsor` entry point in an appropriate place.
+
+Possible locations:
+
+- Registration completion screen.
+- User account area.
+- Relevant promotional area.
+
+Do not force ordinary retailers or wholesalers to become sponsors.
+
+Do not introduce a mandatory subscription.
+
+Sponsorship must be an optional, clearly explained commercial feature.
+
+## 10.2 Sponsorship registration form
+
+Collect only the information genuinely required.
+
+Possible fields:
+
+- Sponsor name
+- Business name
+- Contact information
+- Sponsorship category
+- Campaign objective
+- Proposed promotional content
+- Requested placement
+- Campaign duration
+- Target audience
+- Website or destination URL
+- Optional banner/video material
+
+Validate uploaded media and URLs.
+
+## 10.3 Sponsorship workflow
+
+`SPONSOR_INTEREST`
+
+↓
+
+`SPONSOR_APPLICATION_SUBMITTED`
+
+↓
+
+`PENDING_OWNER_REVIEW`
+
+↓
+
+`APPROVED / REJECTED`
+
+↓
+
+`PAYMENT_PENDING` (if applicable)
+
+↓
+
+`CASH_RECEIVED_CONFIRMED` (if manual payment is used)
+
+↓
+
+`CAMPAIGN_CONFIGURATION`
+
+↓
+
+`SCHEDULED`
+
+↓
+
+`ACTIVE`
+
+↓
+
+`COMPLETED / EXPIRED`
+
+The sponsor must see the real status of their application.
+
+The owner must receive a persistent application notification.
+
+The sponsor must never receive active advertising privileges merely because a registration form was submitted.
+
+# 11. ADVERTISING SYSTEM — COMPLETE END-TO-END REBUILD WHERE REQUIRED
+
+The current advertising implementation appears incomplete.
+
+The owner reports:
+
+- Banner and video options are missing or incomplete.
+- CTA configuration is missing.
+- Destination URLs are not properly handled.
+- Approved ads do not reliably appear in the Owner dashboard.
+- Owner approval does not reliably result in advertiser placement.
+- Cash-received confirmation does not activate the expected workflow.
+- Owner targeting settings do not reliably affect delivery.
+- Advertisement duration and timing controls are missing from Center.
+- Wholesaler promotions do not reliably reach retailers.
+
+Investigate the current implementation before replacing anything.
+
+## 11.1 Advertisement creation
+
+Support clearly defined formats:
+
+**A. Banner Advertisement**
+
+- Image upload
+- Banner title
+- Description
+- Optional CTA
+- Destination URL
+- Placement selection
+
+**B. Video Advertisement**
+
+- Video upload
+- Video thumbnail
+- Video title
+- Description
+- Optional CTA
+- Destination URL
+- Playback rules
+- Placement selection
+
+**C. Promotional Card**
+
+- Image
+- Heading
+- Description
+- CTA label
+- Destination URL
+
+Do not display an advertisement that has no valid destination if the selected campaign requires click-through.
+
+## 11.2 CTA system
+
+A CTA must be configurable.
+
+Examples:
+
+- Visit Website
+- Contact Business
+- View Products
+- Learn More
+- Shop Now
+
+The sponsor must supply or select a valid destination.
+
+Validate:
+
+- HTTPS URL where applicable.
+- Allowed URI schemes.
+- Destination availability where technically feasible.
+- Malformed URLs.
+- Unsafe redirects.
+
+The CTA must navigate to the actual configured destination.
+
+Never create a decorative button that does nothing.
+
+## 11.3 Advertisement placement
+
+Support explicit placement definitions, based on the existing product design:
+
+- Retailer Dashboard Banner
+- Discover Wholesellers
+- Best Wholesellers
+- Other approved promotional placements
+
+Each placement must have:
+
+- Stable placement ID.
+- Eligible campaign formats.
+- Target audience.
+- Display rules.
+- Maximum display limits where needed.
+- Priority rules.
+- Active campaign validation.
+
+Do not mix retailer dashboard promotions with wholesaler-only business-promotion tools.
+
+## 11.4 Advertisement submission and owner inbox
+
+When a sponsor submits an advertisement:
+
+1. Create a persistent campaign/application record.
+2. Store media metadata and secure storage references.
+3. Assign a unique campaign ID.
+4. Set `PENDING_REVIEW`.
+5. Generate an owner notification.
+6. Show it in the Owner Center advertising management area.
+7. Allow the owner to inspect the complete submission.
+8. Allow approve, reject or request changes.
+9. Record the decision and reason.
+10. Notify the sponsor.
+
+The owner must not depend on a temporary client-side message to discover an application.
+
+## 11.5 Manual cash payment
+
+Support the owner's intended manual payment workflow.
+
+When the owner receives cash:
+
+- Owner selects the correct campaign.
+- Owner confirms the received amount.
+- Owner enters the amount and payment reference/receipt information as appropriate.
+- Backend validates the owner's authorization.
+- Payment confirmation is recorded.
+- An immutable payment event is created.
+- The campaign moves to the next eligible state.
+
+Important:
+
+`Cash Received` must not automatically mean `Campaign Active`.
+
+The system must also validate:
+
+- Campaign approval.
+- Agreed amount.
+- Campaign schedule.
+- Placement.
+- Media approval.
+- Targeting configuration.
+- Start and end dates.
+
+Payment confirmation and campaign activation must be separate operations.
+
+Use a transaction or reliable server-side state transition to prevent partial updates.
+
+## 11.6 Owner-controlled advertisement settings
+
+The Owner Center must provide complete campaign controls.
+
+At minimum:
+
+- Enable/disable advertisements.
+- Enable/disable individual placements.
+- Set campaign start date.
+- Set campaign end date.
+- Set daily start time.
+- Set daily end time.
+- Set campaign duration.
+- Set allowed formats.
+- Set placement.
+- Set audience.
+- Set campaign priority.
+- Set display frequency.
+- Pause campaign.
+- Resume campaign.
+- Stop campaign.
+- View active campaigns.
+- View expired campaigns.
+- View pending campaigns.
+
+The owner must be able to configure both duration and daily operating hours.
+
+Example:
+
+A campaign may run for 7 days, but only between 9:00 AM and 10:00 PM.
+
+A campaign must not display outside its approved schedule.
+
+Store schedule timestamps consistently and use an explicitly configured timezone for business scheduling.
+
+Do not rely solely on the phone's clock for campaign authorization.
+
+## 11.7 Why approved advertisements may not appear
+
+Investigate the complete delivery chain:
+
+`Submission`
+
+↓
+
+`Database Persistence`
+
+↓
+
+`Owner Notification`
+
+↓
+
+`Owner Review`
+
+↓
+
+`Approval`
+
+↓
+
+`Payment Confirmation`
+
+↓
+
+`Campaign Configuration`
+
+↓
+
+`Scheduling`
+
+↓
+
+`Target Audience Resolution`
+
+↓
+
+`Placement Eligibility`
+
+↓
+
+`Ad Delivery Query`
+
+↓
+
+`Retailer Dashboard / Marketplace`
+
+↓
+
+`Impression Tracking`
+
+↓
+
+`Click Tracking`
+
+A campaign is not successful merely because the owner clicked Approve.
+
+Verify every transition.
+
+An advertisement must only appear when:
+
+- It is approved.
+- Payment requirements are satisfied.
+- It is within its active schedule.
+- The placement is enabled.
+- The target audience matches.
+- The campaign is not paused.
+- The campaign has not expired.
+- Its media is available.
+- Its destination is valid.
+
+When it cannot be displayed, record the exact reason.
+
+# 12. WHOLESALER ECOSYSTEM — COMPLETE FUNCTIONAL RECOVERY
+
+Wholesalers are experiencing many of the same problems as retailers, but there are additional marketplace and promotion failures.
+
+Reported problems:
+
+- `Promote My Business` button exists but does not work.
+- Promotion applications may not reach the owner.
+- Even when received, approval does not reliably result in retailer discovery.
+- Cash-received confirmation does not reliably activate promotion.
+- Approved wholesalers are not suggested to retailers.
+- Center configuration does not reliably control the process.
+
+Investigate the entire wholesaler lifecycle.
+
+## 12.1 Wholesaler registration
+
+Preserve the intended registration behaviour.
+
+Do not force users to choose wholesale or retail unnecessarily during initial Google account creation if the existing product specification requires a unified onboarding process.
+
+After a user submits a wholesaler registration, show the existing Urdu pending-account/fee information as appropriate.
+
+Do not display an active wholesaler dashboard until the required account and business states are satisfied.
+
+## 12.2 Wholesaler dashboard
+
+Verify all existing features and buttons.
+
+At minimum:
+
+- Business profile
+- Product catalogue
+- Inventory
+- Pricing
+- Business information
+- Promotion
+- Campaign status
+- Retailer discovery visibility
+- Reviews and ratings
+- Settings
+- Reports
+- Notifications
+
+Every action must be connected to its backend workflow.
+
+## 12.3 Promote My Business
+
+The `Promote My Business` option must be functional.
+
+Expected workflow:
+
+1. Wholesaler opens Promote My Business.
+2. Wholesaler selects an available promotional format.
+3. Wholesaler selects an eligible placement.
+4. Wholesaler supplies promotional material.
+5. Wholesaler configures the CTA and destination.
+6. Wholesaler selects a requested duration.
+7. Wholesaler submits the promotion.
+8. Backend creates a persistent promotion application.
+9. Owner receives a notification.
+10. Owner reviews and approves/rejects it.
+11. Payment is confirmed if required.
+12. Owner configures the campaign.
+13. Campaign becomes eligible for delivery.
+14. Retailers see the eligible promotion in the intended location.
+
+The promotion must not bypass owner authorization.
+
+## 12.4 Best Wholesellers
+
+Preserve the intended marketplace structure:
+
+- Best Wholesellers
+- Discover Wholesellers
+
+Retailers can rate wholesalers.
+
+Use verified, server-controlled rating calculations.
+
+Rank wholesalers using transparent rules.
+
+Sponsored placements must be clearly distinguished from organic rankings.
+
+A sponsored wholesaler must not automatically receive a higher customer rating.
+
+A paid placement must not falsify the organic ranking.
+
+Do not create fake reviews or ratings.
+
+## 12.5 Promotion visibility
+
+When a wholesaler promotion is approved and activated:
+
+- Verify the retailer audience.
+- Verify the target region/category where applicable.
+- Verify the campaign schedule.
+- Verify the selected placement.
+- Verify the wholesaler's active business status.
+- Verify that the retailer query can retrieve the promotion.
+
+If any condition fails, show the owner the exact reason.
+
+# 13. DATABASE ARCHITECTURE — INDEPENDENT DATABASE HEALTH AUDIT
+
+The owner suspects that database design and persistence are contributing to the failures.
+
+Do not simply increase the number of Firestore collections.
+
+First inspect the existing database and determine whether the problem is:
+
+- Missing documents.
+- Wrong document ownership.
+- Incorrect collection paths.
+- Broken joins or references.
+- Inconsistent field names.
+- Missing indexes.
+- Incorrect security rules.
+- Missing server-side functions.
+- Incorrect transaction boundaries.
+- Duplicate writes.
+- Stale client caches.
+- Incorrect query filters.
+- Incomplete registration provisioning.
+- Missing event delivery.
+- Poor synchronization logic.
+- Incorrect account state transitions.
+
+Create:
+
+`PHASE_5_02_DATABASE_AND_DATA_INTEGRITY_AUDIT.md`
+
+## 13.1 Logical data domains
+
+Map the existing implementation to these logical domains. Reuse existing collections where they are correct.
+
+**Identity and access**
+- users
+- userRoles
+- businessMemberships
+- accountStatuses
+
+**Businesses**
+- businesses
+- businessProfiles
+- businessSettings
+
+**Retail operations**
+- products
+- inventoryMovements
+- sales
+- purchases
+- customers
+- suppliers
+- ledgerEntries
+
+**Marketplace**
+- wholesalerProfiles
+- publicCatalogues
+- retailerDiscovery
+- wholesalerRatings
+- marketplacePlacements
+
+**Owner operations**
+- platformConfig
+- ownerAnnouncements
+- announcementReceipts
+- ownerAuditLogs
+
+**Sponsorship**
+- sponsorApplications
+- sponsorProfiles
+- sponsorshipAgreements
+
+**Advertising**
+- adCampaigns
+- adCreatives
+- adPlacements
+- adPayments
+- adSchedule
+- adImpressions
+- adClicks
+
+**Notifications**
+- notificationEvents
+- notificationDeliveries
+
+**Synchronization**
+- syncOperations
+- syncCheckpoints
+- syncConflicts
+
+These are logical entities, not an instruction to create one collection per item blindly.
+
+Choose appropriate Firestore document boundaries, subcollections, references and indexes.
+
+## 13.2 Data integrity
+
+Implement:
+
+- Stable document IDs.
+- Server-generated timestamps.
+- Ownership validation.
+- Required-field validation.
+- Schema versioning.
+- Idempotency keys.
+- Transactional financial operations.
+- Immutable payment events.
+- Immutable ledger transaction records.
+- Controlled status transitions.
+- Duplicate prevention.
+- Soft deletion where appropriate.
+- Audit history.
+- Safe migrations.
+
+Do not store important business information only inside the Android application.
+
+Do not trust client-supplied owner IDs.
+
+## 13.3 Database access
+
+Every business query must be scoped to the authenticated user's authorized business membership.
+
+Owner operations must use server-side role verification.
+
+Do not expose one shop's private inventory or financial records to another shop.
+
+Public marketplace listings must be separate from private business records.
+
+Do not publish customer phone numbers, supplier details or financial ledgers through public marketplace documents.
+
+## 13.4 Firestore indexing and query health
+
+Inspect every important query.
+
+Verify:
+
+- Correct filters.
+- Correct ordering.
+- Composite indexes.
+- Pagination.
+- Query limits.
+- Data growth.
+- Read amplification.
+- Listener lifecycle.
+- Unnecessary full collection scans.
+- Duplicate listeners.
+
+Add indexes only for real query requirements.
+
+Document any queries that are blocked by missing indexes.
+
+## 13.5 Financial consistency
+
+Sales, purchases, customer balances and supplier balances require reliable accounting logic.
+
+Never update a balance independently without a corresponding transaction record.
+
+Use immutable ledger entries and server-validated transactions.
+
+Implement correction/reversal records rather than silently modifying historical financial transactions.
+
+# 14. NOTIFICATIONS AND EVENT DELIVERY
+
+The application must not depend on a user keeping the app open to receive important business updates.
+
+Build reliable event delivery for:
+
+- Owner announcements.
+- Registration status.
+- Wholesaler applications.
+- Sponsorship applications.
+- Advertisement applications.
+- Approval/rejection.
+- Payment confirmation.
+- Campaign activation.
+- Important account changes.
+
+Use persistent notification events.
+
+Push notifications are delivery mechanisms, not the source of truth.
+
+The actual notification must remain accessible inside the application.
+
+Support retry and delivery status tracking.
+
+Prevent duplicate notifications.
+
+# 15. OWNER AUDIT LOG AND ACCOUNTABILITY
+
+Every sensitive Owner Center operation must produce an auditable event.
+
+Examples:
+
+- Changing platform configuration.
+- Approving a wholesaler.
+- Rejecting a sponsor.
+- Approving an advertisement.
+- Confirming cash received.
+- Activating a campaign.
+- Pausing a campaign.
+- Changing campaign duration.
+- Changing placement.
+- Publishing an announcement.
+
+Record:
+
+- Actor UID
+- Action
+- Target entity
+- Previous state where appropriate
+- New state
+- Timestamp
+- Reason
+- Request or correlation ID
+
+Logs must be server-generated or server-validated.
+
+Ordinary users must not be able to modify or delete owner audit events.
+
+# 16. SECURITY HARDENING — PRESERVE PHASE 4
+
+Phase 4 reportedly completed:
+
+- R8 minification.
+- Resource shrinking.
+- PII log redaction.
+- HTTPS-only transport.
+- Backup exclusions.
+- Unit/Robolectric/performance tests.
+- Firestore security tests.
+- Release Vital Lint checks.
+
+Do not undo these protections.
+
+Revalidate them after Phase 5.
+
+In particular:
+
+1. Owner role authorization must be server-side.
+2. Campaign approval must be server-side.
+3. Cash confirmation must be server-side.
+4. Registration provisioning must be server-validated.
+5. Business ownership must be enforced.
+6. Marketplace data must be appropriately public.
+7. Private retailer data must remain private.
+8. Media upload must use secure validation.
+9. URLs must be validated.
+10. Audit logs must be protected.
+11. Sensitive logs must remain redacted.
+12. No Firebase Admin credentials in the APK.
+13. No secret API keys embedded as trusted credentials.
+14. App Check must be enforced where supported.
+15. Firestore rules must deny unauthorized access by default.
+
+Perform adversarial tests for privilege escalation, cross-business access, duplicate transactions and forged status transitions.
+
+# 17. PERFORMANCE AND RELIABILITY
+
+Preserve the existing startup optimization.
+
+Targets:
+
+- Essential application shell: approximately 1–2 seconds on representative supported hardware, measured rather than assumed.
+- Room-first display for previously synchronized business data.
+- Non-blocking network requests.
+- Parallel loading of independent dashboard modules.
+- Progressive Owner Center loading.
+- No unnecessary full-screen loading states.
+- No repeated Firestore listeners.
+- No unbounded background retries.
+- No UI blocking on large media uploads.
+
+Measure cold start, warm start, screen navigation, dashboard loading and synchronization separately.
+
+Do not report a performance target as passed without measurements and test-device details.
+
+# 18. ANDROID PHONE AND TABLET COMPATIBILITY
+
+Test the same application on:
+
+- Android phone.
+- Android tablet.
+- Portrait orientation.
+- Landscape orientation.
+- Narrow width.
+- Expanded width.
+- Application background/foreground.
+- Process recreation.
+- Network interruption.
+
+Preserve adaptive navigation and two-pane layouts where appropriate.
+
+Do not hardcode a particular tablet model or screen size.
+
+Verify that Owner Center does not crash or exit on either form factor.
+
+# 19. USER EXPERIENCE AND ERROR REPORTING
+
+Every failed operation must have a meaningful result.
+
+Examples:
+
+- No internet connection.
+- Registration incomplete.
+- Account pending approval.
+- Permission denied.
+- Session expired.
+- Business profile missing.
+- Campaign awaiting review.
+- Payment not confirmed.
+- Campaign outside schedule.
+- Product synchronization pending.
+- Database operation failed.
+
+Do not display false success messages.
+
+Do not leave buttons silently inactive.
+
+Every loading state must have a completion, retry or failure path.
+
+Preserve English and Urdu language support.
+
+Verify proper RTL behaviour.
+
+# 20. COMPLETE FUNCTIONAL INTEGRATION MATRIX
+
+Create a central audit table.
+
+It must cover:
+
+| Area | UI | ViewModel | Repository | Local DB | Firebase | Security | E2E |
+|---|---|---|---|---|---|---|---|
+| Google Sign-In | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Retailer registration | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Wholesaler registration | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Owner Portal | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Owner announcements | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Mark as Read | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Retailer inventory | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Offline sales | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Supplier ledger | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Wholesaler catalogue | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Promote My Business | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Become a Sponsor | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Ad submission | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Owner ad approval | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Cash confirmation | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Campaign scheduling | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Retailer ad delivery | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+| Sponsored wholesaler | Verify | Verify | Verify | Verify | Verify | Verify | Verify |
+
+Do not mark a row PASS because its UI exists.
+
+PASS requires actual end-to-end evidence.
+
+# 21. MANDATORY AUTOMATED TESTING
+
+Create and execute comprehensive tests.
+
+## A. Authentication tests
+
+- First-time Google Sign-In.
+- Existing Google account.
+- Cancelled authentication.
+- Authentication interruption.
+- Duplicate registration submission.
+- Session restoration.
+- Invalid role.
+- Suspended account.
+
+## B. Registration tests
+
+- Valid retailer registration.
+- Invalid retailer registration.
+- Valid wholesaler registration.
+- Incomplete business profile.
+- Network interruption during registration.
+- Retry after interruption.
+- Duplicate business prevention.
+- Backend provisioning consistency.
+
+## C. Owner tests
+
+- Owner login.
+- Owner Portal opening.
+- Owner Portal reopening.
+- Owner configuration persistence.
+- Owner authorization.
+- Phone navigation.
+- Tablet navigation.
+- Process death recovery.
+
+## D. Announcement tests
+
+- New message.
+- Unread message after nine hours.
+- Unread message after application restart.
+- Unread message after logout/login.
+- Mark as Read.
+- Duplicate Mark as Read.
+- Read message retention.
+- Three-day banner expiration.
+- Greeting fallback.
+- Timezone handling.
+
+## E. Offline tests
+
+- Add product offline.
+- Edit product offline.
+- Complete sale offline.
+- Add purchase offline.
+- Add customer ledger entry offline.
+- Add supplier ledger entry offline.
+- Restart while operations are pending.
+- Reconnect and synchronize.
+- Duplicate retry prevention.
+- Conflict handling.
+
+## F. Sponsorship and advertising tests
+
+- Become a Sponsor entry point.
+- Sponsor registration.
+- Media upload.
+- Banner submission.
+- Video submission.
+- CTA configuration.
+- Invalid URL.
+- Owner application notification.
+- Owner approval.
+- Owner rejection.
+- Manual cash confirmation.
+- Campaign configuration.
+- Campaign start/end.
+- Daily time schedule.
+- Pause/resume.
+- Expiration.
+- Correct retailer placement.
+- Invalid audience rejection.
+- Click destination.
+- Duplicate payment prevention.
+
+## G. Wholesaler tests
+
+- Wholesaler registration.
+- Wholesaler profile.
+- Product publication.
+- Promote My Business.
+- Promotion submission.
+- Owner notification.
+- Owner approval.
+- Cash confirmation.
+- Retailer discovery.
+- Best Wholesellers ranking.
+- Rating integrity.
+- Sponsored placement separation.
+
+## H. Security tests
+
+- Retailer accessing another retailer's records.
+- Wholesaler accessing another wholesaler's private records.
+- User attempting owner operations.
+- Forged approval status.
+- Forged payment confirmation.
+- Forged campaign activation.
+- Unauthorized announcement deletion.
+- Cross-business ledger access.
+- Invalid media upload.
+- Malicious destination URL.
+
+# 22. REAL-WORLD END-TO-END ACCEPTANCE SCENARIOS
+
+Automated unit tests alone are insufficient.
+
+Run complete multi-account scenarios using separate test identities.
+
+**Scenario 1 — New Retailer**
+
+Google Sign-In → registration → backend provisioning → retailer dashboard → add product → close app → reopen → verify persistence.
+
+**Scenario 2 — New Wholesaler**
+
+Google Sign-In → wholesaler registration → required account/fee workflow → dashboard → catalogue → promotion submission.
+
+**Scenario 3 — Owner**
+
+Owner login → Owner Center → update configuration → reopen application → verify configuration → publish announcement → retailer receives message.
+
+**Scenario 4 — Unread Message**
+
+Owner publishes message → retailer receives it → nine hours pass → message remains → application restarts → message remains → user presses Mark as Read → read status persists.
+
+**Scenario 5 — Offline Retailer**
+
+Disconnect internet → add products → complete sales → update ledger → close application → reopen → reconnect → synchronize → verify no duplicates.
+
+**Scenario 6 — Sponsored Advertisement**
+
+Sponsor registers → submits banner/video → configures CTA → owner receives application → approves → confirms cash → configures schedule → campaign activates → correct retailer sees advertisement → CTA opens the supplied destination.
+
+**Scenario 7 — Wholesaler Promotion**
+
+Wholesaler submits promotion → owner receives it → approves → confirms payment where required → configures placement → retailer discovers wholesaler.
+
+**Scenario 8 — Phone and Tablet Stability**
+
+Open Owner Center → navigate between modules → rotate device → background application → resume → restart process → verify no crash, accidental logout or application exit.
+
+Every scenario must have actual execution evidence.
+
+# 23. IMPLEMENTATION PHASES
+
+Work in controlled engineering phases.
+
+**PHASE 5A — Investigation**
+
+- Repository discovery.
+- Phase 4 report review.
+- Root-cause analysis.
+- Database health assessment.
+- UI-to-backend integration audit.
+- Issue prioritization.
+
+**PHASE 5B — Identity and Account Recovery**
+
+- Google Sign-In.
+- Account provisioning.
+- Business registration.
+- Role authorization.
+- Owner Portal recovery.
+- Retailer and wholesaler dashboard recovery.
+
+**PHASE 5C — Database and Offline Recovery**
+
+- Schema correction.
+- Data integrity.
+- Room persistence.
+- Outbox synchronization.
+- Conflict handling.
+- Financial transaction safety.
+
+**PHASE 5D — Owner Center and Messaging**
+
+- Configuration persistence.
+- Announcement delivery.
+- Mark as Read.
+- Unread retention.
+- Three-day banner.
+- Time-based greetings.
+- Owner Portal stability.
+
+**PHASE 5E — Sponsorship and Advertising**
+
+- Become a Sponsor.
+- Banner/video creatives.
+- CTA and destination.
+- Application workflow.
+- Owner approval.
+- Manual cash confirmation.
+- Duration and daily scheduling.
+- Campaign delivery and tracking.
+
+**PHASE 5F — Wholesaler Ecosystem**
+
+- Promotion workflow.
+- Owner notification.
+- Approval and payment.
+- Retailer discovery.
+- Sponsored placement.
+- Rating and ranking integrity.
+
+**PHASE 5G — Independent Verification**
+
+- Full automated suite.
+- Firestore security rules.
+- Cloud Functions.
+- Integration testing.
+- Multi-account E2E.
+- Offline testing.
+- Phone/tablet testing.
+- Performance testing.
+- Release regression.
+
+**PHASE 5H — Production Readiness**
+
+- Final security audit.
+- Data migration review.
+- Backup and recovery verification.
+- Release build.
+- Signed packaging readiness.
+- Final launch decision.
+
+Do not skip phases because the debug APK compiles.
+
+# 24. REQUIRED PHASE 5 AUDIT DELIVERABLES
+
+Write these reports in the existing project root:
+
+1. `PHASE_5_01_PRODUCTION_FUNCTIONAL_FAILURE_AUDIT.md`
+2. `PHASE_5_02_DATABASE_AND_DATA_INTEGRITY_AUDIT.md`
+3. `PHASE_5_03_AUTH_REGISTRATION_AND_ROLE_RECOVERY.md`
+4. `PHASE_5_04_OWNER_CENTER_AND_ANNOUNCEMENT_RECOVERY.md`
+5. `PHASE_5_05_OFFLINE_FIRST_AND_SYNC_RECOVERY.md`
+6. `PHASE_5_06_SPONSORSHIP_AND_ADVERTISING_IMPLEMENTATION.md`
+7. `PHASE_5_07_WHOLESALER_MARKETPLACE_RECOVERY.md`
+8. `PHASE_5_08_SECURITY_PERFORMANCE_AND_DEVICE_QA.md`
+9. `PHASE_5_09_END_TO_END_TEST_RESULTS.md`
+10. `PHASE_5_10_FINAL_INDEPENDENT_PRODUCTION_AUDIT.md`
+
+Each report must contain:
+
+- What was investigated.
+- What was actually found.
+- Confirmed root causes.
+- Changes implemented.
+- Files and modules changed.
+- Database changes.
+- Security changes.
+- Migration and rollback strategy.
+- Tests executed.
+- Actual results.
+- Remaining limitations.
+- Owner actions required.
+
+# 25. INDEPENDENT ENGINEERING AUDIT
+
+After implementation, conduct a separate review.
+
+Do not simply approve your own changes.
+
+Re-examine:
+
+- Authentication.
+- Registration.
+- Role permissions.
+- Dashboard operations.
+- Owner Portal stability.
+- Announcements.
+- Database writes.
+- Database reads.
+- Offline operations.
+- Synchronization.
+- Advertising.
+- Sponsorship.
+- Payment confirmation.
+- Wholesaler discovery.
+- Campaign scheduling.
+- Phone/tablet compatibility.
+
+Search for regressions, incomplete integrations, hidden fallbacks and false-success states.
+
+Do not invent test results.
+
+Report every test as:
+
+- PASS
+- FAIL
+- NOT RUN
+- BLOCKED
+
+For blocked tests, provide the exact reason and required owner action.
+
+# 26. RELEASE DECISION
+
+Do not automatically declare the application production-ready.
+
+Use one of these decisions:
+
+**READY FOR PRODUCTION**
+
+Only if all critical end-to-end workflows, security requirements, data integrity checks and required device tests pass.
+
+**READY AFTER OWNER ACTIONS**
+
+Only if the remaining issues are genuinely external owner actions and all application workflows are verified.
+
+**NOT READY FOR PRODUCTION**
+
+If critical workflows remain broken, data consistency is unreliable, owner authorization is unsafe, the application exits unexpectedly, or real users cannot complete their business operations.
+
+A successful build is not a successful launch.
+
+A passing unit test is not proof of a functioning business workflow.
+
+A successful registration message is not proof of a working account.
+
+An approved advertisement is not proof of successful advertisement delivery.
+
+# FINAL ENGINEERING OBJECTIVE
+
+Transform Karobar Manager into a reliable, genuinely integrated, offline-first retail and wholesale business ecosystem.
+
+The Owner must be able to manage the platform through a functional Center.
+
+Retailers must be able to manage their shops without continuous internet access.
+
+Wholesalers must be able to manage products, promote their businesses and become discoverable by retailers.
+
+Sponsors must have a real registration and advertising workflow.
+
+Approved and paid campaigns must reach the correct users according to owner-defined placements, duration and scheduling.
+
+Unread owner announcements must remain available until explicitly marked as read.
+
+Google registration must result in a correctly provisioned, usable account.
+
+The Owner Portal must never unexpectedly close the application.
+
+Every important button must perform its actual intended operation.
+
+Every important database operation must be persistent, secure, traceable and recoverable.
+
+**Do not deliver another application that merely looks complete. Deliver an application whose real business workflows have been independently verified.**

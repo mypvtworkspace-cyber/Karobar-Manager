@@ -1,0 +1,6 @@
+{
+  "name": "Karobar Manager",
+  "description": "Pakistani Retail & Wholesale Business Management Suite featuring POS, Flexible Unit Inventory, Udhaar Khata Ledger, Purchases & P&L Reports, Wholesalers Marketplace, AI Business Advisor, Google Backup & Owner Control Center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

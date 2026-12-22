@@ -1,0 +1,173 @@
+name: Android CI (Build, Test & APK Verification)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test, Build & Verify Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node.js 20 for Cloud Functions tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Android SDK (API 36.1 & Build-Tools 36.0.0)
+        uses: android-actions/setup-android@v3
+
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x gradlew
+
+      - name: Prepare .env placeholder for Secrets Gradle Plugin
+        run: |
+          if [ ! -f .env ] && [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+
+      - name: Prepare debug keystore for CI build
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
+            echo "Restored debug.keystore from DEBUG_KEYSTORE_BASE64 secret."
+          elif [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 3650 \
+              -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+            echo "Generated ephemeral CI debug keystore (not for production release)."
+          fi
+
+      - name: Verify google-services.json presence
+        run: |
+          if [ -f app/google-services.json ]; then
+            echo "Found app/google-services.json."
+          else
+            echo "::warning::app/google-services.json is missing; Firebase Auth/Firestore will not initialize at runtime."
+          fi
+
+      - name: Run Cloud Functions unit tests
+        run: node --test functions/index.test.js
+
+      - name: Run Android unit & Robolectric tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Build Debug APK, compile Release Kotlin & run Vital Lint
+        run: ./gradlew :app:assembleDebug :app:compileReleaseKotlin :app:lintVitalRelease --no-daemon
+
+      - name: Verify Debug APK structure, signature & 16 KB ELF alignment
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+
+          echo "=== File Size & SHA-256 ==="
+          stat -c "Size bytes: %s" "$APK"
+          sha256sum "$APK" | tee apk-debug.sha256
+
+          echo "=== aapt2 badging ==="
+          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdkVersion|application-label:|launchable-activity:|native-code:" | tee apk-badging.txt
+
+          echo "=== apksigner verification ==="
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee apk-signature.txt
+
+          echo "=== 16 KB ELF alignment check ==="
+          python3 - <<'PY'
+          import zipfile, struct, sys
+          apk = "app/build/outputs/apk/debug/app-debug.apk"
+          failed = False
+          with zipfile.ZipFile(apk, "r") as z:
+              if z.testzip() is not None:
+                  sys.exit("ZIP integrity check failed")
+              sos = [i for i in z.infolist() if i.filename.endswith(".so")]
+              with open(apk, "rb") as f:
+                  for i in sos:
+                      data = z.read(i.filename)
+                      ei_class = data[4]
+                      if ei_class == 2:
+                          e_phoff = struct.unpack("<Q", data[32:40])[0]
+                          e_phentsize, e_phnum = struct.unpack("<HH", data[54:58])
+                          aligns = [struct.unpack("<Q", data[e_phoff + p*e_phentsize + 48:e_phoff + p*e_phentsize + 56])[0]
+                                    for p in range(e_phnum) if struct.unpack("<I", data[e_phoff + p*e_phentsize:e_phoff + p*e_phentsize + 4])[0] == 1]
+                      else:
+                          e_phoff = struct.unpack("<I", data[28:32])[0]
+                          e_phentsize, e_phnum = struct.unpack("<HH", data[42:46])
+                          aligns = [struct.unpack("<I", data[e_phoff + p*e_phentsize + 28:e_phoff + p*e_phentsize + 32])[0]
+                                    for p in range(e_phnum) if struct.unpack("<I", data[e_phoff + p*e_phentsize:e_phoff + p*e_phentsize + 4])[0] == 1]
+                      f.seek(i.header_offset)
+                      lfh = f.read(30)
+                      fn_len, ex_len = struct.unpack("<HH", lfh[26:30])
+                      data_off = i.header_offset + 30 + fn_len + ex_len
+                      ok = (i.compress_type == 0 and data_off % 16384 == 0 and all(a % 16384 == 0 for a in aligns))
+                      print(f"{i.filename}: stored={i.compress_type==0} off%16k={data_off%16384} aligns={[hex(a) for a in aligns]} OK={ok}")
+                      if not ok:
+                          failed = True
+          if failed:
+              sys.exit("One or more native libraries are not 16 KB aligned")
+          PY
+
+      - name: Clean up ephemeral keystore
+        if: always()
+        run: rm -f debug.keystore
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: karobar-manager-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            apk-debug.sha256
+            apk-badging.txt
+            apk-signature.txt
+          retention-days: 14
+
+      - name: Upload test & lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-and-lint-reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/lint-results-*.html
+          retention-days: 14

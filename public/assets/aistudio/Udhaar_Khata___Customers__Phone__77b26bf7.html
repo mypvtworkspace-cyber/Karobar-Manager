@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Udhaar Khata &amp; Customers — Karobar Saathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac2185c321678e7e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#075E45',
+        'brand-secondary': '#064735',
+        'light-primary': '#075E45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064735',
+        'light-on-primary-container': '#A7F2D1',
+        'light-secondary': '#306854',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F0E5',
+        'light-on-secondary-container': '#064735',
+        'light-accent-gold': '#946B0D',
+        'light-on-accent-gold': '#FFFFFF',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#161918',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#EAE7E0',
+        'light-surface-container-high': '#E2DFD7',
+        'light-on-surface': '#161918',
+        'light-on-surface-variant': '#4A524E',
+        'light-outline': '#6B726E',
+        'light-outline-variant': '#E2DFD7',
+        'light-success': '#006C4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCF5EA',
+        'light-on-success-container': '#003827',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDEBD8',
+        'light-on-warning-container': '#532200',
+        'light-error': '#B42318',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE4E2',
+        'light-on-error-container': '#7A271A',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#8BD5B6',
+        'dark-on-primary': '#003828',
+        'dark-primary-container': '#064735',
+        'dark-on-primary-container': '#A7F2D1',
+        'dark-secondary': '#99D3BA',
+        'dark-on-secondary': '#003829',
+        'dark-secondary-container': '#14503D',
+        'dark-on-secondary-container': '#B4EFD6',
+        'dark-accent-gold': '#D4AF37',
+        'dark-on-accent-gold': '#1C1600',
+        'dark-background': '#0D100F',
+        'dark-on-background': '#ECEEEB',
+        'dark-surface': '#141817',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1E2422',
+        'dark-surface-container-high': '#272E2B',
+        'dark-on-surface': '#ECEEEB',
+        'dark-on-surface-variant': '#B5BEB9',
+        'dark-outline': '#88918C',
+        'dark-outline-variant': '#2C3330',
+        'dark-success': '#6ADBAE',
+        'dark-on-success': '#003827',
+        'dark-success-container': '#0A3B2B',
+        'dark-on-success-container': '#A7F2D1',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#4D2608',
+        'dark-on-warning-container': '#FDEBD8',
+        'dark-error': '#FDA29B',
+        'dark-on-error': '#55160C',
+        'dark-error-container': '#55160C',
+        'dark-on-error-container': '#FEE4E2',
+        'dark-info': '#7DD3FC',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#0C3B59',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-body': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto flex flex-col pb-24">
+
+    <!-- Shared Luxury Phone Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-dark-accent-gold" aria-hidden="true">menu_book</span>
+        </div>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface urdu-font" data-design-text-token="title-md">Karz &amp; Customers</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Bismillah General Store · Gulberg</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="langToggle" type="button" onclick="toggleLang()" class="min-h-[36px] px-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">اردو</button>
+          <button type="button" onclick="cycleTheme()" aria-label="Toggle theme" class="w-[36px] h-[36px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+            <span id="themeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Add customer" class="w-[36px] h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          </button>
+        </div>
+      </header>
+
+    <main class="px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Editorial Karz Receivable vs Payable Split -->
+      <section class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md grid grid-cols-2 divide-x divide-light-outline-variant dark:divide-dark-outline-variant border-t-2 border-t-light-primary dark:border-t-dark-primary">
+        <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Karz Receivable</span>
+            <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success" aria-hidden="true">south_west</span>
+          </div>
+          <p class="font-headline text-headline-md text-light-success dark:text-dark-success tabular-nums" data-design-text-token="headline-md">PKR 142,800</p>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">18 customers</span>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Supplier Payable</span>
+            <span class="material-symbols-outlined text-[18px] text-light-error dark:text-dark-error" aria-hidden="true">north_east</span>
+          </div>
+          <p class="font-headline text-headline-md text-light-error dark:text-dark-error tabular-nums" data-design-text-token="headline-md">PKR 64,200</p>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">4 suppliers</span>
+        </div>
+      </section>
+
+      <!-- Search + Filter Tabs -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-light-outline dark:text-dark-outline absolute start-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search customer name or 03XX number..." class="w-full min-h-[48px] ps-10 pe-4 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </div>
+        <div class="flex items-center gap-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" class="pb-gutter-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-sm text-light-primary dark:text-dark-primary">All Customers</button>
+          <button type="button" class="pb-gutter-sm border-b-2 border-transparent font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Due Soon</button>
+          <button type="button" class="pb-gutter-sm border-b-2 border-transparent font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Suppliers</button>
+        </div>
+      </section>
+
+      <!-- Customer Karz Cards -->
+      <section class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Haji Akbar &amp; Sons</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Given: PKR 30,500 · Received: PKR 12,000</p>
+            </div>
+            <span class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+              <span>Due Soon</span>
+            </span>
+          </header>
+          <p class="font-headline text-headline-md text-light-error dark:text-dark-error tabular-nums" data-design-text-token="headline-md">PKR 18,500 Outstanding</p>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" class="flex-1 min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">Record Payment</button>
+            <button type="button" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg" data-design-text-token="label-lg">Share Statement</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Al-Madina Bakers</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Given: PKR 54,200 · Received: PKR 20,000</p>
+            </div>
+            <span class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span>On Track</span>
+            </span>
+          </header>
+          <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">PKR 34,200 Outstanding</p>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" class="flex-1 min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">Record Payment</button>
+            <button type="button" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg" data-design-text-token="label-lg">Share Statement</button>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Shared 5-Tab Bottom Navigation (Phone) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-5 z-30">
+      <a href="../dashboard-phone/DashboardPhone.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../pos-tablet/PosTablet.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Sales</span>
+      </a>
+      <a href="../products-inventory/ProductsInventory.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+      </a>
+      <a href="KhataPhone.html" aria-current="page" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Customers</span>
+      </a>
+      <a href="../more-settings/MoreSettings.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apps</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let isUrdu = false;
+    let themeMode = 'light';
+    function toggleLang() {
+      isUrdu = !isUrdu;
+      document.documentElement.dir = isUrdu ? 'rtl' : 'ltr';
+      document.documentElement.lang = isUrdu ? 'ur' : 'en';
+      document.getElementById('langToggle').textContent = isUrdu ? 'English' : 'اردو';
+      document.getElementById('pageTitle').textContent = isUrdu ? 'قرض اور گاہک' : 'Karz & Customers';
+    }
+    function cycleTheme() {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', themeMode === 'dark');
+      document.getElementById('themeIcon').textContent = themeMode === 'dark' ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('ks_theme', themeMode); } catch (e) {}
+    }
+  </script>
+
+
+</body></html>

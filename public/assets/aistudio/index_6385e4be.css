@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colors from Stitch Design System */
+  --color-brand-primary: #075E45;
+  --color-brand-secondary: #064735;
+
+  --color-light-primary: #075E45;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #064735;
+  --color-light-on-primary-container: #A7F2D1;
+  --color-light-secondary: #306854;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D8F0E5;
+  --color-light-on-secondary-container: #064735;
+  --color-light-accent-gold: #946B0D;
+  --color-light-on-accent-gold: #FFFFFF;
+  --color-light-background: #FAF9F6;
+  --color-light-on-background: #161918;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-low: #F3F1EC;
+  --color-light-surface-container: #EAE7E0;
+  --color-light-surface-container-high: #E2DFD7;
+  --color-light-on-surface: #161918;
+  --color-light-on-surface-variant: #4A524E;
+  --color-light-outline: #6B726E;
+  --color-light-outline-variant: #E2DFD7;
+  --color-light-success: #006C4E;
+  --color-light-on-success: #FFFFFF;
+  --color-light-success-container: #DCF5EA;
+  --color-light-on-success-container: #003827;
+  --color-light-warning: #9B4500;
+  --color-light-on-warning: #FFFFFF;
+  --color-light-warning-container: #FDEBD8;
+  --color-light-on-warning-container: #532200;
+  --color-light-error: #B42318;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE4E2;
+  --color-light-on-error-container: #7A271A;
+  --color-light-info: #0369A1;
+  --color-light-on-info: #FFFFFF;
+  --color-light-info-container: #E0F2FE;
+  --color-light-on-info-container: #075985;
+
+  --color-dark-primary: #8BD5B6;
+  --color-dark-on-primary: #003828;
+  --color-dark-primary-container: #064735;
+  --color-dark-on-primary-container: #A7F2D1;
+  --color-dark-secondary: #99D3BA;
+  --color-dark-on-secondary: #003829;
+  --color-dark-secondary-container: #14503D;
+  --color-dark-on-secondary-container: #B4EFD6;
+  --color-dark-accent-gold: #D4AF37;
+  --color-dark-on-accent-gold: #1C1600;
+  --color-dark-background: #0D100F;
+  --color-dark-on-background: #ECEEEB;
+  --color-dark-surface: #141817;
+  --color-dark-surface-container-low: #181D1B;
+  --color-dark-surface-container: #1E2422;
+  --color-dark-surface-container-high: #272E2B;
+  --color-dark-on-surface: #ECEEEB;
+  --color-dark-on-surface-variant: #B5BEB9;
+  --color-dark-outline: #88918C;
+  --color-dark-outline-variant: #2C3330;
+  --color-dark-success: #6ADBAE;
+  --color-dark-on-success: #003827;
+  --color-dark-success-container: #0A3B2B;
+  --color-dark-on-success-container: #A7F2D1;
+  --color-dark-warning: #FFB68E;
+  --color-dark-on-warning: #532200;
+  --color-dark-warning-container: #4D2608;
+  --color-dark-on-warning-container: #FDEBD8;
+  --color-dark-error: #FDA29B;
+  --color-dark-on-error: #55160C;
+  --color-dark-error-container: #55160C;
+  --color-dark-on-error-container: #FEE4E2;
+  --color-dark-info: #7DD3FC;
+  --color-dark-on-info: #003352;
+  --color-dark-info-container: #0C3B59;
+  --color-dark-on-info-container: #E0F2FE;
+
+  /* Spacing tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  /* Font families */
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Font sizes */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.6px;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.4px;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  --text-urdu-body: 15px;
+  --text-urdu-body--line-height: 30px;
+  --text-urdu-body--letter-spacing: 0px;
+  --text-urdu-body--font-weight: 400;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: 'wght' 300;
+  }
+
+  [dir="rtl"] .urdu-font {
+    font-family: 'Noto Nastaliq Urdu', 'DM Sans', sans-serif;
+    line-height: 2.1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

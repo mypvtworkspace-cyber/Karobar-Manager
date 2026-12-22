@@ -1,0 +1,316 @@
+name: Android Release & Direct APK Download
+
+on:
+  push:
+    tags:
+      - "v[0-9]*"
+  workflow_dispatch:
+    inputs:
+      build_variant:
+        description: "Build variant to generate (release requires upload keystore secrets; debug is pre-release only)"
+        required: true
+        type: choice
+        options:
+          - release
+          - debug
+        default: release
+      tag_name:
+        description: "Release tag name (e.g., v1.0.0 or v1.0.0-debug)"
+        required: true
+        type: string
+        default: "v1.0.0-debug"
+      publish_release:
+        description: "Publish verified APK to GitHub Releases"
+        required: true
+        type: boolean
+        default: false
+      prerelease:
+        description: "Mark GitHub Release as pre-release (always forced true for debug)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build_and_verify:
+    name: Build, Verify & Package APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      apk_name: ${{ steps.meta.outputs.apk_name }}
+      sha_name: ${{ steps.meta.outputs.sha_name }}
+      tag: ${{ steps.meta.outputs.tag }}
+      variant: ${{ steps.meta.outputs.variant }}
+      is_prerelease: ${{ steps.meta.outputs.is_prerelease }}
+      should_publish: ${{ steps.meta.outputs.should_publish }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Determine release metadata
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VARIANT: ${{ inputs.build_variant }}
+          INPUT_TAG: ${{ inputs.tag_name }}
+          INPUT_PUBLISH: ${{ inputs.publish_release }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "push" ]; then
+            TAG="$REF_NAME"
+            VARIANT="release"
+            PUBLISH="true"
+            IS_PRE="false"
+            if [[ "$TAG" =~ -(alpha|beta|rc|debug) ]]; then
+              IS_PRE="true"
+            fi
+          else
+            TAG="$INPUT_TAG"
+            VARIANT="$INPUT_VARIANT"
+            PUBLISH="$INPUT_PUBLISH"
+            IS_PRE="$INPUT_PRERELEASE"
+            if [ "$VARIANT" = "debug" ]; then
+              IS_PRE="true"
+            fi
+          fi
+
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid tag '$TAG'. Use semantic version format like v1.0.0 or v1.0.0-debug."
+            exit 1
+          fi
+
+          if [[ "$TAG" == *-"$VARIANT" ]]; then
+            APK_NAME="KarobarManager-${TAG}.apk"
+          else
+            APK_NAME="KarobarManager-${TAG}-${VARIANT}.apk"
+          fi
+          SHA_NAME="${APK_NAME}.sha256"
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "variant=$VARIANT" >> "$GITHUB_OUTPUT"
+          echo "should_publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=$IS_PRE" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "sha_name=$SHA_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node.js 20 for Cloud Functions tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Android SDK (API 36.1 & Build-Tools 36.0.0)
+        uses: android-actions/setup-android@v3
+
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x gradlew
+
+      - name: Prepare .env placeholder for Secrets Gradle Plugin
+        run: |
+          if [ ! -f .env ] && [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+
+      - name: Run Cloud Functions unit tests
+        run: node --test functions/index.test.js
+
+      - name: Run Android unit & Robolectric tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Build and Sign Release APK & AAB
+        if: steps.meta.outputs.variant == 'release'
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Release signing secrets are missing. Configure RELEASE_KEYSTORE_BASE64, RELEASE_STORE_PASSWORD, and RELEASE_KEY_PASSWORD (key alias must be 'upload'). Refusing to substitute a debug APK for a release build."
+            exit 1
+          fi
+          KS="$RUNNER_TEMP/my-upload-key.jks"
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$KS"
+          export KEYSTORE_PATH="$KS"
+          ./gradlew :app:assembleRelease :app:bundleRelease :app:lintVitalRelease --no-daemon
+
+      - name: Build Debug APK (explicit pre-release debug variant)
+        if: steps.meta.outputs.variant == 'debug'
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
+          else
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 3650 \
+              -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+          fi
+          ./gradlew :app:assembleDebug :app:lintVitalRelease --no-daemon
+
+      - name: Package & verify APK deliverable
+        env:
+          VARIANT: ${{ steps.meta.outputs.variant }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          SHA_NAME: ${{ steps.meta.outputs.sha_name }}
+        run: |
+          set -euo pipefail
+          if [ "$VARIANT" = "release" ]; then
+            SRC_APK="app/build/outputs/apk/release/app-release.apk"
+          else
+            SRC_APK="app/build/outputs/apk/debug/app-debug.apk"
+          fi
+          test -s "$SRC_APK"
+          mkdir -p dist
+          cp "$SRC_APK" "dist/$APK_NAME"
+
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          echo "=== Verifying $APK_NAME ==="
+          "$BUILD_TOOLS/aapt2" dump badging "dist/$APK_NAME" | grep -E "package:|sdkVersion|targetSdkVersion|application-label:|launchable-activity:|native-code:" | tee dist/apk-badging.txt
+          grep -q "name='com.aistudio.karobarmanager.km749x'" dist/apk-badging.txt
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "dist/$APK_NAME" | tee dist/apk-signature.txt
+
+          cd dist
+          sha256sum "$APK_NAME" > "$SHA_NAME"
+          cat "$SHA_NAME"
+
+      - name: Remove temporary signing material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/my-upload-key.jks" debug.keystore
+
+      - name: Upload packaged APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.apk_name }}
+          path: |
+            dist/${{ steps.meta.outputs.apk_name }}
+            dist/${{ steps.meta.outputs.sha_name }}
+            dist/apk-badging.txt
+            dist/apk-signature.txt
+          retention-days: 30
+
+      - name: Upload Release AAB & R8 mapping (release only)
+        if: steps.meta.outputs.variant == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: karobar-manager-${{ steps.meta.outputs.tag }}-aab-and-mapping
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/mapping/release/
+          retention-days: 90
+
+  publish_release:
+    name: Publish GitHub Release & Verify Direct Download
+    needs: build_and_verify
+    if: needs.build_and_verify.outputs.should_publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download verified APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build_and_verify.outputs.apk_name }}
+          path: release-assets
+
+      - name: Create GitHub Release (preserving previous releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build_and_verify.outputs.tag }}
+          APK_NAME: ${{ needs.build_and_verify.outputs.apk_name }}
+          SHA_NAME: ${{ needs.build_and_verify.outputs.sha_name }}
+          VARIANT: ${{ needs.build_and_verify.outputs.variant }}
+          IS_PRE: ${{ needs.build_and_verify.outputs.is_prerelease }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "::error::Release '$TAG' already exists. Choose a new semantic version tag to preserve existing releases."
+            exit 1
+          fi
+
+          if [ "$VARIANT" = "release" ]; then
+            TITLE="Karobar Manager ${TAG}"
+            BODY="Signed release build of Karobar Manager (\`com.aistudio.karobarmanager.km749x\`).
+
+          ### Verification
+          - All unit/Robolectric and Cloud Functions checks passed before packaging.
+          - Signature and APK manifest verified via \`apksigner\` and \`aapt2\`.
+          - SHA-256 checksum attached as \`${SHA_NAME}\`.
+
+          ### Direct APK Download
+          https://github.com/${REPO}/releases/download/${TAG}/${APK_NAME}"
+          else
+            TITLE="Karobar Manager ${TAG} [DEBUG BUILD — NOT PRODUCTION]"
+            BODY="⚠️ **Debug pre-release build only — NOT a signed production release.**
+
+          Generated from \`${REPO}\` for testing when production upload keystore secrets (\`RELEASE_KEYSTORE_BASE64\`, \`RELEASE_STORE_PASSWORD\`, \`RELEASE_KEY_PASSWORD\`) are not yet configured.
+
+          ### Direct APK Download
+          https://github.com/${REPO}/releases/download/${TAG}/${APK_NAME}
+
+          Note: Debug APKs may not update an existing installation signed with a different certificate."
+          fi
+
+          PRE_FLAG=""
+          if [ "$IS_PRE" = "true" ]; then
+            PRE_FLAG="--prerelease"
+          fi
+
+          gh release create "$TAG" \
+            "release-assets/${APK_NAME}" \
+            "release-assets/${SHA_NAME}" \
+            --repo "$REPO" \
+            --title "$TITLE" \
+            --notes "$BODY" \
+            $PRE_FLAG
+
+      - name: Verify direct APK download URL responds properly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build_and_verify.outputs.tag }}
+          APK_NAME: ${{ needs.build_and_verify.outputs.apk_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          DIRECT_URL="https://github.com/${REPO}/releases/download/${TAG}/${APK_NAME}"
+          echo "Checking direct download URL: $DIRECT_URL"
+          HTTP_CODE=$(curl -sIL --max-time 30 -o /dev/null -w "%{http_code}" "$DIRECT_URL")
+          if [ "$HTTP_CODE" != "200" ]; then
+            HTTP_CODE=$(curl -sIL --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -o /dev/null -w "%{http_code}" "$DIRECT_URL")
+          fi
+          echo "Direct download HTTP status: $HTTP_CODE"
+          test "$HTTP_CODE" = "200"
+          echo "Release Page: https://github.com/${REPO}/releases/tag/${TAG}"
+          echo "Direct APK URL: $DIRECT_URL"

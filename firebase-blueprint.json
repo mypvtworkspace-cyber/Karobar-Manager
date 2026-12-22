@@ -1,0 +1,851 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user identity, lifecycle state, and permanent primary profile ID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "activeBusinessId": { "type": "string" },
+        "primaryProfileId": { "type": "string" },
+        "phone": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ur"] },
+        "registrationState": {
+          "type": "string",
+          "enum": [
+            "UNAUTHENTICATED",
+            "GOOGLE_AUTHENTICATING",
+            "IDENTITY_CREATED",
+            "USER_PROFILE_PENDING",
+            "BUSINESS_REGISTRATION_PENDING",
+            "OWNER_REVIEW_REQUIRED",
+            "ACTIVE",
+            "DASHBOARD_OPERATIONAL"
+          ]
+        },
+        "isOwnerAdminCached": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "activeBusinessId", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified platform owner record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "ProfileIdCounter": {
+      "title": "ProfileIdCounter",
+      "description": "Atomic sequential counter for permanent KMR/KMW IDs",
+      "type": "object",
+      "properties": {
+        "prefix": { "type": "string", "enum": ["KMR", "KMW"] },
+        "nextSeq": { "type": "integer" },
+        "updatedAtEpochMs": { "type": "integer" }
+      },
+      "required": ["prefix", "nextSeq"]
+    },
+    "ProfileIdIndex": {
+      "title": "ProfileIdIndex",
+      "description": "Immutable mapping from KMR-XXXXX / KMW-XXXXX to businessId and ownerUid",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["RETAILER", "WHOLESALER"] },
+        "createdAtEpochMs": { "type": "integer" }
+      },
+      "required": ["profileId", "businessId", "ownerUid", "businessType", "createdAtEpochMs"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Private business record isolated per owner and platform admins with permanent KMR/KMW profileId and verification state",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "profileId": { "type": "string" },
+        "name": { "type": "string" },
+        "nameLower": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["RETAILER", "WHOLESALER"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING_APPROVAL", "APPROVED", "SUSPENDED", "BLOCKED"] },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "UNDER_REVIEW", "VERIFIED", "REJECTED", "CHANGES_REQUESTED"] },
+        "verificationUpdatedAtEpochMs": { "type": "integer" },
+        "ownerFeaturesUnlocked": { "type": "boolean" },
+        "city": { "type": "string" },
+        "phone": { "type": "string" },
+        "category": { "type": "string" },
+        "taxRateBps": { "type": "integer" },
+        "allowNegativeStock": { "type": "boolean" },
+        "subscriptionStatus": { "type": "string", "enum": ["NONE", "PENDING_PAYMENT", "ACTIVE", "EXPIRED"] },
+        "subscriptionExpiresAtEpochMs": { "type": "integer" },
+        "statusReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "businessType", "status", "city", "phone", "category", "taxRateBps", "allowNegativeStock", "subscriptionStatus", "subscriptionExpiresAtEpochMs", "createdAt", "updatedAt"]
+    },
+    "FeatureEntitlement": {
+      "title": "FeatureEntitlement",
+      "description": "Owner-controlled granular feature access entitlement with optional expiry",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "featureKey": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "grantedByUid": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "featureKey", "enabled", "grantedByUid", "createdAt", "updatedAt"]
+    },
+    "VerificationApplication": {
+      "title": "VerificationApplication",
+      "description": "Business verification submission and Owner review decision record",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "applicantUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["RETAILER", "WHOLESALER"] },
+        "evidenceUri": { "type": "string" },
+        "evidenceNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "UNDER_REVIEW", "VERIFIED", "REJECTED", "CHANGES_REQUESTED"] },
+        "reviewerUid": { "type": "string" },
+        "reviewNote": { "type": "string" },
+        "submittedAtEpochMs": { "type": "integer" },
+        "reviewedAtEpochMs": { "type": "integer" }
+      },
+      "required": ["applicationId", "businessId", "applicantUid", "businessName", "businessType", "status", "submittedAtEpochMs"]
+    },
+    "WholesalerApproval": {
+      "title": "WholesalerApproval",
+      "description": "Immutable wholesaler directory approval audit history",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "previousStatus": { "type": "string" },
+        "newStatus": { "type": "string" },
+        "reason": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" }
+      },
+      "required": ["recordId", "businessId", "ownerUid", "businessName", "previousStatus", "newStatus", "reason", "actorUid", "actorEmail", "createdAtEpochMs"]
+    },
+    "WholesalerPayment": {
+      "title": "WholesalerPayment",
+      "description": "Immutable manual wholesaler access fee receipt ledger",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "paymentRef": { "type": "string" },
+        "periodDays": { "type": "integer" },
+        "effectiveFromEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "receivedByUid": { "type": "string" },
+        "receivedByEmail": { "type": "string" },
+        "note": { "type": "string" },
+        "confirmedAtEpochMs": { "type": "integer" }
+      },
+      "required": ["paymentId", "businessId", "ownerUid", "businessName", "amountPaisa", "paymentMethod", "paymentRef", "periodDays", "effectiveFromEpochMs", "expiresAtEpochMs", "receivedByUid", "confirmedAtEpochMs"]
+    },
+    "PublicWholesaler": {
+      "title": "PublicWholesaler",
+      "description": "Public directory entry for approved wholesalers without exposing private business records",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "category": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING_APPROVAL", "APPROVED", "SUSPENDED", "BLOCKED"] },
+        "catalogSummary": { "type": "string" },
+        "moqText": { "type": "string" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "ratingSum": { "type": "integer" },
+        "sponsoredUntilEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "name", "city", "category", "approvalStatus", "catalogSummary", "moqText", "ratingAvg", "ratingCount", "sponsoredUntilEpochMs", "createdAt", "updatedAt"]
+    },
+    "WholesalerRating": {
+      "title": "WholesalerRating",
+      "description": "Retailer rating for an approved wholesaler",
+      "type": "object",
+      "properties": {
+        "wholesalerId": { "type": "string" },
+        "reviewerUid": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "stars": { "type": "integer" },
+        "comment": { "type": "string" },
+        "reported": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["wholesalerId", "reviewerUid", "reviewerName", "stars", "comment", "reported", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory SKU with base and pack unit conversion and soft-delete tombstone",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "sku": { "type": "string" },
+        "baseUnit": { "type": "string" },
+        "packUnit": { "type": "string" },
+        "packToBaseMultiplier": { "type": "integer" },
+        "costPricePaisa": { "type": "integer" },
+        "sellingPricePaisa": { "type": "integer" },
+        "stockBaseUnits": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "photoUri": { "type": "string" },
+        "isDeleted": { "type": "boolean" },
+        "deletedAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "name", "category", "baseUnit", "packToBaseMultiplier", "costPricePaisa", "sellingPricePaisa", "stockBaseUnits", "lowStockThreshold", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile and Udhaar balance with soft-delete tombstone",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "balancePaisa": { "type": "integer" },
+        "totalSpendPaisa": { "type": "integer" },
+        "visitCount": { "type": "integer" },
+        "onTimePayments": { "type": "integer" },
+        "isDeleted": { "type": "boolean" },
+        "deletedAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "name", "phone", "balancePaisa", "totalSpendPaisa", "visitCount", "onTimePayments", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier profile and payable balance with soft-delete tombstone",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "payablePaisa": { "type": "integer" },
+        "isDeleted": { "type": "boolean" },
+        "deletedAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "name", "phone", "payablePaisa", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Immutable POS sale transaction with payment breakdown",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "clientRequestId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "subtotalPaisa": { "type": "integer" },
+        "discountPaisa": { "type": "integer" },
+        "taxPaisa": { "type": "integer" },
+        "totalPaisa": { "type": "integer" },
+        "cogsPaisa": { "type": "integer" },
+        "cashPaidPaisa": { "type": "integer" },
+        "digitalPaidPaisa": { "type": "integer" },
+        "creditPaisa": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "DIGITAL", "KARZ", "SPLIT"] },
+        "status": { "type": "string", "enum": ["COMPLETED", "RETURNED", "CANCELLED"] },
+        "itemsSummary": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "clientRequestId", "customerName", "subtotalPaisa", "discountPaisa", "taxPaisa", "totalPaisa", "cogsPaisa", "cashPaidPaisa", "digitalPaidPaisa", "creditPaisa", "paymentMethod", "status", "itemsSummary", "createdAtEpochMs", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "clientRequestId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "totalPaisa": { "type": "integer" },
+        "paidPaisa": { "type": "integer" },
+        "creditPayablePaisa": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "RETURNED"] },
+        "itemsSummary": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "clientRequestId", "supplierId", "supplierName", "totalPaisa", "paidPaisa", "creditPayablePaisa", "status", "itemsSummary", "createdAtEpochMs", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Auditable customer/supplier ledger transaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["CREDIT_GIVEN", "PAYMENT_RECEIVED", "PAYABLE_ADDED", "PAYMENT_MADE", "ADJUSTMENT", "REVERSAL"] },
+        "amountPaisa": { "type": "integer" },
+        "sourceId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "partyType", "partyId", "partyName", "entryType", "amountPaisa", "note", "createdAtEpochMs", "createdAt"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Traceable stock change log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "deltaBaseUnits": { "type": "integer" },
+        "reason": { "type": "string", "enum": ["SALE", "SALE_RETURN", "PURCHASE", "PURCHASE_RETURN", "RESTOCK", "DAMAGE", "AUDIT", "OPENING"] },
+        "sourceId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "productId", "productName", "deltaBaseUnits", "reason", "note", "createdAtEpochMs", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business operating expense record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "category": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "category", "amountPaisa", "note", "createdAtEpochMs", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Owner dashboard announcement with 3-day auto-expiry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "audience": { "type": "string", "enum": ["ALL", "RETAILERS", "WHOLESALERS"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "WITHDRAWN"] },
+        "publishedAtEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "audience", "status", "publishedAtEpochMs", "expiresAtEpochMs", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "OwnerMessage": {
+      "title": "OwnerMessage",
+      "description": "Persistent Owner Inbox message; UNREAD messages can never be auto-deleted",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "recipientScope": { "type": "string", "enum": ["ALL", "RETAILERS", "WHOLESALERS", "DIRECT"] },
+        "title": { "type": "string" },
+        "messageText": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "readStatus": { "type": "string", "enum": ["UNREAD", "READ"] },
+        "readAtEpochMs": { "type": "integer" },
+        "deliveryStatus": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "deletedAtEpochMs": { "type": "integer" },
+        "deletionReason": { "type": "string" }
+      },
+      "required": ["senderId", "recipientUid", "recipientScope", "title", "messageText", "createdAtEpochMs", "expiresAtEpochMs", "readStatus", "readAtEpochMs", "deliveryStatus", "deletedAtEpochMs"]
+    },
+    "NotificationEvent": {
+      "title": "NotificationEvent",
+      "description": "Persistent user notification event with read tracking",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetRoute": { "type": "string" },
+        "dedupKey": { "type": "string" },
+        "readAtEpochMs": { "type": "integer" },
+        "deliveryStatus": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" }
+      },
+      "required": ["recipientUid", "category", "title", "body", "readAtEpochMs", "deliveryStatus", "createdAtEpochMs"]
+    },
+    "MessageReceipt": {
+      "title": "MessageReceipt",
+      "description": "Per-user read receipt for broadcast and direct Owner Messages",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "userId": { "type": "string" },
+        "readStatus": { "type": "string", "enum": ["READ"] },
+        "readAtEpochMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "userId", "readStatus", "readAtEpochMs", "updatedAt"]
+    },
+    "SponsorApplication": {
+      "title": "SponsorApplication",
+      "description": "Sponsorship application lifecycle managed by Platform Owner",
+      "type": "object",
+      "properties": {
+        "applicantUid": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "city": { "type": "string" },
+        "category": { "type": "string" },
+        "packageTier": { "type": "string" },
+        "headline": { "type": "string" },
+        "message": { "type": "string" },
+        "targetPlacement": { "type": "string", "enum": ["RETAILER_DASHBOARD_BANNER", "DISCOVER_WHOLESALERS", "BEST_WHOLESALERS"] },
+        "budgetPaisa": { "type": "integer" },
+        "state": {
+          "type": "string",
+          "enum": [
+            "SPONSOR_INTEREST",
+            "SPONSOR_APPLICATION_SUBMITTED",
+            "PENDING_OWNER_REVIEW",
+            "UNDER_OWNER_REVIEW",
+            "CHANGES_REQUESTED",
+            "APPROVED",
+            "APPROVED_AWAITING_CASH_PAYMENT",
+            "REJECTED",
+            "PAYMENT_PENDING",
+            "PAYMENT_CONFIRMED_MANUALLY",
+            "CASH_RECEIVED_CONFIRMED",
+            "CAMPAIGN_CONFIGURATION",
+            "SCHEDULED",
+            "ACTIVE",
+            "PAUSED",
+            "COMPLETED",
+            "EXPIRED"
+          ]
+        },
+        "ownerNote": { "type": "string" },
+        "paymentReceiptId": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "updatedAtEpochMs": { "type": "integer" }
+      },
+      "required": ["applicantUid", "contactName", "city", "category", "headline", "targetPlacement", "budgetPaisa", "state", "createdAtEpochMs", "updatedAtEpochMs"]
+    },
+    "AdCampaign": {
+      "title": "AdCampaign",
+      "description": "Advertising campaign requiring Owner approval and manual cash confirmation before activation",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "sponsorApplicationId": { "type": "string" },
+        "format": { "type": "string", "enum": ["BANNER", "VIDEO", "PROMO_CARD"] },
+        "placement": { "type": "string", "enum": ["RETAILER_DASHBOARD_BANNER", "DISCOVER_WHOLESALERS", "BEST_WHOLESALERS"] },
+        "headline": { "type": "string" },
+        "description": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "mediaDurationSec": { "type": "integer" },
+        "ctaAction": { "type": "string" },
+        "destinationUrl": { "type": "string" },
+        "targetCity": { "type": "string" },
+        "audience": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentRef": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING_REVIEW", "APPROVED", "CHANGES_REQUESTED", "REJECTED"] },
+        "paymentConfirmed": { "type": "boolean" },
+        "paymentReceiptId": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING_OWNER_REVIEW",
+            "APPROVED_PAYMENT_PENDING",
+            "CASH_CONFIRMED_READY",
+            "SCHEDULED",
+            "ACTIVE",
+            "PAUSED",
+            "STOPPED",
+            "EXPIRED",
+            "CHANGES_REQUESTED",
+            "REJECTED"
+          ]
+        },
+        "startAtEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "dailyStartMinute": { "type": "integer" },
+        "dailyEndMinute": { "type": "integer" },
+        "timezoneId": { "type": "string" },
+        "priority": { "type": "integer" },
+        "maxDailyFrequency": { "type": "integer" },
+        "impressionsCount": { "type": "integer" },
+        "clicksCount": { "type": "integer" },
+        "reviewReason": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "updatedAtEpochMs": { "type": "integer" }
+      },
+      "required": ["businessId", "ownerUid", "businessName", "format", "placement", "headline", "destinationUrl", "approvalStatus", "paymentConfirmed", "paymentReceiptId", "status", "impressionsCount", "clicksCount", "createdAtEpochMs", "updatedAtEpochMs"]
+    },
+    "AdPayment": {
+      "title": "AdPayment",
+      "description": "Immutable owner-confirmed manual cash receipt ledger for advertising and sponsorship",
+      "type": "object",
+      "properties": {
+        "campaignId": { "type": "string" },
+        "applicationId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "payerUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["CASH"] },
+        "paymentRef": { "type": "string" },
+        "receivedByUid": { "type": "string" },
+        "confirmedAtEpochMs": { "type": "integer" },
+        "note": { "type": "string" }
+      },
+      "required": ["campaignId", "businessId", "payerUid", "businessName", "amountPaisa", "paymentMethod", "paymentRef", "receivedByUid", "confirmedAtEpochMs"]
+    },
+    "PromotionRequest": {
+      "title": "PromotionRequest",
+      "description": "Subscription, sponsorship, or advertisement request requiring owner verification",
+      "type": "object",
+      "properties": {
+        "promoType": { "type": "string", "enum": ["SUBSCRIPTION", "SPONSORSHIP", "ADVERTISEMENT"] },
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "headline": { "type": "string" },
+        "description": { "type": "string" },
+        "targetCity": { "type": "string" },
+        "audience": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentRef": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_PAYMENT_VERIFICATION", "ACTIVE", "REJECTED", "EXPIRED"] },
+        "startAtEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "reviewReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["promoType", "businessId", "ownerUid", "businessName", "headline", "description", "targetCity", "audience", "amountPaisa", "paymentRef", "status", "startAtEpochMs", "expiresAtEpochMs", "createdAt", "updatedAt"]
+    },
+    "WholesalerEnquiry": {
+      "title": "WholesalerEnquiry",
+      "description": "Retailer quote enquiry to an approved wholesaler",
+      "type": "object",
+      "properties": {
+        "retailerUid": { "type": "string" },
+        "retailerBusinessId": { "type": "string" },
+        "retailerName": { "type": "string" },
+        "wholesalerBusinessId": { "type": "string" },
+        "wholesalerOwnerUid": { "type": "string" },
+        "wholesalerName": { "type": "string" },
+        "requestedItems": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "QUOTED", "CLOSED"] },
+        "quoteSummary": { "type": "string" },
+        "quoteAmountPaisa": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["retailerUid", "retailerBusinessId", "retailerName", "wholesalerBusinessId", "wholesalerOwnerUid", "wholesalerName", "requestedItems", "message", "status", "quoteAmountPaisa", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support or limited-feature access request carrying permanent KMR/KMW profileId",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "accountType": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ticketType": { "type": "string", "enum": ["SUPPORT", "FEATURE_ACCESS"] },
+        "featureKey": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REPLIED", "RESOLVED"] },
+        "ownerReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "businessName", "ticketType", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "OwnerAuditLog": {
+      "title": "OwnerAuditLog",
+      "description": "Immutable platform owner governance audit record",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "reason", "createdAtEpochMs", "createdAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Versioned owner-configurable platform pricing, feature flags, verification rules, support contact channels, and sync parameters",
+      "type": "object",
+      "properties": {
+        "monthlySubscriptionFeePaisa": { "type": "integer" },
+        "sponsorshipFeePaisa": { "type": "integer" },
+        "advertisementFeePaisa": { "type": "integer" },
+        "announcementDefaultDays": { "type": "integer" },
+        "configurationVersion": { "type": "integer" },
+        "registrationEnabled": { "type": "boolean" },
+        "retailerEnabled": { "type": "boolean" },
+        "wholesalerSignupEnabled": { "type": "boolean" },
+        "sponsorshipEnabled": { "type": "boolean" },
+        "adsEnabled": { "type": "boolean" },
+        "retailerBannerPlacementEnabled": { "type": "boolean" },
+        "discoverPlacementEnabled": { "type": "boolean" },
+        "bestWholesalersPlacementEnabled": { "type": "boolean" },
+        "allowedAdFormats": { "type": "array", "items": { "type": "string" } },
+        "defaultTimezoneId": { "type": "string" },
+        "maxAdDurationDays": { "type": "integer" },
+        "offlineSyncIntervalMinutes": { "type": "integer" },
+        "syncBatchLimit": { "type": "integer" },
+        "aiAdvisorEnabled": { "type": "boolean" },
+        "customerInsightsGateEnabled": { "type": "boolean" },
+        "retailerRequireVerification": { "type": "boolean" },
+        "wholesalerRequireVerification": { "type": "boolean" },
+        "ownerSupportPhone": { "type": "string" },
+        "ownerSupportWhatsApp": { "type": "string" },
+        "ownerSupportEmail": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedAtEpochMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthlySubscriptionFeePaisa", "sponsorshipFeePaisa", "advertisementFeePaisa", "announcementDefaultDays", "updatedByUid", "updatedAt"]
+    },
+    "PlatformConfigHistory": {
+      "title": "PlatformConfigHistory",
+      "description": "Immutable versioned snapshots of PlatformConfig for safe Owner rollback",
+      "type": "object",
+      "properties": {
+        "configurationVersion": { "type": "integer" },
+        "savedByUid": { "type": "string" },
+        "savedAtEpochMs": { "type": "integer" },
+        "configJson": { "type": "string" }
+      },
+      "required": ["configurationVersion", "savedByUid", "savedAtEpochMs", "configJson"]
+    },
+    "AdEvent": {
+      "title": "AdEvent",
+      "description": "Deduplicated per-user/per-day ad impression or click event",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "dayKey": { "type": "string" },
+        "createdAtEpochMs": { "type": "integer" }
+      },
+      "required": ["uid", "campaignId", "eventType", "dayKey", "createdAtEpochMs"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified platform owner records"
+    },
+    "/profileIdCounters/{counterType}": {
+      "schema": { "$ref": "#/entities/ProfileIdCounter" },
+      "description": "Atomic sequential counters for KMR/KMW IDs"
+    },
+    "/profileIdIndex/{profileId}": {
+      "schema": { "$ref": "#/entities/ProfileIdIndex" },
+      "description": "Immutable KMR/KMW ID lookup mapping"
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Private business configuration, KMR/KMW profileId, and verification status"
+    },
+    "/businesses/{businessId}/entitlements/{featureKey}": {
+      "schema": { "$ref": "#/entities/FeatureEntitlement" },
+      "description": "Owner-granted feature entitlements"
+    },
+    "/verificationApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/VerificationApplication" },
+      "description": "Verification evidence submissions and owner decisions"
+    },
+    "/wholesalerApprovals/{recordId}": {
+      "schema": { "$ref": "#/entities/WholesalerApproval" },
+      "description": "Immutable wholesaler approval audit history"
+    },
+    "/wholesalerPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/WholesalerPayment" },
+      "description": "Immutable manual wholesaler fee receipts"
+    },
+    "/publicWholesalers/{businessId}": {
+      "schema": { "$ref": "#/entities/PublicWholesaler" },
+      "description": "Public wholesaler directory profiles"
+    },
+    "/publicWholesalers/{businessId}/ratings/{reviewerUid}": {
+      "schema": { "$ref": "#/entities/WholesalerRating" },
+      "description": "Retailer ratings for wholesalers"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User-isolated inventory products"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "User-isolated customers"
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "User-isolated suppliers"
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "User-isolated sales transactions"
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "User-isolated purchase transactions"
+    },
+    "/users/{userId}/ledgerEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "User-isolated customer/supplier ledger entries"
+    },
+    "/users/{userId}/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "User-isolated traceable stock movements"
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User-isolated business operating expenses"
+    },
+    "/users/{userId}/messageReceipts/{messageId}": {
+      "schema": { "$ref": "#/entities/MessageReceipt" },
+      "description": "User-isolated read receipts for Owner Inbox messages"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Owner announcements with 3-day auto-expiry"
+    },
+    "/ownerMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/OwnerMessage" },
+      "description": "Persistent Owner Inbox messages with strict unread retention"
+    },
+    "/notificationEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/NotificationEvent" },
+      "description": "User notification event stream"
+    },
+    "/sponsorApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/SponsorApplication" },
+      "description": "Sponsor applications with owner lifecycle management"
+    },
+    "/adCampaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/AdCampaign" },
+      "description": "Ad campaigns requiring approval and cash confirmation"
+    },
+    "/adCampaigns/{campaignId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/AdEvent" },
+      "description": "Deduplicated per-user/per-day ad impression and click events"
+    },
+    "/adPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/AdPayment" },
+      "description": "Immutable manual cash confirmation receipts"
+    },
+    "/promotions/{promotionId}": {
+      "schema": { "$ref": "#/entities/PromotionRequest" },
+      "description": "Legacy subscriptions, sponsorships, and advertisement requests"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/WholesalerEnquiry" },
+      "description": "Retailer-to-wholesaler quotation enquiries"
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support messages and feature access requests"
+    },
+    "/ownerAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/OwnerAuditLog" },
+      "description": "Immutable owner administrative audit log"
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Owner-configurable platform pricing, toggles, and operational parameters"
+    },
+    "/platformConfigHistory/{versionId}": {
+      "schema": { "$ref": "#/entities/PlatformConfigHistory" },
+      "description": "Immutable configuration snapshots for Owner rollback"
+    }
+  }
+}

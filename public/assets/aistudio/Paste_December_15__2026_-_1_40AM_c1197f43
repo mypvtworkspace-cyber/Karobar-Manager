@@ -1,0 +1,914 @@
+# Bismillah-ir-Rahman-ir-Raheem
+
+# KAROBAR MANAGER — PHASE 6
+## COMPLETE SYSTEM RECOVERY, BACKEND RE-ARCHITECTURE, ADMIN CONTROL CENTER REPAIR, MARKETPLACE & SPONSOR PORTAL FIXES, SCALABILITY, SECURITY AND VERIFIED PRODUCTION RELEASE
+
+Act as a Principal Software Architect, Principal Android Engineer, Senior Backend Engineer, Firebase Architect, Database Performance Engineer, Application Security Engineer, DevOps Engineer, UI/UX Engineer, QA Automation Lead, Performance Engineer, and Independent Release Auditor.
+
+Your responsibility is to take the existing Karobar Manager project from its current Phase 5 state and bring the ENTIRE application to genuine production-ready condition.
+
+This is a continuation and recovery of an existing application.
+
+**DO NOT create a new application. DO NOT replace the existing architecture without investigating it. DO NOT perform another cosmetic redesign while leaving the underlying problems unresolved.**
+
+The application currently has multiple unresolved issues despite passing automated tests.
+
+The reported Phase 5 results are:
+
+- 38/38 Android unit/Robolectric/UI/benchmark tests passed.
+- 10/10 Firestore emulator security tests passed.
+- Firestore security rules deployed.
+- 4/4 Cloud Functions unit tests passed.
+- Debug APK assembly passed.
+- Android lint passed.
+- R8 release minification passed.
+- Six Phase 5 audit reports created.
+
+These results are useful, but they do NOT prove that the complete application works correctly in production.
+
+There are still serious concerns about backend architecture, real-user capacity, dashboard persistence, marketplace functionality, advertising, administrative controls, and live integrations.
+
+Your mission is to investigate, repair, integrate, independently verify, and document everything.
+
+---
+
+# 1. MOST IMPORTANT: THE TESTED APK MUST BE THE PUBLISHED APK
+
+I will download the testing APK you prepare, install it on my Android phone/tablet, and perform real-world testing.
+
+After I approve that build, I intend to publish that same tested version.
+
+Therefore, establish a strict Release Candidate workflow.
+
+Requirements:
+
+1. Create a clearly identified Release Candidate.
+2. Generate the installable APK and, where appropriate, the Play Store AAB.
+3. Use production-like Firebase configuration.
+4. Ensure all required backend integrations are functional.
+5. Ensure no fake data, placeholder services, mock authentication, or development-only shortcuts remain in the release.
+6. Record the exact Git commit/version associated with the APK.
+7. Calculate and record SHA-256 hashes of all release artifacts.
+8. Provide installation instructions.
+9. Provide a complete physical-device testing checklist.
+10. After device testing, publish only the exact approved artifact.
+
+If any source code, dependencies, configuration, backend contract, or security rules change after testing, invalidate the previous approval and rebuild/retest the affected release.
+
+**Never silently replace the tested APK with a different build.**
+
+Do not publish anything automatically before my explicit approval.
+
+---
+
+# 2. COMPLETE PROJECT DISCOVERY AND HONEST GAP AUDIT
+
+Before editing anything:
+
+- Inspect the complete repository.
+- Read the six Phase 5 reports.
+- Inspect the Android application architecture.
+- Inspect Firebase Authentication.
+- Inspect Firestore collections and indexes.
+- Inspect Cloud Functions.
+- Inspect Storage.
+- Inspect security rules.
+- Inspect all owner/admin dashboards.
+- Inspect retailer and wholesaler workflows.
+- Inspect sponsor and advertising workflows.
+- Inspect all navigation routes and screen integrations.
+- Inspect existing automated tests.
+- Inspect production configuration.
+- Inspect database migrations.
+- Inspect any existing analytics and monitoring.
+
+Build a complete dependency and integration map.
+
+Identify:
+
+- Dead buttons.
+- Actions that do nothing.
+- Actions that show success without saving.
+- Actions that save but do not update the UI.
+- Duplicate writes.
+- Duplicate records.
+- Incorrect permission checks.
+- Stale cached data.
+- Inconsistent dashboard statistics.
+- Broken navigation.
+- Incomplete APIs.
+- Missing Firestore indexes.
+- Unhandled exceptions.
+- Race conditions.
+- Incorrect asynchronous operations.
+- Broken advertising workflows.
+- Backend bottlenecks.
+- Security vulnerabilities.
+
+Create a baseline report with:
+
+| Area | Existing condition | Severity | Root cause | Required repair |
+|---|---|---|---|---|
+| Backend | Investigate | | | |
+| Owner Center | Investigate | | | |
+| Retailer Portal | Investigate | | | |
+| Wholesaler Portal | Investigate | | | |
+| Sponsor Portal | Investigate | | | |
+| Advertising | Investigate | | | |
+| Authentication | Investigate | | | |
+| Scalability | Investigate | | | |
+| Release | Investigate | | | |
+
+Do not assume the Phase 5 passing tests cover all these workflows.
+
+---
+
+# 3. BACKEND RE-ARCHITECTURE — HIGHEST PRIORITY
+
+The current backend appears weak. My concern is that it cannot reliably support even 25 real users.
+
+This is unacceptable for a commercial application.
+
+Do not simply increase Firebase limits or claim that Firebase automatically provides scalability.
+
+Investigate the actual architecture and determine why the backend struggles.
+
+Inspect:
+
+- Firestore read/write patterns.
+- Cloud Functions execution.
+- Authentication verification.
+- Database query efficiency.
+- Excessive listeners.
+- Repeated API requests.
+- N+1 queries.
+- Unnecessary document reads.
+- Unnecessary document writes.
+- Large document payloads.
+- Inefficient pagination.
+- Transaction contention.
+- Concurrent write conflicts.
+- Rate limiting.
+- Background processing.
+- Offline synchronization.
+- Network retry mechanisms.
+- Storage bandwidth.
+- Cold starts.
+- Connection management.
+
+## Required backend principles
+
+1. Server-authoritative business operations.
+2. Strict server-side role verification.
+3. Reliable transactional writes.
+4. Idempotent operations.
+5. Pagination for large datasets.
+6. Optimized Firestore queries.
+7. Appropriate composite indexes.
+8. Efficient batch operations.
+9. Rate limiting and abuse protection.
+10. Proper caching where appropriate.
+11. Reliable retry and error handling.
+12. Structured logging.
+13. Monitoring and alerting.
+14. Database backup and recovery strategy.
+15. No client-side privilege escalation.
+
+Room must remain useful for local-first Android operations, but local data must never become the authoritative source for sensitive shared business operations.
+
+Implement reliable synchronization with:
+
+- Offline write queues.
+- Unique operation IDs.
+- Conflict detection.
+- Retry with exponential backoff.
+- Duplicate operation prevention.
+- Server acknowledgment.
+- Sync status visibility.
+- Recovery after application restart.
+- Recovery after network interruption.
+
+Do not silently lose transactions.
+
+## Scalability target
+
+The long-term ambition is to support up to 25 million users.
+
+This is a target, NOT an existing capacity claim.
+
+Establish staged performance verification:
+
+| Stage | Concurrent users | Verification |
+|---|---:|---|
+| 1 | 25 | Baseline stability |
+| 2 | 100 | Concurrent workflows |
+| 3 | 1,000 | Load and database behavior |
+| 4 | 10,000 | Distributed load testing |
+| 5 | 100,000 | Architecture and capacity validation |
+| 6 | 1,000,000+ | Infrastructure scaling assessment |
+| 7 | 25,000,000 | Long-term capacity and cost assessment |
+
+Do not simulate 25 million users on an ordinary development machine and report that as a successful production test.
+
+Use an appropriate distributed load-testing approach.
+
+Measure:
+
+- Requests per second.
+- Successful transactions.
+- Error rate.
+- p50 latency.
+- p95 latency.
+- p99 latency.
+- Database reads/writes.
+- Cloud Functions execution.
+- Resource consumption.
+- Concurrent user behavior.
+- Cost per workload.
+- Recovery after failures.
+
+Set measurable acceptance thresholds based on the actual workload and infrastructure.
+
+If a stage cannot be executed, mark it NOT RUN.
+
+Never invent load-test results.
+
+---
+
+# 4. OWNER CONTROL CENTER — COMPLETE REPAIR
+
+The Owner Control Center is my main administrative workspace.
+
+Currently, many controls have problems:
+
+- Some settings do not apply.
+- Some changes appear to apply but do not persist.
+- Reapplying a setting sometimes produces the same issue again.
+- Some dashboard actions do not update other portals.
+- Some statistics do not reflect actual data.
+- Some controls behave inconsistently.
+
+Treat this as a critical system-wide defect.
+
+## Required investigation
+
+Inspect every single Owner Center screen, button, switch, form, dropdown, selector, action, and configuration option.
+
+For every control, establish:
+
+1. What is its intended behavior?
+2. Which backend endpoint or service handles it?
+3. Which database records does it modify?
+4. What permissions are required?
+5. Does the change persist after restart?
+6. Does the change appear in the correct user portals?
+7. Can it be applied repeatedly without creating duplicate operations?
+8. Does rollback or recovery work?
+9. Does the UI accurately reflect the server-confirmed state?
+
+## Configuration management
+
+Implement a consistent server-authoritative configuration system.
+
+Every important configuration should have:
+
+- Stable configuration ID.
+- Current value.
+- Previous value where appropriate.
+- Updated timestamp.
+- Updated by.
+- Validation.
+- Server-side authorization.
+- Version number.
+- Audit history.
+- Application status.
+- Error handling.
+- Rollback support where appropriate.
+
+Use atomic updates and idempotency.
+
+Repeatedly clicking Apply must not create duplicate records, duplicate advertisements, or inconsistent configuration states.
+
+The dashboard must never display a successful save before the server confirms the operation.
+
+If a save fails, explain the actual failure and preserve the user's unsaved input.
+
+## Dashboard integration
+
+Changes must reach their intended destinations:
+
+- Retailer Portal.
+- Wholesaler Portal.
+- Sponsor Portal.
+- Marketplace.
+- Advertising system.
+- User permissions.
+- Feature access.
+- Platform announcements.
+- Business configuration.
+
+Do not create separate disconnected configuration systems for each portal.
+
+---
+
+# 5. RETAILER PORTAL — COMPLETE WORKFLOW AUDIT
+
+Inspect the complete retailer experience.
+
+Verify:
+
+- Registration.
+- Login.
+- Business profile.
+- Dashboard.
+- Product management.
+- Inventory.
+- POS.
+- Sales.
+- Purchases.
+- Customer ledger.
+- Supplier ledger.
+- Cash and credit transactions.
+- Reports.
+- Marketplace.
+- Discover Wholesellers.
+- Best Wholesellers.
+- Wholesaler ratings.
+- Sponsored listings.
+- Announcements.
+- Notifications.
+- Settings.
+
+Verify that retailers can:
+
+1. Discover genuine wholesalers.
+2. Open wholesaler profiles.
+3. View accurate business information.
+4. Submit genuine ratings.
+5. Update or remove their own ratings according to policy.
+6. See accurate ranking.
+7. Identify sponsored listings clearly.
+8. Avoid duplicate transactions.
+9. Access their own business data securely.
+
+Retailers must not see the wholesaler-only Promote My Business feature.
+
+Do not break existing POS, inventory, or ledger functionality while repairing the marketplace.
+
+---
+
+# 6. WHOLESALER PORTAL — COMPLETE WORKFLOW AUDIT
+
+Investigate the complete wholesaler journey.
+
+Verify:
+
+- Wholesaler registration.
+- Account classification.
+- Account verification.
+- Pending approval.
+- Business information.
+- Product catalog.
+- Business profile.
+- Retailer discovery.
+- Marketplace visibility.
+- Ratings.
+- Ranking.
+- Promotion.
+- Advertising.
+- Sponsor integration.
+- Owner Center permissions.
+- Notifications.
+- Analytics.
+
+The registration experience must not unnecessarily ask users to choose between wholesale and retail if the existing product requirement is automatic account classification after registration.
+
+A newly registered wholesaler must receive the appropriate Urdu pending-account message about the monthly access fee for retailer discovery/Best Wholesellers.
+
+Do not introduce an automatic payment gateway or subscription billing system.
+
+The product requirement is NO SUBSCRIPTIONS.
+
+Existing manual approval and fee-management policies must remain under authorized Owner Center control.
+
+Verify that:
+
+- Only authorized wholesalers can use wholesaler features.
+- Retailers cannot access wholesaler controls.
+- Pending wholesalers cannot bypass approval.
+- Verified wholesalers appear correctly in discovery.
+- Promotion settings persist.
+- Ranking updates correctly.
+- Ratings cannot be manipulated through duplicate accounts or repeated requests.
+
+---
+
+# 7. SPONSOR PORTAL — COMPLETE REPAIR
+
+The Sponsor Portal also has unresolved problems.
+
+Audit it as a complete independent business workflow.
+
+Verify:
+
+- Sponsor registration.
+- Sponsor authentication.
+- Sponsor profile.
+- Account approval.
+- Campaign creation.
+- Campaign editing.
+- Campaign activation.
+- Campaign pausing.
+- Campaign termination.
+- Ad creative upload.
+- Image validation.
+- Targeting.
+- Budget configuration where applicable.
+- Placement selection.
+- Campaign dates.
+- Ad approval.
+- Ad rejection.
+- Campaign analytics.
+- Impression tracking.
+- Click tracking.
+- Reporting.
+- Billing or payment records only where an actual configured workflow exists.
+
+Every action must have a real backend implementation.
+
+Do not show fake campaign statistics.
+
+Do not count a page refresh as an impression.
+
+Do not count repeated automated requests as genuine clicks.
+
+Implement appropriate fraud prevention and duplicate-event protection.
+
+Sponsor permissions must be isolated from retailer, wholesaler, and owner permissions.
+
+---
+
+# 8. ADVERTISING SYSTEM — REBUILD THE BROKEN WORKFLOW
+
+Advertising currently has problems.
+
+Investigate the entire lifecycle rather than fixing only the visible ad screen.
+
+Required flow:
+
+Sponsor
+→ Campaign Submission
+→ Backend Validation
+→ Owner Approval
+→ Campaign Activation
+→ Placement Distribution
+→ Genuine Impression Tracking
+→ Click Tracking
+→ Analytics
+→ Campaign Completion or Pause
+
+Verify all advertising placements in the application.
+
+Requirements:
+
+- Ads appear only in their configured placements.
+- Sponsored wholesalers appear in the correct marketplace positions.
+- Best Wholesellers ranking remains understandable.
+- Sponsored placement is clearly disclosed.
+- Ads do not unexpectedly cover important controls.
+- Expired campaigns stop automatically.
+- Paused campaigns stop serving.
+- Rejected campaigns never become active.
+- Campaign edits correctly update active placements.
+- Repeated Apply actions do not create duplicate campaigns.
+- Failed uploads do not produce broken image placeholders.
+- Invalid creatives are rejected safely.
+- Analytics are based on genuine events.
+
+Owner must be able to control advertising eligibility, approval, placement, and status.
+
+Sponsor must never be able to approve their own campaign.
+
+---
+
+# 9. ADMIN AUTHENTICATION — IMPORTANT
+
+The following identities are supplied for the existing administrative authentication workflow.
+
+**Email login section:**
+
+- Supplied email string: `mypvtworkspace@gmail,com`
+- A password was supplied separately for the testing account.
+
+**Google login section:**
+
+- `mypvtworkspace@gmail.com`
+- `zk0967518@gmail.com`
+
+These are intended administrative account identities, not ordinary retailer or wholesaler accounts.
+
+IMPORTANT: The first email string appears to contain a formatting issue. Investigate the existing Firebase Authentication users and existing account configuration. Do not silently change it or create a new account based on an assumption.
+
+For Google Sign-In, verify both supplied account identities against actual Firebase Authentication records and the existing administrative authorization configuration.
+
+## Administrative security requirements
+
+- Email/password authentication must work where the existing account supports it.
+- Google Sign-In must work for authorized accounts.
+- Admin authorization must be verified on the backend.
+- Email addresses alone must never grant administrator privileges.
+- Use server-side role claims or an equivalent secure authorization mechanism.
+- Verify Firebase UID and authorized admin mapping.
+- Prevent unauthorized account escalation.
+- Protect all Owner Center APIs and Firestore documents.
+- Maintain admin audit logs.
+- Handle expired sessions.
+- Handle revoked authorization.
+- Handle account suspension.
+- Prevent ordinary users from accessing administrative routes.
+
+The supplied testing password must be entered securely through a local secret mechanism. Never put it in source code, Git, APK resources, logs, audit reports, or public configuration.
+
+Do not expose administrative credentials to ordinary users.
+
+Do not replace existing admin identities or permissions without verifying the current configuration.
+
+Provide a secure admin login verification report.
+
+---
+
+# 10. ANDROID 8 THROUGH THE LATEST ANDROID VERSION
+
+The application must support:
+
+- Android 8.0 (API 26).
+- All supported intermediate Android versions.
+- The latest stable Android version available during this release.
+- Future-compatible behavior where practical.
+
+Do not simply set minSdk to 26 and claim compatibility.
+
+Perform actual compatibility analysis.
+
+Verify:
+
+- Authentication.
+- Google Sign-In.
+- Firebase SDK compatibility.
+- Network security.
+- HTTPS connections.
+- Video playback.
+- Storage permissions.
+- Image uploads.
+- Notifications.
+- Background work.
+- Offline database.
+- Database migrations.
+- Navigation.
+- RTL layouts.
+- Urdu fonts.
+- Screen scaling.
+- Tablet layouts.
+- Portrait mode.
+- Landscape mode.
+- Battery optimization behavior.
+- Android lifecycle handling.
+
+Handle Android 8-specific background execution restrictions.
+
+Handle modern Android storage and notification permission changes.
+
+Use adaptive layouts for phones and tablets.
+
+Do not hardcode a specific device model or screen size.
+
+The application must remain usable on ordinary Android phones used by Pakistani retailers.
+
+---
+
+# 11. PERFORMANCE AND STARTUP
+
+The application should open quickly without waiting for every backend request.
+
+Target:
+
+- Fast initial launch.
+- Non-blocking Room-first rendering.
+- Parallel independent API requests.
+- Progressive Owner Center loading.
+- Efficient image loading.
+- Pagination.
+- Background synchronization.
+- Minimal unnecessary listeners.
+
+Use structured asynchronous execution and appropriate parallel requests.
+
+Avoid:
+
+- Sequential API calls when independent.
+- Main-thread database operations.
+- Main-thread network operations.
+- Blocking splash screens.
+- Duplicate listeners.
+- Unnecessary full collection downloads.
+- Repeated loading animations.
+
+Measure actual cold-start and warm-start performance on real devices.
+
+Do not report a startup time without a recorded measurement.
+
+---
+
+# 12. SECURITY AND DATA INTEGRITY
+
+Conduct an independent security review.
+
+Test:
+
+- Unauthorized Firestore access.
+- Unauthorized Cloud Function calls.
+- Role escalation.
+- Cross-business data access.
+- Cross-tenant access.
+- Forged retailer requests.
+- Forged wholesaler requests.
+- Forged sponsor requests.
+- Unauthorized admin actions.
+- Duplicate transactions.
+- Duplicate ad events.
+- Manipulated ratings.
+- Invalid uploads.
+- Expired sessions.
+- Replay attacks.
+- Input validation.
+- Rate limiting.
+- Sensitive data exposure.
+
+Use App Check where supported and correctly configured.
+
+Never treat hidden UI elements as security controls.
+
+All sensitive authorization decisions must be enforced by trusted backend services and security rules.
+
+Maintain complete audit trails for critical administrative actions.
+
+---
+
+# 13. REAL-WORLD TESTING — NOT JUST UNIT TESTS
+
+Existing Phase 5 tests must be retained.
+
+Expand testing to cover actual end-to-end business workflows.
+
+Create tests for:
+
+**Owner Center**
+- Update a setting.
+- Save it.
+- Restart the application.
+- Verify persistence.
+- Apply the same setting again.
+- Verify no duplicate records.
+- Verify rollback.
+
+**Retailer**
+- Register.
+- Login.
+- Create a business.
+- Add products.
+- Complete a sale.
+- Record credit.
+- Sync offline transactions.
+- Discover wholesalers.
+- Rate a wholesaler.
+
+**Wholesaler**
+- Register.
+- Verify pending status.
+- Complete approval.
+- Update profile.
+- Publish products.
+- Promote business.
+- Verify marketplace placement.
+
+**Sponsor**
+- Register.
+- Submit campaign.
+- Receive approval.
+- Activate campaign.
+- Verify placement.
+- Pause campaign.
+- Verify ads stop appearing.
+
+**Admin**
+- Email login.
+- Google login.
+- Verify authorized access.
+- Verify unauthorized access is denied.
+- Update configuration.
+- Verify every affected portal.
+
+**Network**
+- Airplane mode.
+- Weak internet.
+- Network interruption during writes.
+- Application restart during synchronization.
+- Duplicate retry.
+- Server timeout.
+- Recovery after reconnection.
+
+**Media**
+- HTTPS video playback.
+- Image uploads.
+- Failed uploads.
+- Large media handling.
+
+Every workflow must be verified against actual backend data.
+
+---
+
+# 14. REQUIRED ENGINEERING PHASES
+
+Execute this work in the following order.
+
+### Phase 6A — Repository Discovery and Failure Analysis
+Inspect the entire project, Phase 5 reports, architecture, database, and all existing defects.
+
+Deliver a prioritized root-cause report.
+
+### Phase 6B — Backend Recovery and Scalability
+Repair the backend, data model, security, transactions, synchronization, and performance bottlenecks.
+
+### Phase 6C — Owner Control Center Recovery
+Repair every configuration, action, save operation, dashboard statistic, permission, and cross-portal integration.
+
+### Phase 6D — Retailer, Wholesaler and Sponsor Portal Recovery
+Complete all workflows and repair role-specific permissions.
+
+### Phase 6E — Advertising and Marketplace Recovery
+Repair campaigns, sponsored placement, ranking, approvals, analytics, and ad delivery.
+
+### Phase 6F — Android Compatibility and Performance
+Verify Android 8 through the latest stable version, phone/tablet layouts, startup, offline behavior, and media playback.
+
+### Phase 6G — Independent Security and QA
+Run automated tests, emulator tests, integration tests, end-to-end tests, security tests, and realistic load tests.
+
+### Phase 6H — Release Candidate and Device Testing
+Generate the signed or sign-ready release artifacts, document their hashes, and prepare them for my physical-device testing.
+
+### Phase 6I — Final Production Release Audit
+After external verification and my approval, confirm production deployment readiness and publish only the approved build.
+
+---
+
+# 15. RELEASE AND DEPLOYMENT REQUIREMENTS
+
+The following external tasks were pending from Phase 5:
+
+1. Release signing with upload keystore credentials.
+2. Cloud Functions deployment using `firebase deploy --only functions`.
+3. Live Google Sign-In verification.
+4. Airplane-mode synchronization.
+5. HTTPS video playback on a physical Android device.
+
+Re-evaluate each task.
+
+Do not assume it is still pending if it has already been completed.
+
+Do not assume it is complete without evidence.
+
+Use the correct Firebase project and production configuration.
+
+Verify deployed function versions and deployment results.
+
+Never expose signing credentials.
+
+Never generate a new upload key without investigating the existing signing configuration.
+
+If signing credentials are unavailable, produce a clearly documented BLOCKED status and provide exact owner actions.
+
+---
+
+# 16. SIX MANDATORY FINAL AUDIT REPORTS
+
+Create complete reports in the existing project workspace root.
+
+1. `PHASE_6A_REPOSITORY_DISCOVERY_AND_ROOT_CAUSE_AUDIT.md`
+2. `PHASE_6B_BACKEND_RECOVERY_AND_SCALABILITY_AUDIT.md`
+3. `PHASE_6C_OWNER_CENTER_AND_ADMIN_AUTH_AUDIT.md`
+4. `PHASE_6D_RETAILER_WHOLESALER_SPONSOR_AND_ADS_AUDIT.md`
+5. `PHASE_6E_ANDROID_COMPATIBILITY_SECURITY_AND_QA_AUDIT.md`
+6. `PHASE_6F_RELEASE_CANDIDATE_AND_PRODUCTION_READINESS.md`
+
+Reports must contain:
+
+- Scope.
+- Files inspected.
+- Root causes.
+- Changes implemented.
+- Database changes.
+- Backend changes.
+- Security changes.
+- Tests executed.
+- Actual results.
+- Performance measurements.
+- Deployment status.
+- Remaining defects.
+- External owner actions.
+- Release blockers.
+
+Use only these statuses:
+
+- PASS
+- FAIL
+- NOT RUN
+- BLOCKED
+- PARTIAL
+
+Never mark an untested feature as PASS.
+
+Never invent test results.
+
+---
+
+# 17. FINAL RELEASE ACCEPTANCE CRITERIA
+
+The project cannot be declared production-ready until:
+
+- All critical Owner Center controls work and persist.
+- Repeated configuration updates are safe.
+- Retailer workflows work.
+- Wholesaler workflows work.
+- Sponsor workflows work.
+- Advertising works end-to-end.
+- Marketplace ranking is correct.
+- Admin authentication is secure.
+- Backend authorization is enforced.
+- Data synchronization is reliable.
+- No critical data-loss defects remain.
+- Android 8 compatibility is verified.
+- Latest Android compatibility is verified.
+- Tablet and phone layouts are functional.
+- HTTPS video playback works.
+- Physical-device Google Sign-In works.
+- Offline synchronization works.
+- Release signing is verified.
+- Cloud Functions deployment is verified.
+- Release artifact hashes are recorded.
+- All critical tests pass.
+- No unresolved critical security vulnerabilities remain.
+
+Any remaining medium or low severity issues must be documented honestly.
+
+---
+
+# 18. FINAL INSTRUCTIONS
+
+Do not stop after writing an audit report.
+
+Actually investigate and repair the application.
+
+Do not merely improve the appearance of broken screens.
+
+Do not create fake APIs.
+
+Do not create mock dashboards.
+
+Do not use fake statistics.
+
+Do not hardcode admin privileges.
+
+Do not introduce duplicate backend systems.
+
+Do not delete existing business data.
+
+Do not break existing POS, inventory, ledger, or marketplace functionality.
+
+Do not replace the existing design unnecessarily.
+
+Preserve the established Karobar Manager identity:
+
+- Product: Karobar Manager
+- Tagline: Har Dukaan Ka Digital Manager
+- Brand credit: Powered by Launchly
+- Creator credit: Mr Zaheer
+- Languages: English and Urdu
+- Market: Pakistani retail and wholesale businesses
+- Android phones and tablets
+- Professional, simple, accessible interface
+- No subscriptions
+
+If you encounter a missing credential, external dependency, Firebase configuration issue, or infrastructure limitation, document it precisely and continue all work that can safely proceed.
+
+Prioritize genuine functionality over impressive-looking reports.
+
+## FINAL COMMAND
+
+Take ownership of the entire Phase 6 engineering and recovery process.
+
+First discover the existing project. Then identify the actual root causes. Then repair the system. Then independently test it. Then generate the exact release candidate that I will download and test.
+
+**The goal is not another APK that merely builds successfully. The goal is a reliable, secure, fully integrated Karobar Manager application that real retailers, wholesalers, sponsors, and administrators can actually use.**
+
+Begin with Phase 6A immediately. Do not ask me to repeat requirements already documented in the project or previous phases.

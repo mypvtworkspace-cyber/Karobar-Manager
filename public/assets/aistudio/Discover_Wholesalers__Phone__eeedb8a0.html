@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Wholesalers — Karobar Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac2185c321678e7e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#075E45',
+        'brand-secondary': '#064735',
+        'light-primary': '#075E45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064735',
+        'light-on-primary-container': '#A7F2D1',
+        'light-secondary': '#306854',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F0E5',
+        'light-on-secondary-container': '#064735',
+        'light-accent-gold': '#946B0D',
+        'light-on-accent-gold': '#FFFFFF',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#161918',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#EAE7E0',
+        'light-surface-container-high': '#E2DFD7',
+        'light-on-surface': '#161918',
+        'light-on-surface-variant': '#4A524E',
+        'light-outline': '#6B726E',
+        'light-outline-variant': '#E2DFD7',
+        'light-success': '#006C4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCF5EA',
+        'light-on-success-container': '#003827',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDEBD8',
+        'light-on-warning-container': '#532200',
+        'light-error': '#B42318',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE4E2',
+        'light-on-error-container': '#7A271A',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#8BD5B6',
+        'dark-on-primary': '#003828',
+        'dark-primary-container': '#064735',
+        'dark-on-primary-container': '#A7F2D1',
+        'dark-secondary': '#99D3BA',
+        'dark-on-secondary': '#003829',
+        'dark-secondary-container': '#14503D',
+        'dark-on-secondary-container': '#B4EFD6',
+        'dark-accent-gold': '#D4AF37',
+        'dark-on-accent-gold': '#1C1600',
+        'dark-background': '#0D100F',
+        'dark-on-background': '#ECEEEB',
+        'dark-surface': '#141817',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1E2422',
+        'dark-surface-container-high': '#272E2B',
+        'dark-on-surface': '#ECEEEB',
+        'dark-on-surface-variant': '#B5BEB9',
+        'dark-outline': '#88918C',
+        'dark-outline-variant': '#2C3330',
+        'dark-success': '#6ADBAE',
+        'dark-on-success': '#003827',
+        'dark-success-container': '#0A3B2B',
+        'dark-on-success-container': '#A7F2D1',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#4D2608',
+        'dark-on-warning-container': '#FDEBD8',
+        'dark-error': '#FDA29B',
+        'dark-on-error': '#55160C',
+        'dark-error-container': '#55160C',
+        'dark-on-error-container': '#FEE4E2',
+        'dark-info': '#7DD3FC',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#0C3B59',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-body': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [dir="rtl"] .urdu-font { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 2.1 !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] md:max-w-3xl mx-auto flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../dashboard-phone/DashboardPhone.html" aria-label="Back to Dashboard" class="w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 id="pageTitle" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface urdu-font" data-design-text-token="headline-md">Discover Wholesalers</h1>
+          <p id="pageSub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="body-sm">Approved Wholesaler Directory &amp; Catalogues</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="langToggle" type="button" onclick="toggleLang()" class="min-h-[36px] px-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          اردو
+        </button>
+        <button type="button" onclick="cycleTheme()" aria-label="Toggle theme" class="w-[36px] h-[36px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <span id="themeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Small Top Owner Banner (Message by Owner / Time-Based Greeting) -->
+      <section aria-label="Message by Owner" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container/60 dark:bg-dark-secondary-container/40 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">campaign</span>
+        <div class="min-w-0 flex-1">
+          <span id="ownerBannerHeading" class="font-label text-label-sm text-light-primary dark:text-dark-primary block" data-design-text-token="label-sm">Message by Owner</span>
+          <p id="ownerBannerText" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface urdu-font" data-design-text-token="body-sm">Good Morning!</p>
+        </div>
+      </section>
+
+      <!-- Two-Screen Marketplace Switcher -->
+      <nav aria-label="Marketplace Screens" class="grid grid-cols-2 gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container p-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant">
+        <a href="../wholesaler-marketplace/WholesalerMarketplace.html" class="min-h-9 rounded flex items-center justify-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Best Wholesalers</a>
+        <span class="min-h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm">Discover Wholesalers</span>
+      </nav>
+
+      <!-- Search & Multi-Criteria Directory Filters -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="dirSearch" type="search" oninput="renderDirectory()" placeholder="Search wholesaler, city, or product..." class="w-full min-h-[44px] ps-10 pe-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <select id="filterBizCat" onchange="renderDirectory()" aria-label="Business category" class="min-h-10 px-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+            <option value="all">All Categories</option>
+            <option value="Cooking Oil &amp; Pulses">Oil &amp; Pulses</option>
+            <option value="Grains &amp; Sugar">Grains &amp; Sugar</option>
+            <option value="Tea &amp; Beverages">Tea &amp; Beverages</option>
+          </select>
+          <select id="filterCity" onchange="renderDirectory()" aria-label="City" class="min-h-10 px-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+            <option value="all">All Cities</option>
+            <option value="Lahore">Lahore</option>
+            <option value="Faisalabad">Faisalabad</option>
+            <option value="Multan">Multan</option>
+          </select>
+          <select id="filterProdCat" onchange="renderDirectory()" aria-label="Product category" class="min-h-10 px-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-sm">
+            <option value="all">All Products</option>
+            <option value="Cooking Oil">Cooking Oil</option>
+            <option value="Basmati Rice">Basmati Rice</option>
+            <option value="Tea">Tea</option>
+            <option value="Sugar">Sugar</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Directory Results -->
+      <section id="directoryList" aria-label="Approved Wholesaler Directory" class="flex flex-col gap-gutter-md"></section>
+    </main>
+  </div>
+
+  <!-- Wholesaler Profile, Catalogue & Quotation Modal -->
+  <div id="dirModal" class="hidden fixed inset-0 z-50 bg-black/50 items-end md:items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div>
+          <span id="mBadge" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"></span>
+          <h2 id="mTitle" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h2>
+          <p id="mSub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        </div>
+        <button type="button" onclick="closeModal()" aria-label="Close" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="mBody" class="flex flex-col gap-gutter-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    let isUrdu = false;
+    let themeMode = 'light';
+
+    const wholesalers = [
+      {
+        id: 'KM-LHR-0910',
+        initials: 'AM',
+        name: 'Al-Madina Grain & Sugar',
+        bizCategory: 'Grains & Sugar',
+        city: 'Lahore',
+        location: 'Akbari Mandi, Lahore',
+        rating: 4.7,
+        reviews: 64,
+        products: [
+          { name: 'Super Kernel Basmati 25kg', category: 'Basmati Rice', price: 'PKR 7,850', moq: '5 Sacks', stock: 'In Stock (140 sacks)' },
+          { name: 'Refined White Sugar 50kg', category: 'Sugar', price: 'PKR 6,950', moq: '10 Bags', stock: 'In Stock (85 bags)' }
+        ]
+      },
+      {
+        id: 'KM-FSD-0311',
+        initials: 'CT',
+        name: 'Crescent Tea Distributors',
+        bizCategory: 'Tea & Beverages',
+        city: 'Faisalabad',
+        location: 'Karkhana Bazar, Faisalabad',
+        rating: 4.8,
+        reviews: 19,
+        products: [
+          { name: 'Crescent Gold Tea 900g (Carton 24)', category: 'Tea', price: 'PKR 34,800', moq: '3 Cartons', stock: 'In Stock (42 cartons)' }
+        ]
+      },
+      {
+        id: 'KM-MLT-0119',
+        initials: 'MA',
+        name: 'Multan Agro Wholesale',
+        bizCategory: 'Cooking Oil & Pulses',
+        city: 'Multan',
+        location: 'Ghalla Mandi, Multan',
+        rating: 4.6,
+        reviews: 11,
+        products: [
+          { name: 'Cooking Oil 5L Bottle (Carton 4)', category: 'Cooking Oil', price: 'PKR 9,960', moq: '10 Cartons', stock: 'In Stock (60 cartons)' },
+          { name: 'Banaspati Ghee 1kg (Carton 12)', category: 'Cooking Oil', price: 'PKR 6,420', moq: '5 Cartons', stock: 'Low Stock (6 cartons)' }
+        ]
+      }
+    ];
+
+    function getTimeGreeting(urdu) {
+      const h = new Date().getHours();
+      if (urdu) {
+        if (h >= 5 && h < 12) return 'صبح بخیر! کاروبار مینیجر میں خوش آمدید';
+        if (h >= 12 && h < 17) return 'دوپہر بخیر! کاروبار مینیجر میں خوش آمدید';
+        return 'شام بخیر! کاروبار مینیجر میں خوش آمدید';
+      }
+      if (h >= 5 && h < 12) return 'Good Morning!';
+      if (h >= 12 && h < 17) return 'Good Afternoon!';
+      return 'Good Evening!';
+    }
+
+    function loadOwnerBanner() {
+      const heading = document.getElementById('ownerBannerHeading');
+      const textEl = document.getElementById('ownerBannerText');
+      heading.textContent = isUrdu ? 'اونر کا پیغام' : 'Message by Owner';
+
+      let activeAnn = null;
+      try {
+        const raw = localStorage.getItem('km_owner_announcement');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.text && parsed.expiresAt && Date.now() < parsed.expiresAt) {
+            activeAnn = parsed;
+          } else if (parsed && parsed.expiresAt && Date.now() >= parsed.expiresAt) {
+            localStorage.removeItem('km_owner_announcement');
+          }
+        }
+      } catch (e) {}
+
+      textEl.textContent = activeAnn ? activeAnn.text : getTimeGreeting(isUrdu);
+    }
+
+    function renderDirectory() {
+      const q = document.getElementById('dirSearch').value.trim().toLowerCase();
+      const bizCat = document.getElementById('filterBizCat').value;
+      const city = document.getElementById('filterCity').value;
+      const prodCat = document.getElementById('filterProdCat').value;
+
+      const filtered = wholesalers.filter(w => {
+        if (bizCat !== 'all' && w.bizCategory !== bizCat) return false;
+        if (city !== 'all' && w.city !== city) return false;
+        if (prodCat !== 'all' && !w.products.some(p => p.category === prodCat)) return false;
+        if (q) {
+          const hay = `${w.name} ${w.city} ${w.bizCategory} ${w.products.map(p => p.name).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const el = document.getElementById('directoryList');
+      if (filtered.length === 0) {
+        el.innerHTML = `<div class="p-gutter-xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No wholesalers match your selected filters.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(w => `
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-headline text-title-md shrink-0">${w.initials}</div>
+              <div class="min-w-0">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">${w.name}</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">${w.bizCategory} · ${w.location}</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm text-light-accent-gold dark:text-dark-accent-gold inline-flex items-center gap-1 tabular-nums shrink-0">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              ${w.rating} (${w.reviews})
+            </span>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant rounded bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md">
+            ${w.products.map(p => `
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">${p.name}</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MOQ: ${p.moq} · ${p.stock}</p>
+                </div>
+                <span class="font-headline text-title-md text-light-primary dark:text-dark-primary tabular-nums shrink-0">${p.price}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" onclick="openProfile('${w.id}')" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">View Profile</button>
+            <button type="button" onclick="openEnquiry('${w.id}', 'Enquiry')" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-label text-label-sm">Enquire</button>
+            <button type="button" onclick="openEnquiry('${w.id}', 'Quotation')" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Request Quote</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProfile(id) {
+      const w = wholesalers.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById('mBadge').textContent = w.id + ' · Approved Wholesaler';
+      document.getElementById('mTitle').textContent = w.name;
+      document.getElementById('mSub').textContent = `${w.bizCategory} · ${w.location} · ${w.rating}★ (${w.reviews} verified reviews)`;
+      document.getElementById('mBody').innerHTML = `
+        <h3 class="font-headline text-title-md">Available Product Catalogue</h3>
+        <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-md">
+          ${w.products.map(p => `
+            <div class="py-gutter-sm flex justify-between gap-gutter-sm">
+              <div><p class="font-label text-label-sm">${p.name}</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MOQ: ${p.moq} · ${p.stock}</p></div>
+              <span class="font-headline text-title-md text-light-primary dark:text-dark-primary tabular-nums">${p.price}</span>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" onclick="openEnquiry('${w.id}', 'Quotation')" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Request Quotation</button>
+      `;
+      openModal();
+    }
+
+    function openEnquiry(id, mode) {
+      const w = wholesalers.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById('mBadge').textContent = mode + ' · ' + w.id;
+      document.getElementById('mTitle').textContent = `${mode} to ${w.name}`;
+      document.getElementById('mSub').textContent = w.location;
+      document.getElementById('mBody').innerHTML = `
+        <select id="enqProd" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+          ${w.products.map(p => `<option>${p.name} (${p.price})</option>`).join('')}
+        </select>
+        <input id="enqQty" type="text" placeholder="Quantity (respecting MOQ)..." class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+        <textarea id="enqNote" rows="3" placeholder="Delivery city or notes..." class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm"></textarea>
+        <div id="enqSuccess" class="hidden p-gutter-sm rounded bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-body-sm">
+          Prototype UI: ${mode} prepared for ${w.name}. Live submission requires backend API.
+        </div>
+        <button type="button" onclick="document.getElementById('enqSuccess').classList.remove('hidden')" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Send ${mode}</button>
+      `;
+      openModal();
+    }
+
+    function openModal() {
+      const m = document.getElementById('dirModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('dirModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleLang() {
+      isUrdu = !isUrdu;
+      document.documentElement.dir = isUrdu ? 'rtl' : 'ltr';
+      document.documentElement.lang = isUrdu ? 'ur' : 'en';
+      document.getElementById('langToggle').textContent = isUrdu ? 'English' : 'اردو';
+      document.getElementById('pageTitle').textContent = isUrdu ? 'ہول سیلرز تلاش کریں' : 'Discover Wholesalers';
+      document.getElementById('pageSub').textContent = isUrdu ? 'تصدیق شدہ ہول سیل ڈائریکٹری اور کیٹلاگ' : 'Approved Wholesaler Directory & Catalogues';
+      loadOwnerBanner();
+    }
+
+    function cycleTheme() {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', themeMode === 'dark');
+      document.getElementById('themeIcon').textContent = themeMode === 'dark' ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('ks_theme', themeMode); } catch (e) {}
+    }
+
+    loadOwnerBanner();
+    renderDirectory();
+  </script>
+
+
+</body></html>

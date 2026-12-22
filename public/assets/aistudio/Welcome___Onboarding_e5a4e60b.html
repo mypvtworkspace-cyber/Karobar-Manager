@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome &amp; Onboarding — Karobar Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac2185c321678e7e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#075E45',
+        'brand-secondary': '#064735',
+        'light-primary': '#075E45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064735',
+        'light-on-primary-container': '#A7F2D1',
+        'light-secondary': '#306854',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F0E5',
+        'light-on-secondary-container': '#064735',
+        'light-accent-gold': '#946B0D',
+        'light-on-accent-gold': '#FFFFFF',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#161918',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#EAE7E0',
+        'light-surface-container-high': '#E2DFD7',
+        'light-on-surface': '#161918',
+        'light-on-surface-variant': '#4A524E',
+        'light-outline': '#6B726E',
+        'light-outline-variant': '#E2DFD7',
+        'light-success': '#006C4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCF5EA',
+        'light-on-success-container': '#003827',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDEBD8',
+        'light-on-warning-container': '#532200',
+        'light-error': '#B42318',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE4E2',
+        'light-on-error-container': '#7A271A',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#8BD5B6',
+        'dark-on-primary': '#003828',
+        'dark-primary-container': '#064735',
+        'dark-on-primary-container': '#A7F2D1',
+        'dark-secondary': '#99D3BA',
+        'dark-on-secondary': '#003829',
+        'dark-secondary-container': '#14503D',
+        'dark-on-secondary-container': '#B4EFD6',
+        'dark-accent-gold': '#D4AF37',
+        'dark-on-accent-gold': '#1C1600',
+        'dark-background': '#0D100F',
+        'dark-on-background': '#ECEEEB',
+        'dark-surface': '#141817',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1E2422',
+        'dark-surface-container-high': '#272E2B',
+        'dark-on-surface': '#ECEEEB',
+        'dark-on-surface-variant': '#B5BEB9',
+        'dark-outline': '#88918C',
+        'dark-outline-variant': '#2C3330',
+        'dark-success': '#6ADBAE',
+        'dark-on-success': '#003827',
+        'dark-success-container': '#0A3B2B',
+        'dark-on-success-container': '#A7F2D1',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#4D2608',
+        'dark-on-warning-container': '#FDEBD8',
+        'dark-error': '#FDA29B',
+        'dark-on-error': '#55160C',
+        'dark-error-container': '#55160C',
+        'dark-on-error-container': '#FEE4E2',
+        'dark-info': '#7DD3FC',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#0C3B59',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-body': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [dir="rtl"] .urdu-font { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 2.1 !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto flex flex-col justify-between px-gutter-lg py-gutter-xl gap-gutter-xl">
+
+    <!-- Minimal Utility Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-light-primary-container text-dark-accent-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        </div>
+        <div>
+          <span id="headerBrand" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface urdu-font block" data-design-text-token="title-md">Karobar Manager</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Digital Business Suite</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="langToggle" type="button" onclick="toggleLang()" class="min-h-9 px-gutter-md rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          اردو
+        </button>
+        <button id="themeToggle" type="button" onclick="cycleTheme()" aria-label="Switch theme" class="w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span id="themeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+      <!-- STEP 1 — INTRODUCTION (Luxury Welcome Card + Blurred Business Photo & Trading Candlesticks) -->
+      <section id="stepIntro" class="flex flex-col gap-gutter-lg">
+        <div class="relative overflow-hidden bg-light-primary-container text-light-on-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg border-t-2 border-t-dark-accent-gold">
+          <!-- Subtly Blurred Business Photo + Upward Trading Candlesticks Background -->
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAATkzh-TwZ8lIkrCeqBgAoGc8CY1HZ6gDk0KERSPAdhpV-6RWypygj3sgB6ZCDFH9fenLQ2lL9E3lO0CLUWa3MOfi04in_3M-JwlGLqVa_vVdfg5z8zRo5c08mN-m7V3pv6ai9i0SgPqdIH44VQIJ2Ei7TAqyxjfg8jcje2rfSFVUFY2q7J9lMgh5Wv8ZNOukbecVw6p-xe8Y3T_KqckbnuI34IMvXN0Kwv2SYWB4zUb1O2kgS8AqUH_ltaPYvUM" alt="Pakistani shopkeepers managing sales and inventory" class="absolute inset-0 w-full h-full object-cover object-top blur-[3px] scale-105 pointer-events-none select-none" aria-hidden="true" data-stitch-original-src="dd5ef3917e0fcc78===../../images/welcome_business_hero.jpg">
+          <div class="absolute inset-0 bg-light-primary-container/85 pointer-events-none" aria-hidden="true"></div>
+          <svg viewBox="0 0 360 280" preserveAspectRatio="none" class="absolute inset-0 w-full h-full opacity-25 blur-[0.5px] pointer-events-none select-none" aria-hidden="true">
+            <g stroke="#F8F7F2" stroke-opacity="0.16" stroke-width="0.75" stroke-dasharray="3 4">
+              <line x1="0" y1="65" x2="360" y2="65"></line>
+              <line x1="0" y1="130" x2="360" y2="130"></line>
+              <line x1="0" y1="195" x2="360" y2="195"></line>
+            </g>
+            <g stroke-linecap="round">
+              <line x1="28" y1="192" x2="28" y2="246" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="23" y="206" width="10" height="26" rx="1.5" fill="#34D399"></rect>
+              <line x1="58" y1="176" x2="58" y2="232" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="53" y="190" width="10" height="24" rx="1.5" fill="#34D399"></rect>
+              <line x1="88" y1="184" x2="88" y2="238" stroke="#FDE68A" stroke-width="1.5"></line>
+              <rect x="83" y="196" width="10" height="20" rx="1.5" fill="#F59E0B"></rect>
+              <line x1="118" y1="154" x2="118" y2="218" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="113" y="168" width="10" height="34" rx="1.5" fill="#34D399"></rect>
+              <line x1="148" y1="138" x2="148" y2="202" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="143" y="152" width="10" height="30" rx="1.5" fill="#34D399"></rect>
+              <line x1="178" y1="148" x2="178" y2="206" stroke="#FDE68A" stroke-width="1.5"></line>
+              <rect x="173" y="160" width="10" height="22" rx="1.5" fill="#F59E0B"></rect>
+              <line x1="208" y1="118" x2="208" y2="184" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="203" y="132" width="10" height="36" rx="1.5" fill="#34D399"></rect>
+              <line x1="238" y1="98" x2="238" y2="164" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="233" y="112" width="10" height="34" rx="1.5" fill="#34D399"></rect>
+              <line x1="268" y1="84" x2="268" y2="148" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="263" y="96" width="10" height="32" rx="1.5" fill="#34D399"></rect>
+              <line x1="298" y1="92" x2="298" y2="144" stroke="#FDE68A" stroke-width="1.5"></line>
+              <rect x="293" y="102" width="10" height="22" rx="1.5" fill="#F59E0B"></rect>
+              <line x1="328" y1="52" x2="328" y2="122" stroke="#A7F3D0" stroke-width="1.5"></line>
+              <rect x="323" y="66" width="10" height="40" rx="1.5" fill="#34D399"></rect>
+            </g>
+            <polyline points="28,218 58,200 118,180 148,162 208,144 238,124 268,108 328,76" fill="none" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+
+          <!-- Foreground Editorial Content -->
+          <div class="relative z-10 flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Step 1 of 4</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-accent-gold" aria-hidden="true">workspace_premium</span>
+            </div>
+
+            <div>
+              <h1 id="brandTitle" class="font-display text-display-lg-mobile text-light-on-primary urdu-font text-balance" data-design-text-token="display-lg-mobile">Karobar Manager</h1>
+              <p id="brandTagline" class="font-title text-title-md text-light-on-primary-container mt-1 urdu-font" data-design-text-token="title-md">Apke Karobar Ka Mukammal Digital Manager</p>
+            </div>
+
+            <p id="heroDesc" class="font-body text-body-md text-light-on-primary text-pretty urdu-font" data-design-text-token="body-md">
+              Manage daily sales, Udhaar Khata, stock inventory, and wholesale sourcing — built for Pakistani retailers and wholesalers.
+            </p>
+
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-light-on-primary/20">
+              <div>
+                <p class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">POS</p>
+                <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">Fast Billing</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">Khata</p>
+                <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">Auto Ledger</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">Offline</p>
+                <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">EN &amp; اردو</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="introNextBtn" type="button" onclick="goToStep(2)" class="w-full min-h-[48px] px-gutter-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm urdu-font" data-design-text-token="label-lg">
+            <span id="introNextText">Get Started</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </button>
+          
+        </div>
+      </section>
+
+      <!-- STEP 2 — GOOGLE SIGN-IN -->
+      <section id="stepAuth" class="hidden flex-col gap-gutter-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-light-accent-gold dark:text-dark-accent-gold" data-design-text-token="label-sm">Step 2 of 4 · Authentication</span>
+            <h2 id="authHeading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5 urdu-font" data-design-text-token="title-md">Sign in to continue</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 / 4</span>
+        </div>
+
+        <p id="authDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty urdu-font" data-design-text-token="body-sm">
+          Connect your account so your business profile, backups, and permissions stay linked securely.
+        </p>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prototype Routing Preview</span>
+          <select id="authSimMode" class="min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+            <option value="new">New Account → Start Business Registration</option>
+            <option value="registered">Existing Registered Business → Restore Session</option>
+          </select>
+        </label>
+
+        <!-- Official White Continue with Google Button -->
+        <button type="button" onclick="handleGoogleAuth()" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change urdu-font" data-design-text-token="label-lg">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.105-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.225 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.21 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.02 14.01c-.25-.73-.39-1.51-.39-2.31s.14-1.58.39-2.31V6.25H1.01C.37 7.53 0 8.97 0 11.7s.37 4.17 1.01 5.45l4.01-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.075 1.19 15.295 0 12 0 7.21 0 3.05 2.8 1.01 6.85l4.01 3.14c.98-2.95 3.73-5.24 6.98-5.24Z"></path>
+          </svg>
+          <span id="googleBtnText">Continue with Google</span>
+        </button>
+
+        <p id="authRestoredNotice" class="hidden p-gutter-sm rounded bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container font-body text-body-sm">
+          Prototype UI: Live Google OAuth is not connected here. In production, existing accounts restore directly to their role-based dashboard.
+        </p>
+
+        <button type="button" onclick="goToStep(1)" class="min-h-10 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Back to Welcome
+        </button>
+      </section>
+
+      <!-- STEP 3 — BUSINESS REGISTRATION FORM -->
+      <section id="stepRegister" class="hidden flex-col gap-gutter-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-light-accent-gold dark:text-dark-accent-gold" data-design-text-token="label-sm">Step 3 of 4 · Business Registration</span>
+            <h2 id="setupHeading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5 urdu-font" data-design-text-token="title-md">Register your business</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3 / 4</span>
+        </div>
+
+        <form id="regForm" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); submitSetup();">
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="lblOwnerName" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="label-sm">Business Owner Name *</span>
+            <input id="ownerNameInput" type="text" value="Zaheer Ahmed" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="lblBizName" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="label-sm">Business Name *</span>
+            <input id="bizNameInput" type="text" value="Bismillah General Store" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-md">
+          </label>
+
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend id="lblBizType" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="label-sm">What type of business do you operate? *</legend>
+            <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+              <label id="cardRetail" class="cursor-pointer rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">storefront</span>
+                  <input type="radio" name="businessType" value="retail" onchange="selectBizType(&#39;retail&#39;)" class="text-light-primary focus:ring-light-primary">
+                </div>
+                <span id="optRetailTitle" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface urdu-font" data-design-text-token="label-lg">Retail Business</span>
+                <span id="optRetailDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="body-sm">Shop &amp; daily sales</span>
+              </label>
+              <label id="cardWholesale" class="cursor-pointer rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">warehouse</span>
+                  <input type="radio" name="businessType" value="wholesale" onchange="selectBizType(&#39;wholesale&#39;)" class="text-light-primary focus:ring-light-primary">
+                </div>
+                <span id="optWholesaleTitle" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface urdu-font" data-design-text-token="label-lg">Wholesale Business</span>
+                <span id="optWholesaleDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="body-sm">Bulk supply &amp; orders</span>
+              </label>
+            </div>
+            <p id="bizTypeError" class="hidden font-body text-body-sm text-light-error dark:text-dark-error urdu-font" data-design-text-token="body-sm">
+              Please select Retail Business or Wholesale Business before submitting.
+            </p>
+          </fieldset>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span id="lblBizCat" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="label-sm">Category *</span>
+              <select id="bizCatInput" class="min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-sm">
+                <option selected>Grocery &amp; Karyana</option>
+                <option>Mobile &amp; Electronics</option>
+                <option>Garments &amp; Footwear</option>
+                <option>Pharmacy &amp; Medical</option>
+                <option>Wholesale &amp; Distribution</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">City *</span>
+              <input id="bizCityInput" type="text" value="Lahore" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-md">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Contact Number *</span>
+            <input id="bizPhoneInput" type="tel" value="0300-4112233" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low font-body text-body-md">
+          </label>
+
+          <button id="completeRegBtn" type="submit" class="w-full min-h-[48px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg urdu-font" data-design-text-token="label-lg">
+            Complete Registration
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 4 — REGISTRATION SUBMITTED / PENDING OWNER APPROVAL -->
+      <section id="stepPending" class="hidden flex-col gap-gutter-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl text-center items-center">
+        <div class="w-12 h-12 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">hourglass_top</span>
+        </div>
+        <div>
+          <span class="px-gutter-md py-1 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm">Pending Owner Approval</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mt-2">Registration Submitted</h2>
+          <p id="pendingSummary" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+            Bismillah General Store (Retail Business) is queued for Owner Control Center review.
+          </p>
+        </div>
+        <a href="../dashboard-phone/DashboardPhone.html" class="w-full min-h-[48px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center">
+          Explore App Preview
+        </a>
+      </section>
+    </main>
+
+    <footer class="text-center pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+        Powered by Launchly · Created by Mr Zaheer
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    let isUrdu = false;
+    let themeMode = 'light';
+    let selectedBizType = '';
+    let isSubmitting = false;
+
+    function goToStep(step) {
+      ['stepIntro', 'stepAuth', 'stepRegister', 'stepPending'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        const active = (idx + 1) === step;
+        el.classList.toggle('hidden', !active);
+        el.classList.toggle('flex', active);
+      });
+    }
+
+    function handleGoogleAuth() {
+      const mode = document.getElementById('authSimMode').value;
+      const notice = document.getElementById('authRestoredNotice');
+      if (mode === 'registered') {
+        notice.classList.remove('hidden');
+        return;
+      }
+      notice.classList.add('hidden');
+      goToStep(3);
+    }
+
+    function selectBizType(type) {
+      selectedBizType = type;
+      document.getElementById('bizTypeError').classList.add('hidden');
+      const rCard = document.getElementById('cardRetail');
+      const wCard = document.getElementById('cardWholesale');
+      const activeCls = 'cursor-pointer rounded-md border-2 border-light-primary dark:border-dark-primary bg-light-secondary-container/40 dark:bg-dark-secondary-container/30 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change';
+      const idleCls = 'cursor-pointer rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change';
+      rCard.className = type === 'retail' ? activeCls : idleCls;
+      wCard.className = type === 'wholesale' ? activeCls : idleCls;
+    }
+
+    function submitSetup() {
+      if (isSubmitting) return;
+      const owner = document.getElementById('ownerNameInput').value.trim();
+      const name = document.getElementById('bizNameInput').value.trim();
+      const phone = document.getElementById('bizPhoneInput').value.trim();
+      const city = document.getElementById('bizCityInput').value.trim();
+
+      if (!selectedBizType || !owner || !name || !phone || !city) {
+        document.getElementById('bizTypeError').classList.remove('hidden');
+        return;
+      }
+      isSubmitting = true;
+      document.getElementById('completeRegBtn').disabled = true;
+      document.getElementById('pendingSummary').textContent =
+        `${name} (${selectedBizType === 'retail' ? 'Retail Business' : 'Wholesale Business'}) by ${owner} is queued for Owner Control Center review.`;
+      goToStep(4);
+    }
+
+    function toggleLang() {
+      isUrdu = !isUrdu;
+      document.documentElement.dir = isUrdu ? 'rtl' : 'ltr';
+      document.documentElement.lang = isUrdu ? 'ur' : 'en';
+      document.getElementById('langToggle').textContent = isUrdu ? 'English' : 'اردو';
+      document.getElementById('headerBrand').textContent = isUrdu ? 'کاروبار مینیجر' : 'Karobar Manager';
+      document.getElementById('brandTitle').textContent = isUrdu ? 'کاروبار مینیجر میں خوش آمدید' : 'Karobar Manager';
+      document.getElementById('brandTagline').textContent = isUrdu ? 'آپ کے کاروبار کا مکمل ڈیجیٹل مینیجر' : 'Apke Karobar Ka Mukammal Digital Manager';
+      document.getElementById('heroDesc').textContent = isUrdu
+        ? 'اپنی فروخت، ادھار کھاتہ، اسٹاک اور ہول سیل خریداری — سب ایک جگہ سنبھالیں۔'
+        : 'Manage daily sales, Udhaar Khata, stock inventory, and wholesale sourcing — built for Pakistani retailers and wholesalers.';
+      document.getElementById('introNextText').textContent = isUrdu ? 'شروع کریں' : 'Get Started';
+      document.getElementById('authHeading').textContent = isUrdu ? 'جاری رکھنے کے لیے سائن ان کریں' : 'Sign in to continue';
+      document.getElementById('googleBtnText').textContent = isUrdu ? 'گوگل کے ساتھ جاری رکھیں' : 'Continue with Google';
+      document.getElementById('setupHeading').textContent = isUrdu ? 'اپنے کاروبار کی رجسٹریشن کریں' : 'Register your business';
+      document.getElementById('lblOwnerName').textContent = isUrdu ? 'مالک کا نام *' : 'Business Owner Name *';
+      document.getElementById('lblBizName').textContent = isUrdu ? 'کاروبار کا نام *' : 'Business Name *';
+      document.getElementById('lblBizType').textContent = isUrdu ? 'آپ کس قسم کا کاروبار چلاتے ہیں؟ *' : 'What type of business do you operate? *';
+      document.getElementById('optRetailTitle').textContent = isUrdu ? 'ریٹیل کاروبار' : 'Retail Business';
+      document.getElementById('optRetailDesc').textContent = isUrdu ? 'دکان اور روزمرہ فروخت' : 'Shop & daily sales';
+      document.getElementById('optWholesaleTitle').textContent = isUrdu ? 'ہول سیل کاروبار' : 'Wholesale Business';
+      document.getElementById('optWholesaleDesc').textContent = isUrdu ? 'تھوک سپلائی اور آرڈرز' : 'Bulk supply & orders';
+      document.getElementById('lblBizCat').textContent = isUrdu ? 'شعبہ *' : 'Category *';
+      document.getElementById('completeRegBtn').textContent = isUrdu ? 'رجسٹریشن مکمل کریں' : 'Complete Registration';
+      document.getElementById('bizTypeError').textContent = isUrdu ? 'آگے بڑھنے کے لیے ریٹیل یا ہول سیل منتخب کریں۔' : 'Please select Retail Business or Wholesale Business before submitting.';
+    }
+
+    function cycleTheme() {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', themeMode === 'dark');
+      document.getElementById('themeIcon').textContent = themeMode === 'dark' ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('ks_theme', themeMode); } catch (e) {}
+    }
+  </script>
+
+
+</body></html>

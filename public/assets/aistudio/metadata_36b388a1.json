@@ -1,0 +1,6 @@
+{
+  "name": "Karobar Manager",
+  "description": "Apke Karobar Ka Mukammal Digital Manager — Complete digital POS, Udhaar Khata, stock inventory, wholesaler marketplace, AI business advisor, and owner control suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,61 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Primary Emerald Brand Palette (Pakistani Commerce Ledger)
+val EmeraldPrimary = Color(0xFF075E45)
+val EmeraldContainer = Color(0xFF064735)
+val OnEmeraldContainer = Color(0xFFA7F2D1)
+val EmeraldSecondary = Color(0xFF306854)
+val EmeraldSecondaryContainer = Color(0xFFD8F0E5)
+val OnEmeraldSecondaryContainer = Color(0xFF063729)
+
+// Warm Gold Accent
+val GoldAccent = Color(0xFF946B0D)
+val GoldAccentLight = Color(0xFFD4AF37)
+val GoldContainer = Color(0xFFFFF0C2)
+val OnGoldContainer = Color(0xFF3A2800)
+
+// Light Surfaces (Warm Ivory & Stone Ledger)
+val LightBackground = Color(0xFFFAF9F6)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceLow = Color(0xFFF3F1EC)
+val LightSurfaceContainer = Color(0xFFEAE7E0)
+val LightSurfaceHigh = Color(0xFFE2DFD7)
+val LightOnSurface = Color(0xFF161918)
+val LightOnSurfaceVariant = Color(0xFF4A524E)
+val LightOutline = Color(0xFF6B726E)
+val LightOutlineVariant = Color(0xFFD5D1C8)
+
+// Dark Surfaces
+val DarkPrimary = Color(0xFF8BD5B6)
+val DarkOnPrimary = Color(0xFF003828)
+val DarkPrimaryContainer = Color(0xFF064735)
+val DarkOnPrimaryContainer = Color(0xFFA7F2D1)
+val DarkSecondary = Color(0xFFA4D2BC)
+val DarkOnSecondary = Color(0xFF0D3828)
+val DarkSecondaryContainer = Color(0xFF1F4E3D)
+val DarkOnSecondaryContainer = Color(0xFFD8F0E5)
+val DarkBackground = Color(0xFF0D100F)
+val DarkSurface = Color(0xFF141817)
+val DarkSurfaceLow = Color(0xFF181D1B)
+val DarkSurfaceContainer = Color(0xFF1E2422)
+val DarkSurfaceHigh = Color(0xFF282F2C)
+val DarkOnSurface = Color(0xFFECEEEB)
+val DarkOnSurfaceVariant = Color(0xFFB5C0BA)
+val DarkOutline = Color(0xFF7B8580)
+val DarkOutlineVariant = Color(0xFF2E3633)
+
+// Semantic Financial Colors
+val SuccessGreen = Color(0xFF006C4E)
+val SuccessGreenDark = Color(0xFF6FDDB5)
+val SuccessContainer = Color(0xFFD8F5EA)
+val WarningAmber = Color(0xFF9B4500)
+val WarningAmberDark = Color(0xFFFFB77D)
+val WarningContainer = Color(0xFFFFE6D1)
+val ErrorCrimson = Color(0xFFB42318)
+val ErrorCrimsonDark = Color(0xFFFFB4AB)
+val ErrorContainer = Color(0xFFFEE4E2)
+val InfoBlue = Color(0xFF0369A1)
+val InfoBlueDark = Color(0xFF7DD3FC)
+val InfoContainer = Color(0xFFE0F2FE)

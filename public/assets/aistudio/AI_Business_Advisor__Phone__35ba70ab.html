@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Business Advisor — Karobar Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac2185c321678e7e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#075E45',
+        'brand-secondary': '#064735',
+        'light-primary': '#075E45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064735',
+        'light-on-primary-container': '#A7F2D1',
+        'light-secondary': '#306854',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F0E5',
+        'light-on-secondary-container': '#064735',
+        'light-accent-gold': '#946B0D',
+        'light-on-accent-gold': '#FFFFFF',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#161918',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#EAE7E0',
+        'light-surface-container-high': '#E2DFD7',
+        'light-on-surface': '#161918',
+        'light-on-surface-variant': '#4A524E',
+        'light-outline': '#6B726E',
+        'light-outline-variant': '#E2DFD7',
+        'light-success': '#006C4E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCF5EA',
+        'light-on-success-container': '#003827',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDEBD8',
+        'light-on-warning-container': '#532200',
+        'light-error': '#B42318',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE4E2',
+        'light-on-error-container': '#7A271A',
+        'light-info': '#0369A1',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#8BD5B6',
+        'dark-on-primary': '#003828',
+        'dark-primary-container': '#064735',
+        'dark-on-primary-container': '#A7F2D1',
+        'dark-secondary': '#99D3BA',
+        'dark-on-secondary': '#003829',
+        'dark-secondary-container': '#14503D',
+        'dark-on-secondary-container': '#B4EFD6',
+        'dark-accent-gold': '#D4AF37',
+        'dark-on-accent-gold': '#1C1600',
+        'dark-background': '#0D100F',
+        'dark-on-background': '#ECEEEB',
+        'dark-surface': '#141817',
+        'dark-surface-container-low': '#181D1B',
+        'dark-surface-container': '#1E2422',
+        'dark-surface-container-high': '#272E2B',
+        'dark-on-surface': '#ECEEEB',
+        'dark-on-surface-variant': '#B5BEB9',
+        'dark-outline': '#88918C',
+        'dark-outline-variant': '#2C3330',
+        'dark-success': '#6ADBAE',
+        'dark-on-success': '#003827',
+        'dark-success-container': '#0A3B2B',
+        'dark-on-success-container': '#A7F2D1',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#4D2608',
+        'dark-on-warning-container': '#FDEBD8',
+        'dark-error': '#FDA29B',
+        'dark-on-error': '#55160C',
+        'dark-error-container': '#55160C',
+        'dark-on-error-container': '#FEE4E2',
+        'dark-info': '#7DD3FC',
+        'dark-on-info': '#003352',
+        'dark-info-container': '#0C3B59',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'urdu-body': ['15px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [dir="rtl"] .urdu-font { font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif; line-height: 2.1 !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../dashboard-phone/DashboardPhone.html" aria-label="Back to Dashboard" class="w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 id="pageTitle" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface urdu-font text-balance" data-design-text-token="headline-md">AI Business Advisor</h1>
+          <p id="pageSub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant urdu-font" data-design-text-token="body-sm">Bismillah General Store · Smart BI</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="langToggle" type="button" onclick="toggleLang()" class="min-h-[36px] px-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          اردو
+        </button>
+        <button type="button" onclick="cycleTheme()" aria-label="Toggle theme" class="w-[36px] h-[36px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <span id="themeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Entitlement State Switcher (Server-Enforced Owner Access Preview) -->
+      <section class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Access State Preview</span>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Backend-Gated</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button id="btnModeLocked" type="button" onclick="setAccessMode(&#39;locked&#39;)" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Locked</button>
+          <button id="btnModeUnlocked" type="button" onclick="setAccessMode(&#39;unlocked&#39;)" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Authorized</button>
+          <button id="btnModeEmpty" type="button" onclick="setAccessMode(&#39;empty&#39;)" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Low Data</button>
+        </div>
+      </section>
+
+      <!-- 1. LOCKED FEATURE STATE (Owner-Controlled Limited Access) -->
+      <section id="lockedView" class="flex flex-col gap-gutter-lg">
+        <article class="bg-light-primary-container text-light-on-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg border-t-2 border-t-dark-accent-gold">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="lockedBadge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-on-primary/10 text-light-on-primary-container font-label text-label-sm urdu-font" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+              <span>Limited AI Feature</span>
+            </span>
+            <span class="material-symbols-outlined text-[24px] text-dark-accent-gold" aria-hidden="true">auto_awesome</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 id="lockedTitle" class="font-headline text-headline-lg text-light-on-primary urdu-font text-balance" data-design-text-token="headline-lg">AI Business Advisor</h2>
+            <p id="lockedSubtitle" class="font-body text-body-md text-light-on-primary/90 urdu-font text-pretty" data-design-text-token="body-md">
+              Smart purchasing quantities, cash vs. supplier credit planning, and market trend intelligence.
+            </p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-on-primary/10 border border-light-on-primary/15">
+            <p id="lockedMsg" class="font-body text-body-sm text-light-on-primary-container urdu-font text-pretty" data-design-text-token="body-sm">
+              AI Business Intelligence is a limited feature available to selected Karobar Manager users. Access is controlled by the platform owner. If you want to use this feature, please contact the owner.
+            </p>
+          </div>
+
+          <a id="contactOwnerBtn" href="../contact-owner/ContactOwner.html" class="w-full min-h-[48px] rounded bg-light-surface text-light-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs urdu-font" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+            <span id="contactOwnerBtnText">Contact Owner</span>
+          </a>
+        </article>
+
+        <!-- What You Unlock Preview -->
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 id="unlockPreviewTitle" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface urdu-font" data-design-text-token="title-md">Included with Owner Approval</h3>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">shopping_cart_checkout</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Store Purchasing Advisor</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Evidence-based stock quantities, expected selling period, and profit estimates.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">account_balance_wallet</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Cash vs. Supplier Credit Advisor</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Protects working capital and checks supplier liabilities before borrowing.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">trending_up</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Market Trend Intelligence</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Separates verified store sales trends from regional and online market signals.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. AUTHORIZED STATE (Unlocked by Owner Control Center) -->
+      <section id="unlockedView" class="hidden flex-col gap-gutter-lg">
+
+        <!-- Authorization Status Banner -->
+        <div class="bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Owner Approved · Quota 18/50</span>
+          </div>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">10m ago</span>
+        </div>
+
+        <!-- Module Tabs -->
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button id="tabPurchasing" type="button" onclick="setAiTab(&#39;purchasing&#39;)" class="min-h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Purchasing</button>
+          <button id="tabCashCredit" type="button" onclick="setAiTab(&#39;cashCredit&#39;)" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Cash vs Credit</button>
+          <button id="tabTrends" type="button" onclick="setAiTab(&#39;trends&#39;)" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Trends</button>
+        </div>
+
+        <!-- TAB 1: STORE PURCHASING ADVISOR -->
+        <div id="panelPurchasing" class="flex flex-col gap-gutter-lg">
+
+          <!-- Primary Actionable Recommendation Card -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Restock Priority · High Margin</span>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="title-md">Cooking Oil (5L Tin)</h2>
+              </div>
+              <span id="rec1Status" class="px-gutter-sm py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">89% Conf.</span>
+            </div>
+
+            <!-- Verified Business Facts + Calculated Estimates Grid -->
+            <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container rounded p-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Current Stock</span>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">12 Units</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Avg Daily Sales</span>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">5 Units / day</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Est. Monthly Demand</span>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">150 Units</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Recommended Qty</span>
+                <p id="rec1QtyDisplay" class="font-headline text-title-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="title-md">100 Units</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Est. Investment</span>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">PKR 45,000</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Est. Gross Profit</span>
+                <p class="font-body text-body-md text-light-success dark:text-dark-success tabular-nums" data-design-text-token="body-md">PKR 6,000 (20d)</p>
+              </div>
+            </div>
+
+            <!-- Evidence & Transparency -->
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                <strong class="text-light-on-surface dark:text-dark-on-surface">Why 100 units:</strong> Current stock covers only 2.4 days. Based on 30-day POS sales (150 units) and 20-day turnover target, 100 units avoids stockout without over-tying cash.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Verified POS Fact</span>
+                <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">AI Estimate</span>
+              </div>
+            </div>
+
+            <!-- Modify Inline Box (Hidden by default) -->
+            <div id="modifyQtyBox" class="hidden items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <label for="customQtyInput" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Custom Qty</label>
+              <input id="customQtyInput" type="number" value="100" min="1" class="w-24 min-h-10 px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-mono text-mono-sm tabular-nums">
+              <button type="button" onclick="applyCustomQty()" class="min-h-10 px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Apply</button>
+            </div>
+
+            <!-- Review Action Notice -->
+            <div id="rec1ActionNotice" class="hidden p-gutter-sm rounded bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container font-body text-body-sm" data-design-text-token="body-sm">
+              Accepted for review. Please confirm the actual purchase in Purchases — no automatic order or payment is created.
+            </div>
+
+            <!-- 4 Recommendation Actions -->
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" onclick="handleRecAction(&#39;accepted&#39;)" class="min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Accept</button>
+              <button type="button" onclick="toggleModifyBox()" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Modify</button>
+              <button type="button" onclick="handleRecAction(&#39;saved&#39;)" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Save for Later</button>
+              <button type="button" onclick="handleRecAction(&#39;rejected&#39;)" class="min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-error dark:text-dark-error font-label text-label-sm" data-design-text-token="label-sm">Reject</button>
+            </div>
+          </article>
+
+          <!-- Avoid Purchasing / Slow-Moving Warning Card -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-light-warning dark:text-dark-warning" data-design-text-token="label-sm">Avoid Over-Purchasing</span>
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Imported Biscuits Pack</h3>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Slow Stock</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              42 units on hand with only 3 units sold in 30 days. Tying up PKR 18,900 with expiry in 55 days — hold new orders until stock drops below 10.
+            </p>
+          </article>
+        </div>
+
+        <!-- TAB 2: CASH VS SUPPLIER CREDIT ADVISOR -->
+        <div id="panelCashCredit" class="hidden flex-col gap-gutter-lg">
+
+          <!-- Working Capital Guardrail Summary -->
+          <article class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Total Recommended Order</span>
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">PKR 100,000</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Available Cash</span>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">PKR 115,000</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Existing Supplier Payable</span>
+                <p class="font-body text-body-md text-light-warning dark:text-dark-warning tabular-nums" data-design-text-token="body-md">PKR 22,000</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scenario A: Cash Purchase -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Scenario A · Cash Purchase</h3>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Cash-Flow Risk</span>
+            </div>
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Required Immediate Cash</span>
+              <span class="text-light-on-surface dark:text-dark-on-surface tabular-nums">PKR 100,000</span>
+            </div>
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining Working Capital</span>
+              <span class="text-light-error dark:text-dark-error tabular-nums">PKR 15,000 (Below Reserve)</span>
+            </div>
+          </article>
+
+          <!-- Scenario B: Supplier Credit Purchase (Recommended) -->
+          <article class="bg-light-primary-container text-light-on-primary rounded-md p-gutter-lg flex flex-col gap-gutter-sm border-t-2 border-t-dark-accent-gold">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Scenario B · Split Cash + Credit</h3>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">AI Recommended</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm py-gutter-sm border-y border-light-on-primary/15">
+              <div>
+                <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Pay Cash</span>
+                <p class="font-headline text-title-md text-light-on-primary tabular-nums" data-design-text-token="title-md">PKR 40,000</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Request Credit</span>
+                <p class="font-headline text-title-md text-light-on-primary tabular-nums" data-design-text-token="title-md">PKR 60,000</p>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-primary/90 text-pretty" data-design-text-token="body-sm">
+              Preserves PKR 75,000 working capital. Verified supplier terms: 15-day credit (Total obligation incl. existing: PKR 82,000). Subject to supplier approval; owner makes final decision.
+            </p>
+          </article>
+        </div>
+
+        <!-- TAB 3: MARKET TREND INTELLIGENCE -->
+        <div id="panelTrends" class="hidden flex-col gap-gutter-lg">
+
+          <!-- External Source Transparency Banner -->
+          <div class="p-gutter-md rounded bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+              External online market feeds are currently unavailable — showing verified local store sales trends and confirmed supplier catalog prices only.
+            </p>
+          </div>
+
+          <!-- Local Store Trend Card -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Local Store Sales Trend</span>
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Tapal Danedar 900g</h3>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Rising +22%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm">
+              <div>
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Supplier Catalog Price</span>
+                <p class="text-light-on-surface dark:text-dark-on-surface tabular-nums">PKR 1,540 / unit</p>
+              </div>
+              <div>
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Recommended Qty</span>
+                <p class="text-light-primary dark:text-dark-primary tabular-nums">40 Units (High Conf.)</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Source: Local POS · Updated 10m ago</span>
+          </article>
+
+          <!-- Regional Market Card -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Regional Supplier Catalog</span>
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sugar 50kg Sack</h3>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container font-label text-label-sm" data-design-text-token="label-sm">Seasonal</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm">
+              <div>
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Indicative Market Price</span>
+                <p class="text-light-on-surface dark:text-dark-on-surface tabular-nums">PKR 6,950 / sack</p>
+              </div>
+              <div>
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Recommended Qty</span>
+                <p class="text-light-primary dark:text-dark-primary tabular-nums">10 Sacks (Med Conf.)</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Source: Verified Supplier List · Today</span>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- 3. INSUFFICIENT DATA STATE -->
+      <section id="emptyView" class="hidden flex-col gap-gutter-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl text-center items-center">
+        <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">query_stats</span>
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Insufficient Historical Data</h2>
+        <p id="insufficientDataMsg" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Not enough business data to generate a reliable recommendation.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let isUrdu = false;
+    let themeMode = 'light';
+
+    function setAccessMode(mode) {
+      document.getElementById('lockedView').classList.toggle('hidden', mode !== 'locked');
+      document.getElementById('unlockedView').classList.toggle('hidden', mode !== 'unlocked');
+      document.getElementById('unlockedView').classList.toggle('flex', mode === 'unlocked');
+      document.getElementById('emptyView').classList.toggle('hidden', mode !== 'empty');
+      document.getElementById('emptyView').classList.toggle('flex', mode === 'empty');
+
+      const map = { locked: 'btnModeLocked', unlocked: 'btnModeUnlocked', empty: 'btnModeEmpty' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        const active = k === mode;
+        el.className = active
+          ? 'min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+          : 'min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm';
+      });
+    }
+
+    function setAiTab(tab) {
+      ['purchasing', 'cashCredit', 'trends'].forEach(t => {
+        const key = t.charAt(0).toUpperCase() + t.slice(1);
+        const panel = document.getElementById('panel' + key);
+        const btn = document.getElementById('tab' + key);
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        panel.classList.toggle('flex', active);
+        btn.className = active
+          ? 'min-h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm'
+          : 'min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm';
+      });
+    }
+
+    function toggleModifyBox() {
+      const box = document.getElementById('modifyQtyBox');
+      box.classList.toggle('hidden');
+      box.classList.toggle('flex');
+    }
+
+    function applyCustomQty() {
+      const val = document.getElementById('customQtyInput').value;
+      if (val > 0) {
+        document.getElementById('rec1QtyDisplay').textContent = val + ' Units';
+        toggleModifyBox();
+      }
+    }
+
+    function handleRecAction(action) {
+      const status = document.getElementById('rec1Status');
+      const notice = document.getElementById('rec1ActionNotice');
+      if (action === 'accepted') {
+        status.textContent = 'Accepted';
+        notice.classList.remove('hidden');
+      } else if (action === 'saved') {
+        status.textContent = 'Saved';
+        notice.classList.add('hidden');
+      } else if (action === 'rejected') {
+        status.textContent = 'Rejected';
+        notice.classList.add('hidden');
+      }
+    }
+
+    function toggleLang() {
+      isUrdu = !isUrdu;
+      document.documentElement.dir = isUrdu ? 'rtl' : 'ltr';
+      document.documentElement.lang = isUrdu ? 'ur' : 'en';
+      document.getElementById('langToggle').textContent = isUrdu ? 'English' : 'اردو';
+      document.getElementById('pageTitle').textContent = isUrdu ? 'اے آئی بزنس ایڈوائزر' : 'AI Business Advisor';
+      document.getElementById('lockedTitle').textContent = isUrdu ? 'اے آئی بزنس ایڈوائزر' : 'AI Business Advisor';
+      document.getElementById('lockedBadge').querySelector('span:last-child').textContent = isUrdu ? 'محدود اے آئی فیچر' : 'Limited AI Feature';
+      document.getElementById('lockedSubtitle').textContent = isUrdu
+        ? 'سمارٹ خریداری کی مقدار، نقد بمقابلہ سپلائر ادھار کی منصوبہ بندی اور مارکیٹ رجحانات۔'
+        : 'Smart purchasing quantities, cash vs. supplier credit planning, and market trend intelligence.';
+      document.getElementById('lockedMsg').textContent = isUrdu
+        ? 'AI Business Intelligence ایک محدود فیچر ہے جو منتخب کاروبار مینیجر صارفین کے لیے دستیاب ہے۔ اس کی رسائی پلیٹ فارم مالک کے کنٹرول میں ہے۔ اگر آپ یہ فیچر استعمال کرنا چاہتے ہیں تو براہ کرم مالک سے رابطہ کریں۔'
+        : 'AI Business Intelligence is a limited feature available to selected Karobar Manager users. Access is controlled by the platform owner. If you want to use this feature, please contact the owner.';
+      document.getElementById('contactOwnerBtnText').textContent = isUrdu ? 'مالک سے رابطہ کریں' : 'Contact Owner';
+    }
+
+    function cycleTheme() {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', themeMode === 'dark');
+      document.getElementById('themeIcon').textContent = themeMode === 'dark' ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('ks_theme', themeMode); } catch (e) {}
+    }
+  </script>
+
+
+</body></html>
